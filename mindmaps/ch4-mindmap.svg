@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1097 568" width="1097" height="568">
+<rect width="1097" height="568" fill="#FAF7F0"/>
+<rect x="16" y="16" width="1065" height="536" fill="#FFFDF9" stroke="#E2D9C8" stroke-width="1.2"/>
+<text x="42" y="48" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="19.5" font-weight="700" fill="#1B365D">Module 4 · 抽样分布、充分统计量与点估计</text>
+<text x="42" y="70" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.2" fill="#64748B">参考：Evans-Rosenthal · Cambridge Part II/III Statistics · Nickl</text>
+<line x1="42" y1="80" x2="1055" y2="80" stroke="#E7DFCE" stroke-width="1"/>
+<path d="M 332.0 290.0 L 370.0 290.0 L 370.0 146.0 L 408.0 146.0" fill="none" stroke="#1E40AF" stroke-width="2.0" stroke-opacity="0.72"/>
+<path d="M 568.7 146.0 L 613.7 146.0 L 613.7 104.0 L 658.8 104.0" fill="none" stroke="#1E40AF" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 568.7 146.0 L 613.7 146.0 L 613.7 146.0 L 658.8 146.0" fill="none" stroke="#1E40AF" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 568.7 146.0 L 613.7 146.0 L 613.7 188.0 L 658.8 188.0" fill="none" stroke="#1E40AF" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 332.0 290.0 L 370.0 290.0 L 370.0 290.0 L 408.0 290.0" fill="none" stroke="#0F766E" stroke-width="2.0" stroke-opacity="0.72"/>
+<path d="M 582.8 290.0 L 620.8 290.0 L 620.8 248.0 L 658.8 248.0" fill="none" stroke="#0F766E" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 582.8 290.0 L 620.8 290.0 L 620.8 290.0 L 658.8 290.0" fill="none" stroke="#0F766E" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 582.8 290.0 L 620.8 290.0 L 620.8 332.0 L 658.8 332.0" fill="none" stroke="#0F766E" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 332.0 290.0 L 370.0 290.0 L 370.0 434.0 L 408.0 434.0" fill="none" stroke="#B45309" stroke-width="2.0" stroke-opacity="0.72"/>
+<path d="M 554.6 434.0 L 606.7 434.0 L 606.7 392.0 L 658.8 392.0" fill="none" stroke="#B45309" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 554.6 434.0 L 606.7 434.0 L 606.7 434.0 L 658.8 434.0" fill="none" stroke="#B45309" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 554.6 434.0 L 606.7 434.0 L 606.7 476.0 L 658.8 476.0" fill="none" stroke="#B45309" stroke-width="1.35" stroke-opacity="0.52"/>
+<rect x="42.0" y="260.0" width="290.0" height="60" fill="#1B365D" stroke="#0F172A" stroke-width="1.2"/>
+<text x="187.0" y="296.0" text-anchor="middle" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="15.5" font-weight="700" fill="#FFFDF9">Module 4 · 点估计理论</text>
+<rect x="408.0" y="127.0" width="160.7" height="38" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.65"/>
+<text x="424.0" y="151.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#1E40AF">充分性与指数族结构</text>
+<rect x="658.8" y="88.0" width="308.7" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="658.8" y="88.0" width="3.5" height="32" fill="#1E40AF"/>
+<text x="672.8" y="108.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Neyman-Fisher 因子分解定理与极小充分统计量</text>
+<rect x="658.8" y="130.0" width="311.2" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="658.8" y="130.0" width="3.5" height="32" fill="#1E40AF"/>
+<text x="672.8" y="150.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">完备充分统计量、Basu 独立性定理与辅助统计量</text>
+<rect x="658.8" y="172.0" width="315.4" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="658.8" y="172.0" width="3.5" height="32" fill="#1E40AF"/>
+<text x="672.8" y="192.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">k 参数正则指数族自然充分统计量与矩生成恒等式</text>
+<rect x="408.0" y="271.0" width="174.8" height="38" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.65"/>
+<text x="424.0" y="295.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#0F766E">无偏最优估计与信息界</text>
+<rect x="658.8" y="232.0" width="264.3" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="658.8" y="232.0" width="3.5" height="32" fill="#0F766E"/>
+<text x="672.8" y="252.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Rao-Blackwell 定理条件期望严格降方差</text>
+<rect x="658.8" y="274.0" width="348.7" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="658.8" y="274.0" width="3.5" height="32" fill="#0F766E"/>
+<text x="672.8" y="294.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Lehmann-Scheffé 唯一一致最小方差无偏估计 UMVUE</text>
+<rect x="658.8" y="316.0" width="379.1" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="658.8" y="316.0" width="3.5" height="32" fill="#0F766E"/>
+<text x="672.8" y="336.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="Cramér-Rao 下界 $\operatorname{Var}(\hat\theta)\ge \frac{(g'(\theta))^2}{nI(\theta)}$">Fisher 信息 I(θ) 与 Cramér-Rao 方差下界 Var ≥ 1/(nI)</text>
+<rect x="408.0" y="415.0" width="146.6" height="38" fill="#FFFBEB" stroke="#B45309" stroke-width="1.65"/>
+<text x="424.0" y="439.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#B45309">极大似然与矩估计</text>
+<rect x="658.8" y="376.0" width="334.0" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="658.8" y="376.0" width="3.5" height="32" fill="#B45309"/>
+<text x="672.8" y="396.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">MLE 不变性、Score 方程与正则条件下一致渐近正态</text>
+<rect x="658.8" y="418.0" width="260.9" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="658.8" y="418.0" width="3.5" height="32" fill="#B45309"/>
+<text x="672.8" y="438.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">EM 算法单调上升证明与隐变量极大似然</text>
+<rect x="658.8" y="460.0" width="351.5" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="658.8" y="460.0" width="3.5" height="32" fill="#B45309"/>
+<text x="672.8" y="480.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">James-Stein 压缩估计在高维 d ≥ 3 对样本均值的支配</text>
+</svg>

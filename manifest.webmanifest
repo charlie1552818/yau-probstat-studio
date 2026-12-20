@@ -1,0 +1,28 @@
+{
+  "name": "丘赛概率与统计工作台 · 测度概率、随机过程、统计推断与真题库",
+  "short_name": "丘赛概率统计",
+  "description": "丘成桐大学生数学竞赛概率与统计方向备考工作台：7 张矢量导图、18 张考纲精读卡、12 道经典真题精讲、2010–2026 笔试与总决赛真题、Durrett/Vershynin/Gelman/van Handel 等开源专著全文检索。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5EFE3",
+  "theme_color": "#ECE4D2",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
