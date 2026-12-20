@@ -19,37 +19,37 @@
 <path d="M 604.7 434.0 L 642.7 434.0 L 642.7 476.0 L 680.7 476.0" fill="none" stroke="#B45309" stroke-width="1.35" stroke-opacity="0.52"/>
 <rect x="42.0" y="260.0" width="290.0" height="60" fill="#1B365D" stroke="#0F172A" stroke-width="1.2"/>
 <text x="187.0" y="296.0" text-anchor="middle" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="15.5" font-weight="700" fill="#FFFDF9">Module 3 · 随机过程</text>
-<rect x="408.0" y="127.0" width="118.5" height="38" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.65"/>
-<text x="424.0" y="151.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#1E40AF">离散时间鞅论</text>
-<rect x="680.7" y="88.0" width="315.6" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="408.0" y="127.0" width="118.5" height="38" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.65" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-1" data-node-label="离散时间鞅论"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-1" data-node-label="离散时间鞅论" x="424.0" y="151.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#1E40AF">离散时间鞅论</text>
+<rect x="680.7" y="88.0" width="315.6" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-1" data-node-label="停时、Doob 可选停时定理 OST 与一致可积封闭鞅"/>
 <rect x="680.7" y="88.0" width="3.5" height="32" fill="#1E40AF"/>
-<text x="694.7" y="108.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">停时、Doob 可选停时定理 OST 与一致可积封闭鞅</text>
-<rect x="680.7" y="130.0" width="367.0" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-1" data-node-label="停时、Doob 可选停时定理 OST 与一致可积封闭鞅" x="694.7" y="108.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">停时、Doob 可选停时定理 OST 与一致可积封闭鞅</text>
+<rect x="680.7" y="130.0" width="367.0" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-1" data-node-label="Doob 上穿不等式、几乎必然鞅收敛定理与 L^p 极大不等式"/>
 <rect x="680.7" y="130.0" width="3.5" height="32" fill="#1E40AF"/>
-<text x="694.7" y="150.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Doob 上穿不等式、几乎必然鞅收敛定理与 L^p 极大不等式</text>
-<rect x="680.7" y="172.0" width="310.2" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-1" data-node-label="Doob 上穿不等式、几乎必然鞅收敛定理与 L^p 极大不等式" x="694.7" y="150.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Doob 上穿不等式、几乎必然鞅收敛定理与 L^p 极大不等式</text>
+<rect x="680.7" y="172.0" width="310.2" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-1" data-node-label="Azuma-Hoeffding 鞅差集中与赌徒破产精准概率"/>
 <rect x="680.7" y="172.0" width="3.5" height="32" fill="#1E40AF"/>
-<text x="694.7" y="192.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Azuma-Hoeffding 鞅差集中与赌徒破产精准概率</text>
-<rect x="408.0" y="271.0" width="174.8" height="38" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.65"/>
-<text x="424.0" y="295.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#0F766E">马尔可夫链与遍历混合</text>
-<rect x="680.7" y="232.0" width="351.1" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-1" data-node-label="Azuma-Hoeffding 鞅差集中与赌徒破产精准概率" x="694.7" y="192.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Azuma-Hoeffding 鞅差集中与赌徒破产精准概率</text>
+<rect x="408.0" y="271.0" width="174.8" height="38" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.65" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-2" data-node-label="马尔可夫链与遍历混合"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-2" data-node-label="马尔可夫链与遍历混合" x="424.0" y="295.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#0F766E">马尔可夫链与遍历混合</text>
+<rect x="680.7" y="232.0" width="351.1" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-2" data-node-label="状态分类：互通、周期、常返/暂留与平稳分布 πP = π"/>
 <rect x="680.7" y="232.0" width="3.5" height="32" fill="#0F766E"/>
-<text x="694.7" y="252.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="平稳分布 $\pi P = \pi$ 与细致平稳 $\pi_i P_{ij}=\pi_j P_{ji}$">状态分类：互通、周期、常返/暂留与平稳分布 πP = π</text>
-<rect x="680.7" y="274.0" width="372.9" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-2" data-node-label="状态分类：互通、周期、常返/暂留与平稳分布 πP = π" x="694.7" y="252.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="平稳分布 $\pi P = \pi$ 与细致平稳 $\pi_i P_{ij}=\pi_j P_{ji}$">状态分类：互通、周期、常返/暂留与平稳分布 πP = π</text>
+<rect x="680.7" y="274.0" width="372.9" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-2" data-node-label="耦合论证、全变差混合时间 t_mix 与谱隙/电导 Cheeger 界"/>
 <rect x="680.7" y="274.0" width="3.5" height="32" fill="#0F766E"/>
-<text x="694.7" y="294.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">耦合论证、全变差混合时间 t_mix 与谱隙/电导 Cheeger 界</text>
-<rect x="680.7" y="316.0" width="354.3" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-2" data-node-label="耦合论证、全变差混合时间 t_mix 与谱隙/电导 Cheeger 界" x="694.7" y="294.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">耦合论证、全变差混合时间 t_mix 与谱隙/电导 Cheeger 界</text>
+<rect x="680.7" y="316.0" width="354.3" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-2" data-node-label="连续时间链 Q 矩阵、Kolmogorov 前后向方程与泊松过程"/>
 <rect x="680.7" y="316.0" width="3.5" height="32" fill="#0F766E"/>
-<text x="694.7" y="336.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">连续时间链 Q 矩阵、Kolmogorov 前后向方程与泊松过程</text>
-<rect x="408.0" y="415.0" width="196.7" height="38" fill="#FFFBEB" stroke="#B45309" stroke-width="1.65"/>
-<text x="424.0" y="439.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#B45309">布朗运动与 Itô 随机分析</text>
-<rect x="680.7" y="376.0" width="329.6" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-2" data-node-label="连续时间链 Q 矩阵、Kolmogorov 前后向方程与泊松过程" x="694.7" y="336.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">连续时间链 Q 矩阵、Kolmogorov 前后向方程与泊松过程</text>
+<rect x="408.0" y="415.0" width="196.7" height="38" fill="#FFFBEB" stroke="#B45309" stroke-width="1.65" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-3" data-node-label="布朗运动与 Itô 随机分析"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-3" data-node-label="布朗运动与 Itô 随机分析" x="424.0" y="439.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#B45309">布朗运动与 Itô 随机分析</text>
+<rect x="680.7" y="376.0" width="329.6" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-3" data-node-label="高斯过程定义、强马尔可夫性与反射原理最大值分布"/>
 <rect x="680.7" y="376.0" width="3.5" height="32" fill="#B45309"/>
-<text x="694.7" y="396.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">高斯过程定义、强马尔可夫性与反射原理最大值分布</text>
-<rect x="680.7" y="418.0" width="325.7" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-3" data-node-label="高斯过程定义、强马尔可夫性与反射原理最大值分布" x="694.7" y="396.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">高斯过程定义、强马尔可夫性与反射原理最大值分布</text>
+<rect x="680.7" y="418.0" width="325.7" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-3" data-node-label="二次变差 [B]_t = t、Itô 积分等距性与 Itô 引理"/>
 <rect x="680.7" y="418.0" width="3.5" height="32" fill="#B45309"/>
-<text x="694.7" y="438.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="Itô 等距 $\mathbb{E}[(\int H\,\mathrm{d}B)^2]=\mathbb{E}[\int H^2\,\mathrm{d}t]$">二次变差 [B]_t = t、Itô 积分等距性与 Itô 引理</text>
-<rect x="680.7" y="460.0" width="353.4" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-3" data-node-label="二次变差 [B]_t = t、Itô 积分等距性与 Itô 引理" x="694.7" y="438.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="Itô 等距 $\mathbb{E}[(\int H\,\mathrm{d}B)^2]=\mathbb{E}[\int H^2\,\mathrm{d}t]$">二次变差 [B]_t = t、Itô 积分等距性与 Itô 引理</text>
+<rect x="680.7" y="460.0" width="353.4" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-3" data-node-label="Girsanov 测度变换、Feynman-Kac 与线性 Kalman 滤波"/>
 <rect x="680.7" y="460.0" width="3.5" height="32" fill="#B45309"/>
-<text x="694.7" y="480.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Girsanov 测度变换、Feynman-Kac 与线性 Kalman 滤波</text>
+<text class="mm-node-hit" data-chapter-id="ch3" data-card-id="kc-ch3-3" data-node-label="Girsanov 测度变换、Feynman-Kac 与线性 Kalman 滤波" x="694.7" y="480.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Girsanov 测度变换、Feynman-Kac 与线性 Kalman 滤波</text>
 </svg>

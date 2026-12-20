@@ -19,37 +19,37 @@
 <path d="M 620.0 434.0 L 658.0 434.0 L 658.0 476.0 L 696.0 476.0" fill="none" stroke="#B45309" stroke-width="1.35" stroke-opacity="0.52"/>
 <rect x="42.0" y="260.0" width="290.0" height="60" fill="#1B365D" stroke="#0F172A" stroke-width="1.2"/>
 <text x="187.0" y="296.0" text-anchor="middle" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="15.5" font-weight="700" fill="#FFFDF9">Module 6 · 贝叶斯与渐近</text>
-<rect x="408.0" y="127.0" width="160.7" height="38" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.65"/>
-<text x="424.0" y="151.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#1E40AF">贝叶斯推断与共轭族</text>
-<rect x="696.0" y="88.0" width="422.2" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="408.0" y="127.0" width="160.7" height="38" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.65" class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-1" data-node-label="贝叶斯推断与共轭族"/>
+<text class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-1" data-node-label="贝叶斯推断与共轭族" x="424.0" y="151.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#1E40AF">贝叶斯推断与共轭族</text>
+<rect x="696.0" y="88.0" width="422.2" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-1" data-node-label="后验正比于似然乘先验：Beta-Binomial / Gamma-Poisson / Norma"/>
 <rect x="696.0" y="88.0" width="3.5" height="32" fill="#1E40AF"/>
-<text x="710.0" y="108.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">后验正比于似然乘先验：Beta-Binomial / Gamma-Poisson / Normal</text>
-<rect x="696.0" y="130.0" width="316.7" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-1" data-node-label="后验正比于似然乘先验：Beta-Binomial / Gamma-Poisson / Norma" x="710.0" y="108.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">后验正比于似然乘先验：Beta-Binomial / Gamma-Poisson / Normal</text>
+<rect x="696.0" y="130.0" width="316.7" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-1" data-node-label="平方损失下后验均值、绝对损失下后验中位数最优"/>
 <rect x="696.0" y="130.0" width="3.5" height="32" fill="#1E40AF"/>
-<text x="710.0" y="150.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">平方损失下后验均值、绝对损失下后验中位数最优</text>
-<rect x="696.0" y="172.0" width="291.0" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-1" data-node-label="平方损失下后验均值、绝对损失下后验中位数最优" x="710.0" y="150.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">平方损失下后验均值、绝对损失下后验中位数最优</text>
+<rect x="696.0" y="172.0" width="291.0" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-1" data-node-label="分层贝叶斯模型、经验贝叶斯与后验预测检验"/>
 <rect x="696.0" y="172.0" width="3.5" height="32" fill="#1E40AF"/>
-<text x="710.0" y="192.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">分层贝叶斯模型、经验贝叶斯与后验预测检验</text>
-<rect x="408.0" y="271.0" width="174.8" height="38" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.65"/>
-<text x="424.0" y="295.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#0F766E">统计决策论与渐近正态</text>
-<rect x="696.0" y="232.0" width="361.2" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-1" data-node-label="分层贝叶斯模型、经验贝叶斯与后验预测检验" x="710.0" y="192.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">分层贝叶斯模型、经验贝叶斯与后验预测检验</text>
+<rect x="408.0" y="271.0" width="174.8" height="38" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.65" class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-2" data-node-label="统计决策论与渐近正态"/>
+<text class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-2" data-node-label="统计决策论与渐近正态" x="424.0" y="295.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#0F766E">统计决策论与渐近正态</text>
+<rect x="696.0" y="232.0" width="361.2" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-2" data-node-label="风险函数、容许性、Bayes 估计与 Minimax 极小极大准则"/>
 <rect x="696.0" y="232.0" width="3.5" height="32" fill="#0F766E"/>
-<text x="710.0" y="252.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">风险函数、容许性、Bayes 估计与 Minimax 极小极大准则</text>
-<rect x="696.0" y="274.0" width="368.5" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-2" data-node-label="风险函数、容许性、Bayes 估计与 Minimax 极小极大准则" x="710.0" y="252.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">风险函数、容许性、Bayes 估计与 Minimax 极小极大准则</text>
+<rect x="696.0" y="274.0" width="368.5" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-2" data-node-label="Bernstein-von Mises 定理：大样本后验与 MLE 渐近重合"/>
 <rect x="696.0" y="274.0" width="3.5" height="32" fill="#0F766E"/>
-<text x="710.0" y="294.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Bernstein-von Mises 定理：大样本后验与 MLE 渐近重合</text>
-<rect x="696.0" y="316.0" width="301.6" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-2" data-node-label="Bernstein-von Mises 定理：大样本后验与 MLE 渐近重合" x="710.0" y="294.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Bernstein-von Mises 定理：大样本后验与 MLE 渐近重合</text>
+<rect x="696.0" y="316.0" width="301.6" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-2" data-node-label="多元 Delta 方法与渐近相对效率 ARE (Pitman)"/>
 <rect x="696.0" y="316.0" width="3.5" height="32" fill="#0F766E"/>
-<text x="710.0" y="336.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">多元 Delta 方法与渐近相对效率 ARE (Pitman)</text>
-<rect x="408.0" y="415.0" width="212.0" height="38" fill="#FFFBEB" stroke="#B45309" stroke-width="1.65"/>
-<text x="424.0" y="439.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#B45309">MCMC、高维统计与随机滤波</text>
-<rect x="696.0" y="376.0" width="325.9" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-2" data-node-label="多元 Delta 方法与渐近相对效率 ARE (Pitman)" x="710.0" y="336.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">多元 Delta 方法与渐近相对效率 ARE (Pitman)</text>
+<rect x="408.0" y="415.0" width="212.0" height="38" fill="#FFFBEB" stroke="#B45309" stroke-width="1.65" class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-3" data-node-label="MCMC、高维统计与随机滤波"/>
+<text class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-3" data-node-label="MCMC、高维统计与随机滤波" x="424.0" y="439.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#B45309">MCMC、高维统计与随机滤波</text>
+<rect x="696.0" y="376.0" width="325.9" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-3" data-node-label="Metropolis-Hastings 接受率与 Gibbs 抽样遍历性"/>
 <rect x="696.0" y="376.0" width="3.5" height="32" fill="#B45309"/>
-<text x="710.0" y="396.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Metropolis-Hastings 接受率与 Gibbs 抽样遍历性</text>
-<rect x="696.0" y="418.0" width="324.3" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-3" data-node-label="Metropolis-Hastings 接受率与 Gibbs 抽样遍历性" x="710.0" y="396.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Metropolis-Hastings 接受率与 Gibbs 抽样遍历性</text>
+<rect x="696.0" y="418.0" width="324.3" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-3" data-node-label="非参数经验分布 Glivenko-Cantelli 与 DKW 集中界"/>
 <rect x="696.0" y="418.0" width="3.5" height="32" fill="#B45309"/>
-<text x="710.0" y="438.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">非参数经验分布 Glivenko-Cantelli 与 DKW 集中界</text>
-<rect x="696.0" y="460.0" width="301.2" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<text class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-3" data-node-label="非参数经验分布 Glivenko-Cantelli 与 DKW 集中界" x="710.0" y="438.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">非参数经验分布 Glivenko-Cantelli 与 DKW 集中界</text>
+<rect x="696.0" y="460.0" width="301.2" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05" class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-3" data-node-label="隐马尔可夫过滤、粒子滤波与 Kalman 递推更新"/>
 <rect x="696.0" y="460.0" width="3.5" height="32" fill="#B45309"/>
-<text x="710.0" y="480.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">隐马尔可夫过滤、粒子滤波与 Kalman 递推更新</text>
+<text class="mm-node-hit" data-chapter-id="ch6" data-card-id="kc-ch6-3" data-node-label="隐马尔可夫过滤、粒子滤波与 Kalman 递推更新" x="710.0" y="480.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">隐马尔可夫过滤、粒子滤波与 Kalman 递推更新</text>
 </svg>

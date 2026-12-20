@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'yau-probstat-studio-shell-v1';
-const RUNTIME_CACHE = 'yau-probstat-studio-runtime-v1';
+const SHELL_CACHE = 'yau-probstat-studio-shell-v26';
+const RUNTIME_CACHE = 'yau-probstat-studio-runtime-v26';
 const MAX_RUNTIME_ENTRIES = 56;
 
 const BASE = self.registration.scope;

@@ -1,0 +1,1172 @@
+{
+  "version": "2026-12-20-v1",
+  "siteId": "yau-probstat-studio",
+  "title": "丘赛概率统计 · 考前速背与盲背自测卡",
+  "subtitle": "面向丘成桐大学生数学竞赛（许宝騄奖 · 概率与统计方向），覆盖考情规律、十大高频前提陷阱、十二条秒杀二级结论、八张核心对比表与八套压轴证明剧本，逐条锚定本地教材原页",
+  "categories": [
+    {
+      "id": "intel",
+      "label": "考情与分值规律",
+      "description": "半决赛与清华总决赛卷面结构、七届真题高频母题配重、阅卷扣分红线与时间分配策略。"
+    },
+    {
+      "id": "conventions",
+      "label": "符号约定与陷阱",
+      "description": "高频反例与前提陷阱逐项拆解，覆盖特征函数、Borel–Cantelli、OST、Fisher 信息、UI、Itô 与 Wilks 失效情形。"
+    },
+    {
+      "id": "corollaries",
+      "label": "秒杀二级结论",
+      "description": "考场直接调用的经典公式与结构性定理，涵盖八大分布特征函数、集中尾界、反射原理、指数族、UMVUE、CRLB 与 Kalman 增益。"
+    },
+    {
+      "id": "tables",
+      "label": "核心对比结论表",
+      "description": "八张高密度结构对比表，用于快速区分收敛层级、集中不等式、鞅论定理、检验三驾马车与共轭先验更新律。"
+    },
+    {
+      "id": "playbooks",
+      "label": "压轴大题与口试套路",
+      "description": "针对半决赛后段证明题与总决赛黑板口试的标准推导脚本，直接对接 2020–2026 历年核心真题。"
+    }
+  ],
+  "items": [
+    {
+      "id": "cram-intel-01",
+      "categoryId": "intel",
+      "chapterId": "ch1",
+      "tier": "S",
+      "title": "半决赛卷面结构与概率/统计双半区配重",
+      "prompt": "丘赛概率与统计方向个人半决赛通常设置几道解答题？概率论与数理统计两大半区在近七届真题中的实际占比如何分布？",
+      "answerMarkdown": "个人半决赛笔试时长 180 分钟，近八届真题每套固定为 ==4 至 6 道全证明与推导大题==，不设选择或填空题。\n\n- **概率论与随机过程半区约占 55% 至 65%**：集中考查测度概率基础、特征函数与弱收敛、大数定律与集中不等式、离散鞅与可选停时、马尔可夫链遍历混合以及布朗运动首出时。\n- **数理统计与贝叶斯决策半区约占 35% 至 45%**：集中考查抽样分布、充分完备统计量与 UMVUE、Fisher 信息与 Cramér–Rao 下界、Neyman–Pearson 与 GLRT、线性回归投影矩阵、共轭贝叶斯与极小极大决策。\n- **官方参考书锚点**：概率部分以 Rick Durrett 与钟开莱为核心，统计部分以 Casella–Berger 及国内经典数理统计教材为基准，近年高维概率部分显著靠拢 Vershynin 与 van Handel 讲义。",
+      "pitfall": "切忌只刷古典概型或只练统计套公式，近六年任何一届半决赛都至少包含两道纯测度概率或随机过程硬证明。",
+      "tags": [
+        "考情规律",
+        "半决赛卷面",
+        "双半区配重"
+      ],
+      "cardId": "kc-ch1-2",
+      "textbookRef": {
+        "bookTitle": "官方考试大纲",
+        "topic": "官方考试大纲 · 概率与统计双半区目录",
+        "pdfUrl": "materials/syllabus/yau-probstat-official-syllabus.pdf",
+        "docFile": "yau-probstat-official-syllabus.pdf",
+        "pageNum": 1,
+        "endPageNum": 3,
+        "totalPages": 3
+      }
+    },
+    {
+      "id": "cram-intel-02",
+      "categoryId": "intel",
+      "chapterId": "ch2",
+      "tier": "S",
+      "title": "近七届高频母题与 78% 核心重心分布",
+      "prompt": "统计 2019–2026 全部 79 道半决赛与总决赛真题，哪三大核心板块构成了超过四分之三的命题重心？",
+      "answerMarkdown": "按 2019–2026 真题库统计，三大高频支柱构成了全卷的核心得分带：\n\n- **极限定理与特征函数约占 36%**：2026 P5 稳定律、2026 P6 Bernstein 正态刻画、2022 P1 高斯弱极限闭性、2021 P1 一致可积矩收敛、2020 P1 指数矩双曲余弦上界。\n- **鞅、马氏链与布朗运动约占 30%**：2026 P4 布朗运动首出时二阶矩、2022 P4 Doeblin 指数遍历、2020 P3 随机游走停时与反射。\n- **点估计、最优检验与线性模型约占 34%**：2026 P2 分块回归 FWL 投影、2023 P5 序贯停时 UMVUE、2023 P6 泊松混杂比值检验、2022 P5 高斯信噪比 UMVUE、2022 P6 高维高斯极小极大性。\n\n==优先打通特征函数、截断一致可积、鞅停时、指数族 UMVUE 与正交投影这五条主干，就能覆盖 78% 以上的关键采分步骤==。",
+      "pitfall": "不可把复习精力平均摊到冷门抽样分布背诵上，必须围绕真题高频证明工具做深度推导训练。",
+      "tags": [
+        "真题频次",
+        "高频母题",
+        "复习权重"
+      ],
+      "cardId": "kc-ch2-3",
+      "textbookRef": {
+        "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+        "topic": "§3.3–3.4 特征函数、弱收敛与中心极限定理",
+        "pdfUrl": "materials/textbooks/durrett-pte-5e.pdf",
+        "docFile": "durrett-pte-5e.pdf",
+        "pageNum": 133,
+        "endPageNum": 164,
+        "totalPages": 490
+      }
+    },
+    {
+      "id": "cram-intel-03",
+      "categoryId": "intel",
+      "chapterId": "ch3",
+      "tier": "A",
+      "title": "清华总决赛口试与笔试的衔接差异",
+      "prompt": "相比半决赛笔试，清华总决赛个人单项赛、综合赛与团体赛在出题风格与考官追问方向上有哪些显著区别？",
+      "answerMarkdown": "总决赛采用现场抽题或短时准备后黑板口述证明，命题更看重概念直觉与定理成立前提：\n\n- **单项赛侧重深度结构**：要求在 10 分钟内把核心引理讲清，常见题材包括局部鞅与一致可积鞅的区分、不可逆链与可逆链谱性质差异、非正规模型的渐近效率。\n- **综合赛与团体赛偏重跨模块联动**：例如用鞅的视角证明统计估计相合性、用大偏差或集中不等式刻画检验功效指数速率、用 Pólya 坛分析 Dirichlet 过程。\n- **高频口试追问**：==一旦板书写出可选停时定理、微分与积分交换或弱收敛推矩收敛，评委大概率立刻打断追问精确正则条件与反例==。",
+      "pitfall": "口试中切忌跳过假设检验直接套定理；主动把截断论证、支配函数或支撑独立性说出口，往往比冗长计算更能加分。",
+      "tags": [
+        "总决赛口试",
+        "板书追问",
+        "跨模块联动"
+      ],
+      "cardId": "kc-ch3-1",
+      "textbookRef": {
+        "bookTitle": "官方考试大纲",
+        "topic": "官方考试大纲 · 概率统计核心知识清单",
+        "pdfUrl": "materials/syllabus/yau-probstat-official-syllabus.pdf",
+        "docFile": "yau-probstat-official-syllabus.pdf",
+        "pageNum": 1,
+        "endPageNum": 2,
+        "totalPages": 3
+      }
+    },
+    {
+      "id": "cram-intel-04",
+      "categoryId": "intel",
+      "chapterId": "ch4",
+      "tier": "A",
+      "title": "统计板块命题演进：古典精确推断与现代决策并重",
+      "prompt": "对比 2015 年前后与 2022–2026 年的丘赛统计试题，题型与核心工具发生了怎样的升级？",
+      "answerMarkdown": "近年统计大题明显从单变量计算转向结构化代数与决策理论：\n\n- **线性模型矩阵几何化**：不再局限于一元回归标量求和，而是直接考察分块投影矩阵、Frisch–Waugh–Lovell 残差回归、留一公式与杠杆值性质，如 2026 P2。\n- **非标准抽样与完备性判定**：不再仅限于指数族直接套模板，而是结合序贯停时博弈或信噪比非线性函数，要求手写期望恒为零的非零函数或构造条件期望，如 2022 P5 与 2023 P5。\n- **高维决策与非参贝叶斯入场**：==2022 P6 考察 2022 维异方差高斯均值的极小极大性，2023 P1 考察 Dirichlet 过程边际分布与示性映射封闭性==，体现现代数理统计风向。",
+      "pitfall": "复习数理统计不能只停留在本科《概率统计》算例水平，必须补齐矩阵投影几何、决策论极小极大框架与基本共轭/非参贝叶斯推导。",
+      "tags": [
+        "统计趋势",
+        "线性模型投影",
+        "决策论"
+      ],
+      "cardId": "kc-ch4-2",
+      "textbookRef": {
+        "bookTitle": "官方考试大纲",
+        "topic": "官方考试大纲 · 统计推断与大样本理论",
+        "pdfUrl": "materials/syllabus/yau-probstat-official-syllabus.pdf",
+        "docFile": "yau-probstat-official-syllabus.pdf",
+        "pageNum": 2,
+        "endPageNum": 3,
+        "totalPages": 3
+      }
+    },
+    {
+      "id": "cram-intel-05",
+      "categoryId": "intel",
+      "chapterId": "ch5",
+      "tier": "S",
+      "title": "阅卷采分点与五大正则前提扣分红线",
+      "prompt": "在概率统计全证明题中，即便最终结论正确，漏写哪五类严格性步骤会导致大面积扣分？",
+      "answerMarkdown": "历年官方解答的严格标准集中体现在五条不可逾越的论证红线：\n\n- **特征函数取对数前**：必须证明 $\\varphi(t)\\neq 0$ 在全实轴成立，才能定义唯一连续对数分支 $\\psi(t)$。\n- **无界停时套用 OST 前**：必须用 $\\tau\\wedge n$ 截断，再通过控制收敛、单调收敛或一致可积性说明 $n\\to\\infty$ 极限可交换。\n- **依分布收敛推矩收敛前**：==必须补足一致可积性或高阶矩一致有界条件，并通过有界连续截断函数做双极限==。\n- **微分与积分交换前**：求 Fisher 信息或验证得分期望为零时，须确认分布支撑不依赖参数且导数存在可积控制函数。\n- **证极小极大下界前**：不可把广义非正规先验直接视作概率分布，必须构造一列正规先验取 Bayes 风险极限。",
+      "pitfall": "竞赛大题的区分度往往不在公式背诵，而在能否把上述五条严谨过渡写得滴水不漏。",
+      "tags": [
+        "阅卷红线",
+        "严谨性步骤",
+        "扣分陷阱"
+      ],
+      "cardId": "kc-ch5-1",
+      "textbookRef": {
+        "bookTitle": "剑桥 Richard Nickl《统计学原理》",
+        "topic": "§2.2 参数模型正则条件、Fisher 信息与渐近理论",
+        "pdfUrl": "materials/uni-notes/cambridge-nickl-principles-of-statistics.pdf",
+        "docFile": "cambridge-nickl-principles-of-statistics.pdf",
+        "pageNum": 18,
+        "endPageNum": 35,
+        "totalPages": 132
+      }
+    },
+    {
+      "id": "cram-intel-06",
+      "categoryId": "intel",
+      "chapterId": "ch6",
+      "tier": "A",
+      "title": "180 分钟半决赛时间分配与双线拿分策略",
+      "prompt": "面对 6 道高难度证明题的 3 小时半决赛，怎样安排做题顺序、草稿验算与分步抢分策略？",
+      "answerMarkdown": "合理的时间配比决定能否稳进清华总决赛名单：\n\n- **开卷 10 分钟通览定序**：快速标注每题核心工具，通常 2 道题属于标准通法题，2 道题属于综合变式题，1 至 2 道题属于高阶压轴题。\n- **前 70 分钟稳拿基础与中档题**：优先完成确定性最高的 2 至 3 道题，每题写完用极端参数或小维度情形做 30 秒验算，例如 $n=1$、$\\sigma\\to 0$ 或对称点检查。\n- **中段 75 分钟主攻核心证明**：遇到卡壳的综合题，==立刻采用小问拆解策略，把第一问引理、关键鞅构造、充分统计量因子分解或投影恒等式完整写清==，稳拿 60% 至 80% 过程分。\n- **最后 25 分钟查漏与补齐正则条件**：集中回查每道已做题的极限交换依据、停时截断步骤与符号一致性。",
+      "pitfall": "切忌在前 40 分钟死磕单道压轴题导致后面常规投影题或特征函数题没时间写完。",
+      "tags": [
+        "考场策略",
+        "时间管理",
+        "分步抢分"
+      ],
+      "cardId": "kc-ch6-2",
+      "textbookRef": {
+        "bookTitle": "官方考试大纲",
+        "topic": "官方考试大纲 · 竞赛范围与参考书体系",
+        "pdfUrl": "materials/syllabus/yau-probstat-official-syllabus.pdf",
+        "docFile": "yau-probstat-official-syllabus.pdf",
+        "pageNum": 1,
+        "endPageNum": 3,
+        "totalPages": 3
+      }
+    },
+    {
+      "id": "cram-conv-01",
+      "categoryId": "conventions",
+      "chapterId": "ch1",
+      "tier": "S",
+      "title": "特征函数 $\\mathbb{E}[e^{itX}]$ 与矩母函数存在性区别",
+      "prompt": "特征函数 $\\varphi_X(t)=\\mathbb{E}[e^{itX}]$ 与矩母函数 $M_X(t)=\\mathbb{E}[e^{tX}]$ 在存在域、分布唯一性与求导条件上有哪些根本差异？",
+      "answerMarkdown": "定义特征函数 $\\varphi_X(t)=\\mathbb{E}[e^{itX}]$ 与矩母函数 $M_X(t)=\\mathbb{E}[e^{tX}]$：\n\n- **存在域**：因 $|e^{itX}|=1$，==特征函数对任意实随机变量在全实轴 $t\\in\\mathbb{R}$ 上恒存在、一致连续且满足 $|\\varphi_X(t)|\\le 1=\\varphi_X(0)$==；矩母函数仅在随机变量具有指数衰减尾部时才在原点邻域 $(-h,h)$ 有限。\n- **典型无 MGF 分布**：Cauchy 分布、Student $t$ 分布、Pareto 重尾分布以及对数正态分布均在任意 $t>0$ 处有 $M_X(t)=+\\infty$。\n- **分布唯一性与矩问题**：特征函数与分布函数一一对应；对数正态分布拥有全部有限阶矩，但矩序列不能唯一确定分布，仅当 $M_X(t)<\\infty$ 在 $(-h,h)$ 成立时矩序列才唯一决定分布。\n- **原点求导规则**：若 $\\mathbb{E}|X|^k<\\infty$，则 $\\varphi_X\\in C^k(\\mathbb{R})$ 且 $\\varphi_X^{(k)}(0)=i^k\\mathbb{E}[X^k]$；反之仅偶数阶导数 $\\varphi_X^{(2m)}(0)$ 存在才能反推 $\\mathbb{E}[X^{2m}]<\\infty$。",
+      "pitfall": "对重尾分布或未给定指数矩的随机变量，切勿直接假设矩母函数存在；也不可由 $\\varphi_X'(0)$ 存在直接反推 $\\mathbb{E}|X|<\\infty$。",
+      "tags": [
+        "特征函数",
+        "矩母函数",
+        "重尾分布",
+        "矩问题"
+      ],
+      "cardId": "kc-ch1-2",
+      "textbookRef": {
+        "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+        "topic": "§3.3 特征函数定义、反演与矩微分性质",
+        "pdfUrl": "materials/textbooks/durrett-pte-5e.pdf",
+        "docFile": "durrett-pte-5e.pdf",
+        "pageNum": 133,
+        "endPageNum": 145,
+        "totalPages": 490
+      }
+    },
+    {
+      "id": "cram-conv-02",
+      "categoryId": "conventions",
+      "chapterId": "ch2",
+      "tier": "S",
+      "title": "第二 Borel–Cantelli 引理必须验证独立或弱化前提",
+      "prompt": "第一与第二 Borel–Cantelli 引理对事件列 $\\{A_n\\}$ 的独立性要求有何不同？若只满足两两独立或鞅适应滤子，第二引理如何成立？",
+      "answerMarkdown": "记上极限事件 $\\{A_n\\text{ i.o.}\\}=\\bigcap_{m=1}^{\\infty}\\bigcup_{n=m}^{\\infty}A_n$：\n\n- **第一 BC 引理无任何独立性要求**：只要 $\\sum_{n=1}^{\\infty}\\mathbb{P}(A_n)<\\infty$，必有 $\\mathbb{P}(A_n\\text{ i.o.})=0$。\n- **第二 BC 引理必须补足独立前提**：==当 $\\sum_{n=1}^{\\infty}\\mathbb{P}(A_n)=\\infty$ 时，若事件列不独立，结论 $\\mathbb{P}(A_n\\text{ i.o.})=1$ 完全可能失效==。最简反例：取 $U\\sim\\operatorname{Uniform}(0,1)$ 与 $A_n=\\{U<1/n\\}$，虽有 $\\sum 1/n=\\infty$，但 $\\mathbb{P}(A_n\\text{ i.o.})=\\mathbb{P}(U\\le 0)=0$。\n- **两两独立拓展**：若 $\\{A_n\\}$ 两两独立且 $\\sum \\mathbb{P}(A_n)=\\infty$，令 $S_N=\\sum_{n=1}^N\\mathbf{1}_{A_n}$，由 Chebyshev 不等式可得 $S_N/\\mathbb{E}[S_N]\\xrightarrow{p} 1$，从而仍有 $\\mathbb{P}(A_n\\text{ i.o.})=1$。\n- **Kochen–Stone 与条件 BC 推广**：一般情形下有 $\\mathbb{P}(A_n\\text{ i.o.})\\ge \\limsup_{N\\to\\infty}\\frac{(\\sum_{n=1}^N\\mathbb{P}(A_n))^2}{\\sum_{i,j=1}^N\\mathbb{P}(A_i\\cap A_j)}$；适应于滤子 $\\{\\mathcal{F}_n\\}$ 时，几乎必然有 $\\{A_n\\text{ i.o.}\\}=\\{\\sum_{n=1}^{\\infty}\\mathbb{P}(A_n\\mid\\mathcal{F}_{n-1})=\\infty\\}$。",
+      "pitfall": "见到发散级数 $\\sum \\mathbb{P}(A_n)=\\infty$ 时切忌条件反射写“由 BC2 得概率为 1”，必须明确核对相互独立、两两独立或改用 Kochen–Stone 下界。",
+      "tags": [
+        "Borel–Cantelli",
+        "两两独立",
+        "Kochen–Stone"
+      ],
+      "cardId": "kc-ch2-2",
+      "textbookRef": {
+        "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+        "topic": "§2.3 Borel–Cantelli 引理与两两独立推广",
+        "pdfUrl": "materials/textbooks/durrett-pte-5e.pdf",
+        "docFile": "durrett-pte-5e.pdf",
+        "pageNum": 75,
+        "endPageNum": 83,
+        "totalPages": 490
+      }
+    },
+    {
+      "id": "cram-conv-03",
+      "categoryId": "conventions",
+      "chapterId": "ch3",
+      "tier": "S",
+      "title": "可选停时定理 OST 三类前提切勿裸用",
+      "prompt": "为何不能对任意几乎必然有限的停时直接写 $\\mathbb{E}[M_\\tau]=\\mathbb{E}[M_0]$？写出 OST 成立的三类标准充分条件与反例。",
+      "answerMarkdown": "设 $\\{M_n\\}_{n\\ge 0}$ 为关于滤子 $\\{\\mathcal{F}_n\\}$ 的鞅，$\\tau$ 为停时。虽然截断停时 $\\tau\\wedge n$ 恒满足 $\\mathbb{E}[M_{\\tau\\wedge n}]=\\mathbb{E}[M_0]$，但令 $n\\to\\infty$ 取极限需要严格前提：\n\n- **经典反例**：一维简单对称随机游走 $S_n$ 与首达时 $\\tau=\\inf\\{n\\ge 0: S_n=1\\}$。已知 $\\mathbb{P}(\\tau<\\infty)=1$，但 $\\mathbb{E}[S_\\tau]=1\\neq 0=\\mathbb{E}[S_0]$，根源在于 $\\mathbb{E}[\\tau]=\\infty$ 且 $\\{S_{\\tau\\wedge n}\\}$ 不一致可积。\n- **条件一：有界停时**。存在常数 $N<\\infty$ 使 $\\tau\\le N$ a.s.，直接成立。\n- **条件二：有限期望配增量有界**。$\\mathbb{E}[\\tau]<\\infty$ 且存在常数 $K$ 使 $\\mathbb{E}[|M_{n+1}-M_n|\\mid\\mathcal{F}_n]\\le K$ a.s. 对所有 $n<\\tau$ 成立，此时 $|M_{\\tau\\wedge n}|\\le |M_0|+\\sum_{k=0}^{\\tau-1}|M_{k+1}-M_k|\\in L^1$，由控制收敛得证。\n- **条件三：一致可积性**。==$\\{M_{\\tau\\wedge n}\\}_{n\\ge 0}$ 一致可积，例如存在随机变量 $Y\\in L^1$ 使 $|M_{\\tau\\wedge n}|\\le Y$，或原鞅 $\\{M_n\\}$ 本身一致可积且 $\\tau<\\infty$ a.s.==。",
+      "pitfall": "在布朗运动首出时或赌徒破产题中，若停时无界，必须明确写出截断 $\\tau\\wedge n$ 并逐项核验控制收敛、单调收敛或一致可积性。",
+      "tags": [
+        "可选停时定理",
+        "OST",
+        "一致可积",
+        "反例"
+      ],
+      "cardId": "kc-ch3-1",
+      "textbookRef": {
+        "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+        "topic": "§4.8 可选停时定理与赌徒破产",
+        "pdfUrl": "materials/textbooks/durrett-pte-5e.pdf",
+        "docFile": "durrett-pte-5e.pdf",
+        "pageNum": 263,
+        "endPageNum": 271,
+        "totalPages": 490
+      }
+    },
+    {
+      "id": "cram-conv-04",
+      "categoryId": "conventions",
+      "chapterId": "ch4",
+      "tier": "S",
+      "title": "单样本 Fisher 信息 $I_1(\\theta)$ 与 $n$ 样本 $I_n(\\theta)=nI_1(\\theta)$",
+      "prompt": "写出单样本与 $n$ 独立同分布样本 Fisher 信息的两种等价表达式，指出正则前提与渐近方差中样本量 $n$ 的常见混淆点。",
+      "answerMarkdown": "对独立同分布样本 $X_1,\\dots,X_n\\sim f(x;\\theta)$，记对数似然 $\\ell_n(\\theta)=\\sum_{i=1}^n\\log f(X_i;\\theta)$：\n\n- **定义与可加性**：单样本信息为 $I_1(\\theta)=\\operatorname{Var}_\\theta\\!\\left(\\partial_\\theta\\log f(X_1;\\theta)\\right)=\\mathbb{E}_\\theta\\!\\left[(\\partial_\\theta\\log f(X_1;\\theta))^2\\right]$，由独立性立得 ==$I_n(\\theta)=\\operatorname{Var}_\\theta(\\ell_n'(\\theta))=n I_1(\\theta)$==。\n- **二阶导数等价式**：当 $\\int f(x;\\theta)\\,\\mathrm{d}x=1$ 容许在积分号下连续两次对 $\\theta$ 求导时，有得分均值 $\\mathbb{E}_\\theta[\\partial_\\theta\\log f]=0$ 以及 ==$I_1(\\theta)=-\\mathbb{E}_\\theta\\!\\left[\\partial_\\theta^2\\log f(X_1;\\theta)\\right]$==。\n- **重参数化变换律**：若 $\\eta=g(\\theta)$ 为光滑双射，则 $I_1^{(\\eta)}(\\eta)=I_1^{(\\theta)}(\\theta)\\cdot (\\mathrm{d}\\theta/\\mathrm{d}\\eta)^2$。\n- **样本量尺度区分**：MLE 渐近分布为 $\\sqrt{n}(\\hat\\theta_n-\\theta)\\xrightarrow{d} N(0,I_1(\\theta)^{-1})$，即 $\\hat\\theta_n$ 的近似方差是 $I_n(\\theta)^{-1}=(nI_1(\\theta))^{-1}$。",
+      "pitfall": "在多维参数情形中，$I_n(\\theta)=nI_1(\\theta)$ 为正定对称矩阵；计算 $\\operatorname{Var}(\\hat\\theta_n)$ 时切勿把 $I_1(\\theta)^{-1}$ 与 $I_n(\\theta)^{-1}$ 差出一个因子 $n$。",
+      "tags": [
+        "Fisher信息",
+        "得分函数",
+        "渐近方差",
+        "重参数化"
+      ],
+      "cardId": "kc-ch4-3",
+      "textbookRef": {
+        "bookTitle": "Evans & Rosenthal《概率与统计》",
+        "topic": "§6.4 Fisher 信息、得分函数与 Cramér–Rao 不等式",
+        "pdfUrl": "materials/textbooks/evans-rosenthal-probability-statistics-utoronto.pdf",
+        "docFile": "evans-rosenthal-probability-statistics-utoronto.pdf",
+        "pageNum": 374,
+        "endPageNum": 386,
+        "totalPages": 774
+      }
+    },
+    {
+      "id": "cram-conv-05",
+      "categoryId": "conventions",
+      "chapterId": "ch4",
+      "tier": "S",
+      "title": "支撑依赖参数破坏 Cramér–Rao 正则条件",
+      "prompt": "为何 $X_1,\\dots,X_n\\stackrel{\\text{i.i.d.}}{\\sim} U(0,\\theta)$ 的 UMVUE 方差可以严格小于 $O(n^{-1})$ 的 Cramér–Rao 下界形式值？",
+      "answerMarkdown": "Cramér–Rao 下界的核心推导依赖恒等式 $\\frac{\\mathrm{d}}{\\mathrm{d}\\theta}\\int f(x;\\theta)\\,\\mathrm{d}x = \\int \\partial_\\theta f(x;\\theta)\\,\\mathrm{d}x$，其必要前提是 ==分布支撑 $\\{x:f(x;\\theta)>0\\}$ 不依赖未知参数 $\\theta$==。\n\n- **均匀分布失效机制**：对 $U(0,\\theta)$，$f(x;\\theta)=\\theta^{-1}\\mathbf{1}_{(0,\\theta)}(x)$。在支撑内部 $\\partial_\\theta\\log f=-1/\\theta$，导致形式得分期望为 $-1/\\theta\\neq 0$，微积分交换直接破裂。\n- **超有效 $O(n^{-2})$ 速率**：充分完备统计量为 $T=X_{(n)}=\\max_{1\\le i\\le n}X_i$，其 UMVUE 为 ==$\\hat\\theta_{\\mathrm{UMVUE}}=\\frac{n+1}{n}X_{(n)}$，精确方差为 $\\operatorname{Var}_\\theta(\\hat\\theta_{\\mathrm{UMVUE}})=\\frac{\\theta^2}{n(n+2)}=O(n^{-2})$==。\n- **同类非正则模型**：平移指数分布 $\\operatorname{Exp}(1,\\theta)$ 密度 $e^{-(x-\\theta)}\\mathbf{1}_{\\{x>\\theta\\}}$、双边均匀分布 $U(\\theta-1/2,\\theta+1/2)$ 均因支撑端点含 $\\theta$ 而使经典 CRLB 失效。",
+      "pitfall": "计算任何 Cramér–Rao 下界前，第一步必须检查密度表达式中是否出现依赖 $\\theta$ 的示性函数，切忌机械求 $\\partial_\\theta\\log f$ 代入公式。",
+      "tags": [
+        "支撑依赖参数",
+        "非正则模型",
+        "Cramér–Rao失效",
+        "超有效"
+      ],
+      "cardId": "kc-ch4-3",
+      "textbookRef": {
+        "bookTitle": "Evans & Rosenthal《概率与统计》",
+        "topic": "§6.4 正则条件与支撑依赖参数反例",
+        "pdfUrl": "materials/textbooks/evans-rosenthal-probability-statistics-utoronto.pdf",
+        "docFile": "evans-rosenthal-probability-statistics-utoronto.pdf",
+        "pageNum": 378,
+        "endPageNum": 386,
+        "totalPages": 774
+      }
+    },
+    {
+      "id": "cram-conv-06",
+      "categoryId": "conventions",
+      "chapterId": "ch1",
+      "tier": "S",
+      "title": "依概率与依分布收敛推不出 $L^1$ 矩收敛，须补一致可积性 UI",
+      "prompt": "写出 Vitali $L^1$ 收敛定理的充要条件，给出几乎必然收敛但期望不收敛的反例，并列出考场最常用的三条一致可积性充分判据。",
+      "answerMarkdown": "定义随机变量族 $\\mathcal{C}$ 一致可积 UI 为 $\\lim_{K\\to\\infty}\\sup_{X\\in\\mathcal{C}}\\mathbb{E}\\!\\left[|X|\\mathbf{1}_{\\{|X|>K\\}}\\right]=0$。\n\n- **Vitali 收敛定理**：设 $X_n\\in L^1$ 且 $X_n\\xrightarrow{p} X$，则 ==$X_n\\xrightarrow{L^1} X$ 当且仅当 $\\{X_n\\}$ 一致可积==；同样地，$X_n\\xrightarrow{d} X$ 且 $\\{X_n\\}$ 一致可积推出 $\\mathbb{E}[X_n]\\to\\mathbb{E}[X]$。\n- **经典反例**：在 $[0,1]$ 配 Lebesgue 测度上取 $X_n=n\\mathbf{1}_{[0,1/n]}$，满足 $X_n\\to 0$ a.s. 与依概率收敛，但 $\\mathbb{E}[X_n]=1\\not\\to 0$，原因正是尾部质量集中在宽度 $1/n$ 的尖峰上，破坏 UI。\n- **三条实操充分判据**：1. 控制函数支配 $|X_n|\\le Y\\in L^1$；2. 高阶矩一致有界 $\\sup_n\\mathbb{E}|X_n|^{1+\\delta}<\\infty$（$\\delta>0$，2021 P1 核心）；3. 存在超线性增函数 $G\\ge 0$ 且 $G(x)/x\\to\\infty$ 使 $\\sup_n\\mathbb{E}[G(|X_n|)]<\\infty$（de la Vallée-Poussin 判据）。",
+      "pitfall": "仅由 $\\sup_n\\mathbb{E}|X_n|<\\infty$（即 $L^1$ 有界）不能推出一致可积性，上述尖峰反例恰好满足 $\\sup_n\\mathbb{E}|X_n|=1<\\infty$。",
+      "tags": [
+        "一致可积性",
+        "Vitali定理",
+        "矩收敛",
+        "尖峰反例"
+      ],
+      "cardId": "kc-ch1-3",
+      "textbookRef": {
+        "bookTitle": "剑桥 Part II《概率与测度》讲义",
+        "topic": "Convergence in L1(P) and Uniform Integrability",
+        "pdfUrl": "materials/uni-notes/cambridge-part2-probability-and-measure.pdf",
+        "docFile": "cambridge-part2-probability-and-measure.pdf",
+        "pageNum": 65,
+        "endPageNum": 68,
+        "totalPages": 95
+      }
+    },
+    {
+      "id": "cram-conv-07",
+      "categoryId": "conventions",
+      "chapterId": "ch1",
+      "tier": "A",
+      "title": "两两独立不推联合独立，不相关也不推独立",
+      "prompt": "分别构造一个“两两独立但不联合独立”以及一个“边际均正态且不相关但不独立”的简洁反例。",
+      "answerMarkdown": "独立性是分布测度乘积性质，比二阶相关性与两两条件严格得多：\n\n- **两两独立但非联合独立**：独立抛两枚公平硬币，记 $A$ 为第 1 枚正面、$B$ 为第 2 枚正面、$C$ 为两枚同面。两两交事件概率均为 $1/4=(1/2)^2$，但 ==$\\mathbb{P}(A\\cap B\\cap C)=1/4\\neq 1/8=\\mathbb{P}(A)\\mathbb{P}(B)\\mathbb{P}(C)$==。\n- **边际正态且不相关但不独立**：设 $X\\sim N(0,1)$，独立取对称 Rademacher 变量 $S\\in\\{-1,+1\\}$，令 $Y=SX$。容易验证 $Y\\sim N(0,1)$ 且 $\\operatorname{Cov}(X,Y)=\\mathbb{E}[S]\\mathbb{E}[X^2]=0$，但 $|Y|=|X|$ 决定二者强烈相依，根源在于 $(X,Y)$ 不是联合二元正态分布。\n- **何时不相关等价于独立**：==仅在联合多元正态向量，或两个仅取两值的 Bernoulli 型随机变量之间，零协方差才等价于独立==。",
+      "pitfall": "看到“$X,Y$ 均为正态分布且 $\\operatorname{Cov}(X,Y)=0$”时，必须核对题目是否给出了“联合正态”前提；单靠边际正态无法推出独立。",
+      "tags": [
+        "两两独立",
+        "联合独立",
+        "不相关",
+        "联合正态"
+      ],
+      "cardId": "kc-ch1-1",
+      "textbookRef": {
+        "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+        "topic": "§2.1 独立性定义、充分条件与反例",
+        "pdfUrl": "materials/textbooks/durrett-pte-5e.pdf",
+        "docFile": "durrett-pte-5e.pdf",
+        "pageNum": 51,
+        "endPageNum": 58,
+        "totalPages": 490
+      }
+    },
+    {
+      "id": "cram-conv-08",
+      "categoryId": "conventions",
+      "chapterId": "ch3",
+      "tier": "S",
+      "title": "Itô 积分二阶修正 $\\frac{1}{2}f''\\mathrm{d}t$ 与 Stratonovich 区别",
+      "prompt": "为何 Itô 公式比经典链式法则多出二阶项 $\\frac{1}{2}f''(B_t)\\mathrm{d}t$？Itô 积分与 Stratonovich 积分在鞅性和微积分法则上有何取舍？",
+      "answerMarkdown": "由于标准布朗运动路径的二次变差满足 $[B]_t=t$（即启发式 $(\\mathrm{d}B_t)^2=\\mathrm{d}t$），黎曼和取点位置会实质改变随机积分极限：\n\n- **Itô 积分取左端点**：用 $H_{t_i}(B_{t_{i+1}}-B_{t_i})$ 逼近，因被积项仅依赖过去信息 $\\mathcal{F}_{t_i}$，==Itô 积分严格保持局部鞅性且满足 Itô 等距 $\\mathbb{E}[(\\int_0^t H_s\\,\\mathrm{d}B_s)^2]=\\mathbb{E}[\\int_0^t H_s^2\\,\\mathrm{d}s]$==，代价是链式法则多出二阶修正项：\n$$\\mathrm{d}f(t,B_t)=\\left(\\partial_t f+\\frac{1}{2}\\partial_{xx}f\\right)\\mathrm{d}t+\\partial_x f\\,\\mathrm{d}B_t$$\n特例给出 $\\int_0^t B_s\\,\\mathrm{d}B_s = \\frac{1}{2}(B_t^2 - t)$。\n- **Stratonovich 积分取中点**：用 $\\frac{1}{2}(H_{t_i}+H_{t_{i+1}})(B_{t_{i+1}}-B_{t_i})$ 逼近，记为 $\\int_0^t H_s\\circ\\mathrm{d}B_s$，满足普通牛顿–莱布尼茨链式法则 $\\int_0^t B_s\\circ\\mathrm{d}B_s=\\frac{1}{2}B_t^2$，但一般不再是鞅。\n- **精确换算公式**：==$\\int_0^t H_s\\circ\\mathrm{d}B_s = \\int_0^t H_s\\,\\mathrm{d}B_s + \\frac{1}{2}\\langle H, B\\rangle_t$==。",
+      "pitfall": "用 Itô 公式构造布朗运动鞅时，必须令漂移系数 $\\partial_t f + \\frac{1}{2}\\partial_{xx}f=0$，切勿漏掉系数 $\\frac{1}{2}$ 或把 $(\\mathrm{d}X_t)^2=\\sigma_t^2\\mathrm{d}t$ 漏乘扩散系数平方。",
+      "tags": [
+        "Itô公式",
+        "Stratonovich积分",
+        "二次变差",
+        "局部鞅"
+      ],
+      "cardId": "kc-ch3-3",
+      "textbookRef": {
+        "bookTitle": "Ramon van Handel《随机微积分、滤波与随机控制》",
+        "topic": "§4.4 The Itô Calculus & Quadratic Variation",
+        "pdfUrl": "materials/textbooks/van-handel-stochastic-calculus-filtering-control.pdf",
+        "docFile": "van-handel-stochastic-calculus-filtering-control.pdf",
+        "pageNum": 106,
+        "endPageNum": 111,
+        "totalPages": 265
+      }
+    },
+    {
+      "id": "cram-conv-09",
+      "categoryId": "conventions",
+      "chapterId": "ch5",
+      "tier": "S",
+      "title": "Wilks 定理在参数落于闭域边缘时破坏 $\\chi^2$ 极限",
+      "prompt": "广义似然比统计量 $-2\\log\\Lambda_n\\xrightarrow{d}\\chi_r^2$ 的核心前提是什么？当原假设参数落在参数空间边缘或出现不可识别冗余参数时极限如何变化？",
+      "answerMarkdown": "经典 Wilks 定理要求原假设真实参数 $\\theta_0$ 必须位于全局参数空间 $\\Theta$ 的==内点==，且模型在 $\\theta_0$ 邻域满足局部渐近正态性与可识别性。\n\n- **边缘参数导致投影锥极限**：若检验 $H_0:\\mu=0$ 对受限备择 $H_1:\\mu\\ge 0$，样本为 $X_i\\sim N(\\mu,1)$，受限 MLE 为 $\\hat\\mu_+=\\max(\\bar X_n,0)$，则 ==$-2\\log\\Lambda_n = n(\\hat\\mu_+)^2 = (\\max(Z,0))^2\\sim \\frac{1}{2}\\delta_0 + \\frac{1}{2}\\chi_1^2$==，不再是标准 $\\chi_1^2$ 分布。\n- **临界值纠偏**：上述 50–50 混合分布的上 $\\alpha$ 分位数为 $\\chi_{1,1-2\\alpha}^2$ 而不是 $\\chi_{1,1-\\alpha}^2$；若错误套用标准 $\\chi_1^2$ 临界值，检验会严重保守、功效下降。\n- **不可识别冗余参数失效**：例如检验两成分混合模型 $H_0:p=0$ 对 $H_1:p>0$ 时，原假设下第二成分参数 $\\mu_2$ 消失不可识别，$-2\\log\\Lambda_n$ 收敛于某高斯随机场上确界的平方。",
+      "pitfall": "在方差分量检验 $H_0:\\sigma_u^2=0$ 或受限单侧参数检验中，不可直接套用 Wilks $\\chi_r^2$ 结论，必须检验 $\\theta_0$ 是否为参数空间内点。",
+      "tags": [
+        "Wilks定理",
+        "边缘参数",
+        "半卡方混合",
+        "GLRT失效"
+      ],
+      "cardId": "kc-ch5-2",
+      "textbookRef": {
+        "bookTitle": "剑桥 Richard Nickl《统计学原理》",
+        "topic": "§2.2.3 广义似然比检验与 Wilks 渐近正则前提",
+        "pdfUrl": "materials/uni-notes/cambridge-nickl-principles-of-statistics.pdf",
+        "docFile": "cambridge-nickl-principles-of-statistics.pdf",
+        "pageNum": 26,
+        "endPageNum": 33,
+        "totalPages": 132
+      }
+    },
+    {
+      "id": "cram-conv-10",
+      "categoryId": "conventions",
+      "chapterId": "ch6",
+      "tier": "S",
+      "title": "Bayes 估计随损失函数变化：平方损失均值与绝对损失中位数",
+      "prompt": "在统计决策论中，如何由后验分布 $\\pi(\\theta\\mid x)$ 导出平方误差、绝对误差、加权平方误差与 0–1 损失对应的最优 Bayes 估计？",
+      "answerMarkdown": "Bayes 决策规则 $\\delta_\\pi(x)$ 通过逐点最小化后验期望损失 $\\mathbb{E}[L(\\theta,a)\\mid X=x]$ 得到：\n\n- **平方误差损失 $L(\\theta,a)=(\\theta-a)^2$**：求导置零得 ==$\\delta_\\pi(x)=\\mathbb{E}[\\theta\\mid X=x]$（后验均值）==，其最小后验风险恰好为后验方差 $\\operatorname{Var}(\\theta\\mid X=x)$。\n- **绝对误差损失 $L(\\theta,a)=|\\theta-a|$**：对分段积分求导得 ==$\\delta_\\pi(x)=\\operatorname{Med}(\\theta\\mid X=x)$（后验中位数）==，满足 $\\mathbb{P}(\\theta\\le a\\mid x)\\ge 1/2$ 且 $\\mathbb{P}(\\theta\\ge a\\mid x)\\ge 1/2$。\n- **加权平方损失 $L(\\theta,a)=w(\\theta)(\\theta-a)^2$**：导出加权后验均值 $\\delta_\\pi(x)=\\frac{\\mathbb{E}[\\theta w(\\theta)\\mid x]}{\\mathbb{E}[w(\\theta)\\mid x]}$。\n- **非对称线性损失与 0–1 损失**：分段线性损失 $c_1(\\theta-a)_++c_2(a-\\theta)_+$ 对应后验的 $\\frac{c_1}{c_1+c_2}$ 分位数；离散参数 0–1 损失对应后验众数 MAP。",
+      "pitfall": "千万不要默认“Bayes 估计就是后验均值”，题干若改为绝对损失、加权平方损失或相对误差 $(\\theta-a)^2/\\theta^2$，最优估计量会整体变化。",
+      "tags": [
+        "Bayes估计",
+        "损失函数",
+        "后验均值",
+        "后验中位数"
+      ],
+      "cardId": "kc-ch6-2",
+      "textbookRef": {
+        "bookTitle": "剑桥 Part IB《数理统计》讲义",
+        "topic": "Bayesian Estimation, Quadratic and Absolute Loss",
+        "pdfUrl": "materials/uni-notes/cambridge-part1b-statistics-lent.pdf",
+        "docFile": "cambridge-part1b-statistics-lent.pdf",
+        "pageNum": 15,
+        "endPageNum": 19,
+        "totalPages": 53
+      }
+    },
+    {
+      "id": "cram-cor-01",
+      "categoryId": "corollaries",
+      "chapterId": "ch1",
+      "tier": "S",
+      "title": "八大经典分布特征函数与独立可加性速背",
+      "prompt": "背出正态、泊松、二项、Gamma、卡方、Cauchy、Laplace 与对称均匀分布的特征函数，并标出哪些分布族对独立和封闭。",
+      "answerMarkdown": "采用统一约定 $\\varphi_X(t)=\\mathbb{E}[e^{itX}]$：\n\n- **正态 $N(\\mu,\\sigma^2)$**：==$\\varphi(t)=\\exp(i\\mu t-\\frac{1}{2}\\sigma^2 t^2)$==，独立线性组合仍正态。\n- **泊松 $\\operatorname{Poisson}(\\lambda)$**：==$\\varphi(t)=\\exp(\\lambda(e^{it}-1))$==，独立和参数 $\\lambda$ 直接相加。\n- **二项 $\\operatorname{Bin}(n,p)$**：$\\varphi(t)=(1-p+pe^{it})^n$，同 $p$ 独立和试验次数 $n$ 相加。\n- **Gamma $(\\alpha,\\lambda)$ 与指数 $\\operatorname{Exp}(\\lambda)$**：==$\\varphi(t)=(1-it/\\lambda)^{-\\alpha}$==，同尺度 $\\lambda$ 独立和形状参数 $\\alpha$ 相加；卡方 $\\chi_k^2=\\operatorname{Gamma}(k/2,1/2)$ 对应 $(1-2it)^{-k/2}$。\n- **Cauchy $(\\mu,\\gamma)$**：==$\\varphi(t)=\\exp(i\\mu t-\\gamma|t|)$==，独立同分布平均 $\\bar X_n$ 分布不变，属于 $\\alpha=1$ 稳定律。\n- **双指数 Laplace $(0,b)$**：$\\varphi(t)=(1+b^2 t^2)^{-1}$，与 Cauchy 互为 Fourier 对偶。\n- **对称均匀 $U(-a,a)$**：$\\varphi(t)=\\frac{\\sin(at)}{at}$，常用于验证特征函数在无穷远处衰减速率。",
+      "pitfall": "注意 Gamma 分布参数化差异：若用尺度参数 $\\beta=1/\\lambda$，则特征函数写为 $(1-i\\beta t)^{-\\alpha}$，做题前先确认密度分母定义。",
+      "tags": [
+        "特征函数速背",
+        "八大分布",
+        "可加性",
+        "稳定律"
+      ],
+      "cardId": "kc-ch1-2",
+      "textbookRef": {
+        "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+        "topic": "§3.3.1 常见分布特征函数与反演公式",
+        "pdfUrl": "materials/textbooks/durrett-pte-5e.pdf",
+        "docFile": "durrett-pte-5e.pdf",
+        "pageNum": 133,
+        "endPageNum": 142,
+        "totalPages": 490
+      }
+    },
+    {
+      "id": "cram-cor-02",
+      "categoryId": "corollaries",
+      "chapterId": "ch2",
+      "tier": "S",
+      "title": "条件方差全分解与 $L^2$ 条件期望正交投影",
+      "prompt": "写出条件期望塔性质、条件方差全分解公式、条件协方差全分解公式及均方误差最小预测定理。",
+      "answerMarkdown": "设 $X,Y\\in L^2$，$\\mathcal{H}\\subseteq\\mathcal{G}\\subseteq\\mathcal{F}$ 为子 $\\sigma$-代数：\n\n- **塔性质与已知提出**：$\\mathbb{E}[\\mathbb{E}[X\\mid\\mathcal{G}]\\mid\\mathcal{H}]=\\mathbb{E}[X\\mid\\mathcal{H}]$；若 $Z$ 关于 $\\mathcal{G}$ 可测且 $XZ\\in L^1$，则 $\\mathbb{E}[XZ\\mid\\mathcal{G}]=Z\\mathbb{E}[X\\mid\\mathcal{G}]$。\n- **条件方差全分解**：\n$$\\operatorname{Var}(X)=\\mathbb{E}[\\operatorname{Var}(X\\mid\\mathcal{G})]+\\operatorname{Var}(\\mathbb{E}[X\\mid\\mathcal{G}])$$\n==此式直接给出 Rao–Blackwell 降方差等式 $\\operatorname{Var}(\\mathbb{E}[X\\mid T])\\le\\operatorname{Var}(X)$ 以及分层随机和方差计算==。\n- **条件协方差全分解**：$\\operatorname{Cov}(X,Y)=\\mathbb{E}[\\operatorname{Cov}(X,Y\\mid\\mathcal{G})]+\\operatorname{Cov}(\\mathbb{E}[X\\mid\\mathcal{G}],\\mathbb{E}[Y\\mid\\mathcal{G}])$。\n- **$L^2$ 正交投影刻画**：$\\hat X=\\mathbb{E}[X\\mid\\mathcal{G}]$ 是 $L^2(\\mathcal{G})$ 中距 $X$ 均方距离最小的唯一元素，残差满足正交性 $\\mathbb{E}[(X-\\hat X)Z]=0$ 对任意 $Z\\in L^2(\\mathcal{G})$ 成立。",
+      "pitfall": "在随机和 $S_N=\\sum_{i=1}^N X_i$（$N$ 与 $\\{X_i\\}$ 独立）中，套用条件方差全分解立即得 $\\operatorname{Var}(S_N)=\\mathbb{E}[N]\\operatorname{Var}(X_1)+\\operatorname{Var}(N)(\\mathbb{E}[X_1])^2$，切勿漏掉第二项。",
+      "tags": [
+        "条件方差全分解",
+        "塔性质",
+        "正交投影",
+        "随机和"
+      ],
+      "cardId": "kc-ch2-1",
+      "textbookRef": {
+        "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+        "topic": "§4.1 关于 σ-代数的条件期望与 L2 投影",
+        "pdfUrl": "materials/textbooks/durrett-pte-5e.pdf",
+        "docFile": "durrett-pte-5e.pdf",
+        "pageNum": 214,
+        "endPageNum": 224,
+        "totalPages": 490
+      }
+    },
+    {
+      "id": "cram-cor-03",
+      "categoryId": "corollaries",
+      "chapterId": "ch2",
+      "tier": "S",
+      "title": "Lindeberg–Feller CLT 与 Berry–Esseen 收敛速率 $O(n^{-1/2})$",
+      "prompt": "写出三角阵列 Lindeberg 条件、Lyapunov 充分条件，以及 i.i.d. 有限三阶矩下的 Berry–Esseen 一致误差上界。",
+      "answerMarkdown": "设三角阵列行内独立，满足 $\\mathbb{E}[X_{nk}]=0$、$s_n^2=\\sum_{k=1}^{k_n}\\operatorname{Var}(X_{nk})>0$：\n\n- **Lindeberg 条件**：对任意 $\\varepsilon>0$，\n$$L_n(\\varepsilon)=\\frac{1}{s_n^2}\\sum_{k=1}^{k_n}\\mathbb{E}\\!\\left[X_{nk}^2\\mathbf{1}_{\\{|X_{nk}|>\\varepsilon s_n\\}}\\right]\\to 0$$\n==Lindeberg 条件等价于 $S_n/s_n\\xrightarrow{d} N(0,1)$ 且满足无穷小性 $\\max_k \\operatorname{Var}(X_{nk})/s_n^2\\to 0$==。\n- **Lyapunov 充分条件**：若存在 $\\delta>0$ 使 $\\frac{1}{s_n^{2+\\delta}}\\sum_{k=1}^{k_n}\\mathbb{E}|X_{nk}|^{2+\\delta}\\to 0$，则 Lindeberg 条件自动成立。\n- **Berry–Esseen 速率界**：对 i.i.d. 序列，若 $\\mu=\\mathbb{E}[X_1]$、$\\sigma^2=\\operatorname{Var}(X_1)>0$ 且 $\\rho=\\mathbb{E}|X_1-\\mu|^3<\\infty$，则\n$$\\sup_{x\\in\\mathbb{R}}\\left|\\mathbb{P}\\!\\left(\\frac{S_n-n\\mu}{\\sigma\\sqrt{n}}\\le x\\right)-\\Phi(x)\\right|\\le \\frac{C\\rho}{\\sigma^3\\sqrt{n}}$$\n==收敛速率为 $O(n^{-1/2})$，其中普适常数目前最佳界为 $C<0.4748$==。",
+      "pitfall": "若单行中存在某一项方差占总方差比例不趋于零，则即使整体趋于正态也不满足 Lindeberg 无穷小条件；检验不同方差独立和正态极限时优先算 $\\delta=1$ 的 Lyapunov 比值。",
+      "tags": [
+        "Lindeberg–Feller",
+        "Lyapunov条件",
+        "Berry–Esseen",
+        "收敛速率"
+      ],
+      "cardId": "kc-ch2-3",
+      "textbookRef": {
+        "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+        "topic": "§3.4.2–3.4.4 三角阵列 Lindeberg 与 Berry–Esseen",
+        "pdfUrl": "materials/textbooks/durrett-pte-5e.pdf",
+        "docFile": "durrett-pte-5e.pdf",
+        "pageNum": 156,
+        "endPageNum": 170,
+        "totalPages": 490
+      }
+    },
+    {
+      "id": "cram-cor-04",
+      "categoryId": "corollaries",
+      "chapterId": "ch2",
+      "tier": "S",
+      "title": "四大指数集中尾界：Hoeffding、Bernstein、McDiarmid 与 Azuma",
+      "prompt": "写出 Hoeffding、Bernstein、McDiarmid 与 Azuma–Hoeffding 四个指数尾界的精确指数项，说明何时必须用 Bernstein 替代 Hoeffding。",
+      "answerMarkdown": "对独立零均值变量或适应鞅差序列，四大指数集中界是高维概率的核心工具：\n\n- **Hoeffding 不等式**：独立 $X_i\\in[a_i,b_i]$，对任意 $t>0$，\n$$\\mathbb{P}\\!\\left(\\sum_{i=1}^n (X_i-\\mathbb{E}[X_i])\\ge t\\right)\\le \\exp\\!\\left(-\\frac{2t^2}{\\sum_{i=1}^n(b_i-a_i)^2}\\right)$$\n- **Bernstein 不等式**：独立零均值 $|X_i|\\le M$ 且 $\\sigma^2=\\sum_{i=1}^n\\operatorname{Var}(X_i)$，则\n$$\\mathbb{P}\\!\\left(\\sum_{i=1}^n X_i\\ge t\\right)\\le \\exp\\!\\left(-\\frac{t^2/2}{\\sigma^2 + Mt/3}\\right)$$\n==当单变量方差远小于振幅平方时，如稀疏 Bernoulli $p\\ll 1$，Bernstein 利用 $\\sigma^2$ 给出远紧于 Hoeffding 的次高斯/次指数双相尾界==。\n- **McDiarmid 有界差分不等式**：独立 $X_1,\\dots,X_n$，若替换第 $i$ 分量改变 $f$ 不超过 $c_i$，则 $\\mathbb{P}(f(X)-\\mathbb{E}[f(X)]\\ge t)\\le\\exp(-2t^2/\\sum c_i^2)$。\n- **Azuma–Hoeffding 鞅差界**：若鞅差满足 $|M_i-M_{i-1}|\\le c_i$ a.s.，则 $\\mathbb{P}(M_n-M_0\\ge t)\\le\\exp(-t^2/(2\\sum c_i^2))$（若在适应区间 $[A_i,B_i]$ 宽为 $c_i$，分母为 $c_i^2/4$，分子系数还原为 $2$）。",
+      "pitfall": "注意 Azuma 界写 $|D_i|\\le c_i$ 时区间宽度为 $2c_i$，因此指数分母是 $2\\sum c_i^2$，分子不是 $2t^2$；写区间长度 $b_i-a_i$ 时才出现系数 $2t^2$。",
+      "tags": [
+        "Hoeffding",
+        "Bernstein",
+        "McDiarmid",
+        "Azuma鞅差界"
+      ],
+      "cardId": "kc-ch2-3",
+      "textbookRef": {
+        "bookTitle": "Vershynin《高维概率论》2e",
+        "topic": "§2.2–2.8 Hoeffding、次高斯与 Bernstein 尾界",
+        "pdfUrl": "materials/textbooks/vershynin-high-dimensional-probability-2e.pdf",
+        "docFile": "vershynin-high-dimensional-probability-2e.pdf",
+        "pageNum": 36,
+        "endPageNum": 57,
+        "totalPages": 341
+      }
+    },
+    {
+      "id": "cram-cor-05",
+      "categoryId": "corollaries",
+      "chapterId": "ch3",
+      "tier": "S",
+      "title": "布朗运动反射原理、二次变差与经典三鞅",
+      "prompt": "写出标准布朗运动最大值 $M_t=\\sup_{0\\le s\\le t}B_s$ 的反射原理分布、二次变差 $[B]_t$，以及常用于求首出时矩的三族鞅。",
+      "answerMarkdown": "设 $\\{B_t\\}_{t\\ge 0}$ 为从 $0$ 出发的标准一维布朗运动：\n\n- **反射原理与最大值分布**：对任意 $a>0$，令 $T_a=\\inf\\{t\\ge 0:B_t=a\\}$，由强马氏性与对称性得 ==$\\mathbb{P}(M_t\\ge a)=\\mathbb{P}(T_a\\le t)=2\\mathbb{P}(B_t\\ge a)=\\mathbb{P}(|B_t|\\ge a)$==，从而 $M_t\\stackrel{d}{=}|B_t|$；进一步对 $m\\ge 0$ 与 $b\\le m$ 有 $\\mathbb{P}(M_t\\ge m, B_t\\le b)=\\mathbb{P}(B_t\\ge 2m-b)$。\n- **二次变差**：沿任意细化网格 $\\|\\Pi_n\\|\\to 0$，==$\\sum (B_{t_k}-B_{t_{k-1}})^2\\xrightarrow{L^2} t$，记为 $[B]_t=t$==，且路径几乎必然处处不可微、总变差无穷。\n- **考场三大鞅与首出时矩**：$B_t$、$B_t^2-t$、$\\exp(\\theta B_t-\\frac{1}{2}\\theta^2 t)$ 均为连续鞅；对对称区间 $(-a,a)$ 首出时 $\\tau_a$，利用偶对称指数鞅 $\\cosh(\\theta B_t)e^{-\\theta^2 t/2}$ 立即得 ==$\\mathbb{E}[e^{-\\lambda\\tau_a}]=\\frac{1}{\\cosh(a\\sqrt{2\\lambda})}$==，展开得 $\\mathbb{E}[\\tau_a]=a^2$、$\\mathbb{E}[\\tau_a^2]=\\frac{5}{3}a^4$（2026 P4 原题）。",
+      "pitfall": "对单边首达时 $T_a$，$\\mathbb{E}[e^{-\\lambda T_a}]=e^{-a\\sqrt{2\\lambda}}$，由此可知 $\\mathbb{E}[T_a]=+\\infty$，不可对 $B_{T_a}^2-T_a$ 套用无界停时得出有限期望。",
+      "tags": [
+        "布朗运动",
+        "反射原理",
+        "二次变差",
+        "首出时矩"
+      ],
+      "cardId": "kc-ch3-3",
+      "textbookRef": {
+        "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+        "topic": "§7.2–7.4 强马氏性、反射原理与路径性质",
+        "pdfUrl": "materials/textbooks/durrett-pte-5e.pdf",
+        "docFile": "durrett-pte-5e.pdf",
+        "pageNum": 368,
+        "endPageNum": 386,
+        "totalPages": 490
+      }
+    },
+    {
+      "id": "cram-cor-06",
+      "categoryId": "corollaries",
+      "chapterId": "ch3",
+      "tier": "S",
+      "title": "马尔可夫链细致平稳与谱隙混合时间界",
+      "prompt": "写出细致平稳方程、可逆链绝对谱隙 $\\gamma_*$ 与松弛时间 $t_{\\mathrm{rel}}$ 的定义，以及全变差混合时间的双边谱界。",
+      "answerMarkdown": "设有限不可约非周期马氏链转移矩阵为 $P$，平稳分布为 $\\pi$：\n\n- **细致平稳方程**：若存在概率分布 $\\pi$ 使 ==$\\pi(x)P(x,y)=\\pi(y)P(y,x)$ 对所有 $x,y$ 成立==，则 $\\pi$ 必为平稳分布，且 $P$ 在内积 $\\langle f,g\\rangle_\\pi=\\sum_x f(x)g(x)\\pi(x)$ 下是自伴算子，特征值全为实数 $1=\\lambda_1>\\lambda_2\\ge\\dots\\ge\\lambda_n>-1$。\n- **绝对谱隙与松弛时间**：定义 $\\lambda_*=\\max\\{|\\lambda_2|,|\\lambda_n|\\}$、绝对谱隙 $\\gamma_*=1-\\lambda_*$ 与松弛时间 $t_{\\mathrm{rel}}=1/\\gamma_*$。\n- **全变差 $L^2$ 指数衰减与混合时间双边夹逼**：\n$$\\|P^t(x,\\cdot)-\\pi\\|_{\\mathrm{TV}}\\le \\frac{1}{2}\\sqrt{\\frac{1-\\pi(x)}{\\pi(x)}}\\,\\lambda_*^t$$\n==由此导出可逆链混合时间双边夹逼 $(t_{\\mathrm{rel}}-1)\\log\\frac{1}{2\\varepsilon}\\le t_{\\mathrm{mix}}(\\varepsilon)\\le t_{\\mathrm{rel}}\\log\\frac{1}{\\varepsilon\\pi_{\\min}}$==。",
+      "pitfall": "若链非惰性，负特征值 $\\lambda_n$ 可能接近 $-1$（接近周期链），此时决定混合速率的是绝对谱隙 $1-\\max(|\\lambda_2|,|\\lambda_n|)$ 而不是 $1-\\lambda_2$；改成惰性链 $\\tilde P=\\frac{1}{2}(I+P)$ 可消除负特征值。",
+      "tags": [
+        "细致平稳",
+        "谱隙",
+        "混合时间",
+        "可逆马氏链"
+      ],
+      "cardId": "kc-ch3-2",
+      "textbookRef": {
+        "bookTitle": "Levin–Peres–Wilmer《马尔可夫链与混合时间》2e",
+        "topic": "Ch. 12.1–12.2 可逆链谱分解、松弛时间与混合时间界",
+        "pdfUrl": "materials/textbooks/levin-peres-wilmer-markov-mixing-2e.pdf",
+        "docFile": "levin-peres-wilmer-markov-mixing-2e.pdf",
+        "pageNum": 177,
+        "endPageNum": 185,
+        "totalPages": 461
+      }
+    },
+    {
+      "id": "cram-cor-07",
+      "categoryId": "corollaries",
+      "chapterId": "ch4",
+      "tier": "S",
+      "title": "指数族因子分解与满秩自然充分完备统计量",
+      "prompt": "写出正则指数族的规范形式、对数配分函数 $A(\\eta)$ 的一二阶导数性质，以及自然充分统计量 $T(X)$ 完备的经典充分条件。",
+      "answerMarkdown": "若分布族密度或概率质量函数可写为规范指数族形式：\n$$f(x;\\theta)=h(x)\\exp\\!\\left(\\eta(\\theta)^\\top T(x)-A(\\theta)\\right)$$\n\n- **充分性与完备性**：由 Neyman 因子分解定理，$T(X)$ 必为充分统计量；==若自然参数像集 $\\eta(\\Theta)$ 包含 $\\mathbb{R}^k$ 中的非空开集（满秩指数族），则 $T(X)$ 必为完备充分统计量==。\n- **对数配分函数生成累积量**：以自然参数 $\\eta$ 表示配分函数 $A(\\eta)=\\log\\int h(x)e^{\\eta^\\top T(x)}\\,\\mathrm{d}\\mu(x)$，在自然参数空间内点处无穷次可微，且\n$$\\nabla A(\\eta)=\\mathbb{E}_\\eta[T(X)], \\qquad \\nabla^2 A(\\eta)=\\operatorname{Cov}_\\eta(T(X))=I(\\eta)$$\n- **曲指数族警示**：若参数维数低于自然统计量维数导致 $\\eta(\\Theta)$ 退化为低维曲面，如 $N(\\theta,\\theta^2)$ 中 $\\eta=(\\theta^{-1},-\\frac{1}{2}\\theta^{-2})$，则 $T=(\\sum X_i,\\sum X_i^2)$ 仍充分但不再完备。",
+      "pitfall": "证明完备性前必须检查自然参数向量各分量之间是否存在确定性函数约束；一旦存在约束形成曲指数族，就不能直接引用指数族完备定理。",
+      "tags": [
+        "指数族",
+        "完备充分统计量",
+        "对数配分函数",
+        "曲指数族"
+      ],
+      "cardId": "kc-ch4-2",
+      "textbookRef": {
+        "bookTitle": "Evans & Rosenthal《概率与统计》",
+        "topic": "§6.1 & §8.1 因子分解、指数族与完备充分统计量",
+        "pdfUrl": "materials/textbooks/evans-rosenthal-probability-statistics-utoronto.pdf",
+        "docFile": "evans-rosenthal-probability-statistics-utoronto.pdf",
+        "pageNum": 316,
+        "endPageNum": 326,
+        "totalPages": 774
+      }
+    },
+    {
+      "id": "cram-cor-08",
+      "categoryId": "corollaries",
+      "chapterId": "ch4",
+      "tier": "S",
+      "title": "Rao–Blackwell 降方差与 Lehmann–Scheffé UMVUE 构造",
+      "prompt": "陈述 Rao–Blackwell 定理、Lehmann–Scheffé 定理与 Basu 定理，总结在真题中一步构造 UMVUE 的标准流程。",
+      "answerMarkdown": "寻找一致最小方差无偏估计 UMVUE 的三连定理构成古典点估计核心引擎：\n\n- **Rao–Blackwell 定理**：若 $T$ 是充分统计量且 $\\tilde g(X)$ 是 $g(\\theta)$ 的无偏估计，则 $\\hat g(T)=\\mathbb{E}[\\tilde g(X)\\mid T]$ 不依赖 $\\theta$、仍无偏，且由条件方差分解得 ==$\\operatorname{Var}_\\theta(\\hat g(T))=\\operatorname{Var}_\\theta(\\tilde g)-\\mathbb{E}_\\theta[\\operatorname{Var}(\\tilde g\\mid T)]\\le\\operatorname{Var}_\\theta(\\tilde g)$==。\n- **Lehmann–Scheffé 定理**：==若 $T$ 是完备充分统计量，则任何仅依赖 $T$ 的无偏估计 $\\hat g(T)$ 必是几乎处处唯一的 UMVUE==。\n- **Basu 定理**：若 $T$ 完备充分而 $V$ 为辅助统计量（分布不依赖 $\\theta$），则 $T$ 与 $V$ 相互独立；常用于免积分计算 $\\mathbb{E}[h(T,V)\\mid T]$（如 2022 P5 信噪比 UMVUE）。\n- **实操两路并进**：可直接找函数 $\\varphi(T)$ 使 $\\mathbb{E}[\\varphi(T)]=g(\\theta)$，或任取极简无偏估计如示性函数 $\\mathbf{1}_{\\{X_1=k\\}}$ 对 $T$ 求条件期望。",
+      "pitfall": "若 $T$ 充分但不完备，Rao–Blackwell 仍能降方差，但无法保证得到 UMVUE，甚至 UMVUE 可能根本不存在。",
+      "tags": [
+        "Rao–Blackwell",
+        "Lehmann–Scheffé",
+        "Basu定理",
+        "UMVUE"
+      ],
+      "cardId": "kc-ch4-2",
+      "textbookRef": {
+        "bookTitle": "Evans & Rosenthal《概率与统计》",
+        "topic": "§8.1 无偏估计、Rao–Blackwell 与 Lehmann–Scheffé",
+        "pdfUrl": "materials/textbooks/evans-rosenthal-probability-statistics-utoronto.pdf",
+        "docFile": "evans-rosenthal-probability-statistics-utoronto.pdf",
+        "pageNum": 451,
+        "endPageNum": 460,
+        "totalPages": 774
+      }
+    },
+    {
+      "id": "cram-cor-09",
+      "categoryId": "corollaries",
+      "chapterId": "ch4",
+      "tier": "S",
+      "title": "Cramér–Rao 方差下界与下界可达充要条件",
+      "prompt": "写出标量与多维参数的 Cramér–Rao 信息不等式，说明无偏估计达到 CRLB 下界的精确充要条件。",
+      "answerMarkdown": "在正则条件下，设 $\\hat g(X)$ 为 $g(\\theta)$ 的无偏估计，对数似然得分 $S(\\theta;X)=\\nabla_\\theta\\log L(\\theta;X)$：\n\n- **标量与向量信息下界**：\n$$\\operatorname{Var}_\\theta(\\hat g)\\ge \\frac{[g'(\\theta)]^2}{I_n(\\theta)}, \\qquad \\operatorname{Cov}_\\theta(\\hat g)\\succeq J_g(\\theta)I_n(\\theta)^{-1}J_g(\\theta)^\\top$$\n其证明实质就是对 $\\hat g(X)-g(\\theta)$ 与得分 $S(\\theta;X)$ 应用 Cauchy–Schwarz 不等式，并利用 $\\operatorname{Cov}_\\theta(\\hat g,S)=g'(\\theta)$。\n- **下界可达充要条件**：等号成立当且仅当 Cauchy–Schwarz 取等，即存在非随机函数 $a(\\theta)$ 使 ==$\\hat g(X)-g(\\theta)=a(\\theta)\\partial_\\theta\\log L(\\theta;X)$ a.s.==。\n- **指数族等价刻画**：==单参数正则模型中存在达到 CRLB 的无偏估计，当且仅当分布属于单参数指数族且待估函数 $g(\\theta)$ 恰好是自然充分统计量的线性函数期望==。",
+      "pitfall": "UMVUE 的方差不一定能达到 Cramér–Rao 下界！例如正态样本方差 $S^2$ 是 $\\sigma^2$ 的 UMVUE，但 $\\hat\\sigma^2$ 对 $\\sigma$ 或指数族非线性变换函数如 $e^{-\\lambda}$ 的 UMVUE 均严格大于 CRLB。",
+      "tags": [
+        "Cramér–Rao下界",
+        "信息不等式",
+        "有效估计",
+        "可达条件"
+      ],
+      "cardId": "kc-ch4-3",
+      "textbookRef": {
+        "bookTitle": "Evans & Rosenthal《概率与统计》",
+        "topic": "§6.4 & §8.1 Cramér–Rao 下界与有效估计充要条件",
+        "pdfUrl": "materials/textbooks/evans-rosenthal-probability-statistics-utoronto.pdf",
+        "docFile": "evans-rosenthal-probability-statistics-utoronto.pdf",
+        "pageNum": 379,
+        "endPageNum": 386,
+        "totalPages": 774
+      }
+    },
+    {
+      "id": "cram-cor-10",
+      "categoryId": "corollaries",
+      "chapterId": "ch5",
+      "tier": "S",
+      "title": "Neyman–Pearson 基本引理与 Karlin–Rubin 单边 UMP",
+      "prompt": "写出 Neyman–Pearson 似然比检验的精确随机化结构，以及单调似然比 MLR 族存在单边一致最优检验 UMP 的 Karlin–Rubin 定理。",
+      "answerMarkdown": "假设检验最优性理论由简单假设与单边复合假设两大基石构成：\n\n- **Neyman–Pearson 引理**：检验 $H_0:f_0$ 对 $H_1:f_1$，定义随机化检验函数 $\\phi^*(x)\\in[0,1]$：\n$$\\phi^*(x)=\\begin{cases}1, & f_1(x)>k f_0(x),\\\\ \\gamma, & f_1(x)=k f_0(x),\\\\ 0, & f_1(x)<k f_0(x)\\end{cases}$$\n==只要常数 $k\\ge 0$ 与 $\\gamma\\in[0,1]$ 使 $\\mathbb{E}_0[\\phi^*(X)]=\\alpha$，则 $\\phi^*$ 在所有水平不超过 $\\alpha$ 的检验中具有最大功效 $\\mathbb{E}_1[\\phi^*(X)]$==。\n- **Karlin–Rubin 定理**：若单参数族 $\\{f_\\theta\\}$ 关于实统计量 $T(X)$ 具有单调非减似然比 MLR，即 $\\theta_2>\\theta_1$ 时 $f_{\\theta_2}(x)/f_{\\theta_1}(x)$ 是 $T(x)$ 的非减函数，则对单边检验 $H_0:\\theta\\le\\theta_0$ vs $H_1:\\theta>\\theta_0$，==以 $T(X)>c$ 为拒绝域的检验是水平 $\\alpha$ 的一致最优检验 UMP==，且功效函数 $\\beta(\\theta)$ 关于 $\\theta$ 非减。\n- **双边检验无 UMP**：对 $H_0:\\theta=\\theta_0$ vs $H_1:\\theta\\neq\\theta_0$，左右两翼最优拒绝域方向相反，因此一般不存在 UMP，需退而求无偏一致最优检验 UMPU。",
+      "pitfall": "对于单参数指数族 $h(x)\\exp(\\eta(\\theta)T(x)-A(\\theta))$，只要 $\\eta(\\theta)$ 严格递增则自动满足关于 $T(X)$ 的 MLR；离散分布必须写出临界点随机化概率 $\\gamma$ 才能精确达到水平 $\\alpha$。",
+      "tags": [
+        "Neyman–Pearson",
+        "Karlin–Rubin",
+        "单调似然比",
+        "UMP检验"
+      ],
+      "cardId": "kc-ch5-1",
+      "textbookRef": {
+        "bookTitle": "Evans & Rosenthal《概率与统计》",
+        "topic": "§8.2 Neyman–Pearson 基本引理与单调似然比 UMP",
+        "pdfUrl": "materials/textbooks/evans-rosenthal-probability-statistics-utoronto.pdf",
+        "docFile": "evans-rosenthal-probability-statistics-utoronto.pdf",
+        "pageNum": 460,
+        "endPageNum": 474,
+        "totalPages": 774
+      }
+    },
+    {
+      "id": "cram-cor-11",
+      "categoryId": "corollaries",
+      "chapterId": "ch5",
+      "tier": "S",
+      "title": "高斯线性模型 Cochran 正交独立性与 Gauss–Markov BLUE",
+      "prompt": "在满列秩线性模型 $Y=X\\beta+\\varepsilon$ 中，区分 Gauss–Markov 定理与正态 Cochran 分解各自依赖的假设与核心结论。",
+      "answerMarkdown": "设 $X\\in\\mathbb{R}^{n\\times p}$ 列满秩，记帽子矩阵 $H=X(X^\\top X)^{-1}X^\\top$ 与残差投影 $M=I_n-H$：\n\n- **Gauss–Markov 定理无需正态假设**：仅需 $\\mathbb{E}[\\varepsilon]=0$ 且 $\\operatorname{Cov}(\\varepsilon)=\\sigma^2 I_n$，则 ==$\\hat\\beta=(X^\\top X)^{-1}X^\\top Y$ 对任意线性泛函 $c^\\top\\beta$ 的估计 $c^\\top\\hat\\beta$ 都是最佳线性无偏估计 BLUE==，即 $\\operatorname{Cov}(\\tilde\\beta)-\\operatorname{Cov}(\\hat\\beta)\\succeq 0$。\n- **正态假设下的 Cochran 正交分解**：追加 $\\varepsilon\\sim N(0,\\sigma^2 I_n)$ 后，因 $H$、$M$ 均为对称幂等阵且 $HM=0$，有正交分解 $\\|Y\\|^2=\\|HY\\|^2+\\|MY\\|^2$，导出：\n$$\\hat\\beta\\sim N(\\beta,\\sigma^2(X^\\top X)^{-1}), \\quad \\frac{\\mathrm{RSS}}{\\sigma^2}=\\frac{\\|MY\\|^2}{\\sigma^2}\\sim\\chi_{n-p}^2, \\quad \\hat\\beta\\perp\\!\\!\\!\\perp \\mathrm{RSS}$$\n- **线性假设精确 $F$ 检验**：检验 $H_0:C\\beta=d$（$C\\in\\mathbb{R}^{q\\times p}$ 行满秩），统计量 ==$F=\\frac{(C\\hat\\beta-d)^\\top(C(X^\\top X)^{-1}C^\\top)^{-1}(C\\hat\\beta-d)/q}{\\mathrm{RSS}/(n-p)}\\sim F_{q,n-p}$==。",
+      "pitfall": "若误差协方差为一般正定矩阵 $\\sigma^2\\Sigma$，普通最小二乘 OLS 仍无偏但不再是 BLUE，必须换为广义最小二乘 GLS $\\hat\\beta_{\\mathrm{GLS}}=(X^\\top\\Sigma^{-1}X)^{-1}X^\\top\\Sigma^{-1}Y$。",
+      "tags": [
+        "Gauss–Markov",
+        "Cochran定理",
+        "正交投影",
+        "线性模型"
+      ],
+      "cardId": "kc-ch5-3",
+      "textbookRef": {
+        "bookTitle": "剑桥 Part IB《数理统计》讲义",
+        "topic": "Linear Models, Gauss–Markov and Normal Projection Theory",
+        "pdfUrl": "materials/uni-notes/cambridge-part1b-statistics-lent.pdf",
+        "docFile": "cambridge-part1b-statistics-lent.pdf",
+        "pageNum": 37,
+        "endPageNum": 48,
+        "totalPages": 53
+      }
+    },
+    {
+      "id": "cram-cor-12",
+      "categoryId": "corollaries",
+      "chapterId": "ch6",
+      "tier": "S",
+      "title": "共轭先验四大家族与一维 Kalman 稳态 Riccati 增益",
+      "prompt": "写出正态、二项、泊松、多元正态共轭更新规律，以及一维线性高斯状态空间模型的稳态 Kalman 滤波增益公式。",
+      "answerMarkdown": "贝叶斯共轭族与线性高斯滤波的本质都是正态或指数族充分统计量的在线精度叠加：\n\n- **四大核心共轭更新**：\n  - Binomial $(n,\\theta)$ 配 $\\operatorname{Beta}(\\alpha,\\beta)$，后验为 $\\operatorname{Beta}(\\alpha+S,\\beta+n-S)$。\n  - Poisson $(\\lambda)$ 配 $\\operatorname{Gamma}(\\alpha,\\beta)$，后验为 $\\operatorname{Gamma}(\\alpha+\\sum X_i,\\beta+n)$。\n  - Normal $N(\\mu,\\sigma^2)$（$\\sigma^2$ 已知）配 $N(\\mu_0,\\tau_0^2)$，==后验精度等于先验精度加数据精度 $\\tau_n^{-2}=\\tau_0^{-2}+n\\sigma^{-2}$，后验均值是先验均值与样本均值的精度加权平均==。\n  - Normal 未知均值与方差配 Normal–Inverse-Gamma，后验仍为同族且边际均值后验为非标准 $t$ 分布。\n- **一维稳态 Kalman 滤波**：状态 $X_{t+1}=aX_t+w_t$（$w_t\\sim N(0,Q)$），观测 $Y_t=cX_t+v_t$（$v_t\\sim N(0,R)$）。一步预测方差稳态值 $P_\\infty>0$ 满足离散代数 Riccati 方程：\n$$P_\\infty = a^2\\left(P_\\infty - \\frac{c^2 P_\\infty^2}{c^2 P_\\infty + R}\\right) + Q$$\n==稳态 Kalman 增益为 $K_\\infty=\\frac{cP_\\infty}{c^2 P_\\infty + R}$，状态更新 $\\hat X_{t\\mid t}=\\hat X_{t\\mid t-1}+K_\\infty(Y_t-c\\hat X_{t\\mid t-1})$==。",
+      "pitfall": "在正态共轭与 Kalman 更新中，权重永远正比于精度（方差的倒数）而不是方差本身；观测噪声 $R\\to 0$ 时 $K_\\infty\\to 1/c$，完全信任新观测。",
+      "tags": [
+        "共轭先验",
+        "精度加权",
+        "Kalman滤波",
+        "Riccati方程"
+      ],
+      "cardId": "kc-ch6-1",
+      "textbookRef": {
+        "bookTitle": "Ramon van Handel《随机微积分、滤波与随机控制》",
+        "topic": "§7.3 The Kalman–Bucy Filter & Riccati Equation",
+        "pdfUrl": "materials/textbooks/van-handel-stochastic-calculus-filtering-control.pdf",
+        "docFile": "van-handel-stochastic-calculus-filtering-control.pdf",
+        "pageNum": 191,
+        "endPageNum": 198,
+        "totalPages": 265
+      }
+    },
+    {
+      "id": "cram-tbl-01",
+      "categoryId": "tables",
+      "chapterId": "ch1",
+      "tier": "S",
+      "title": "四类随机收敛模式蕴含链、逆推条件与反例对照表",
+      "prompt": "默写出 a.s.、$L^p$、依概率、依分布四种收敛之间的精确蕴含方向、逆推所缺条件以及各自标志性反例。",
+      "answerMarkdown": "核心蕴含骨架为 ==a.s. 与 $L^p$ 均推出依概率收敛，依概率收敛推出依分布收敛；a.s. 与 $L^p$ 互不蕴含==。\n\n| 收敛方向 | 是否无条件成立 | 逆推或跨越所缺核心条件 | 经典反例 |\n| :--- | :--- | :--- | :--- |\n| a.s. 推依概率 | 是 | 依概率推 a.s. 需取子列，或补快速尾和 $\\sum \\mathbb{P}(\\vert X_n-X\\vert >\\varepsilon)<\\infty$ | 打字机序列 $X_n=\\mathbf{1}_{I_n}$ |\n| $L^p$ 推依概率 | 是（Markov） | 依概率推 $L^p$ 需补 $\\{\\vert X_n\\vert^p\\}$ 一致可积 UI | 尖峰序列 $X_n=n^{1/p}\\mathbf{1}_{[0,1/n]}$ |\n| a.s. 与 $L^1$ 互推 | 均不成立 | a.s. 加 UI 推 $L^1$；$L^1$ 仅推沿子列 a.s. | 尖峰（a.s. 非 $L^1$）与打字机（$L^1$ 非 a.s.） |\n| 依概率推依分布 | 是 | 极限为常数 $c$ 时依分布等价于依概率；一般用 Skorokhod 重建空间 | $X_n\\equiv Z\\sim N(0,1)$ 与 $X=-Z$ |\n| 依分布推矩收敛 | 否 | 需补高阶矩一致有界 $\\sup_n\\mathbb{E}\\vert X_n\\vert^r\\le C$（$r>s$） | $X_n=n\\mathbf{1}_{\\{U<1/n\\}}\\xrightarrow{d} 0$ |",
+      "pitfall": "注意 Slutsky 定理允许将 $X_n\\xrightarrow{d} X$ 与 $Y_n\\xrightarrow{p} c$（常数）组合成联合弱收敛，但若两个序列都仅依分布收敛，不能直接推出和或积的弱收敛。",
+      "tags": [
+        "收敛模式表",
+        "一致可积",
+        "反例汇总",
+        "Skorokhod"
+      ],
+      "cardId": "kc-ch1-3",
+      "textbookRef": {
+        "bookTitle": "剑桥 Part II《概率与测度》讲义",
+        "topic": "Convergence of Measurable Functions & UI",
+        "pdfUrl": "materials/uni-notes/cambridge-part2-probability-and-measure.pdf",
+        "docFile": "cambridge-part2-probability-and-measure.pdf",
+        "pageNum": 29,
+        "endPageNum": 35,
+        "totalPages": 95
+      }
+    },
+    {
+      "id": "cram-tbl-02",
+      "categoryId": "tables",
+      "chapterId": "ch2",
+      "tier": "S",
+      "title": "六大概率尾界与集中不等式选型对照表",
+      "prompt": "面对不同类型的随机变量与依赖结构，如何在 Markov、Chebyshev、Chernoff、Hoeffding、Bernstein 与 McDiarmid/Azuma 之间迅速选型？",
+      "answerMarkdown": "按信息利用程度从低阶矩到指数矩逐级收紧，==选型口诀：有方差比振幅小很多选 Bernstein，非加性函数选 McDiarmid，相依滤子选 Azuma==。\n\n| 不等式 | 核心前提 | 右尾上界形式 | 衰减速率与特色 |\n| :--- | :--- | :--- | :--- |\n| Markov | $X\\ge 0$，$\\mathbb{E}[X]<\\infty$ | $\\mathbb{E}[X]/t$ | 仅需一阶矩，多项式阶 $O(t^{-1})$ |\n| Chebyshev | $\\operatorname{Var}(X)=\\sigma^2<\\infty$ | $\\sigma^2/t^2$ | 无需独立性，多项式阶 $O(t^{-2})$ |\n| Chernoff | 存在指数矩 $\\mathbb{E}[e^{\\lambda X}]$ | $\\inf_{\\lambda>0}e^{-\\lambda t}\\mathbb{E}[e^{\\lambda X}]$ | 通用母法，产生最优指数速率 |\n| Hoeffding | 独立 $X_i\\in[a_i,b_i]$ | $\\exp(-2t^2/\\sum(b_i-a_i)^2)$ | 仅看区间宽度，忽略方差信息 |\n| Bernstein | 独立零均值 $\\vert X_i\\vert\\le M$，方差和 $\\sigma^2$ | $\\exp(-\\frac{t^2/2}{\\sigma^2+Mt/3})$ | 混合次高斯与次指数双相自适应 |\n| McDiarmid | 独立输入，$f$ 具逐坐标有界差分 $c_i$ | $\\exp(-2t^2/\\sum c_i^2)$ | 借 Doob 鞅处理任意复杂函数 |\n| Azuma–Hoeffding | 鞅差 $\\vert M_i-M_{i-1}\\vert\\le c_i$ | $\\exp(-t^2/(2\\sum c_i^2))$ | 摆脱独立性，直接控相依过程 |",
+      "pitfall": "在泊松或次指数变量和的尾部估计中，次高斯 Hoeffding 不适用，必须转用次指数 Bernstein 不等式，其指数项在小偏差呈二次、大偏差呈线性。",
+      "tags": [
+        "集中不等式表",
+        "Chernoff",
+        "Bernstein",
+        "McDiarmid"
+      ],
+      "cardId": "kc-ch2-3",
+      "textbookRef": {
+        "bookTitle": "Vershynin《高维概率论》2e",
+        "topic": "Ch. 2 Concentration of Sums of Independent RVs",
+        "pdfUrl": "materials/textbooks/vershynin-high-dimensional-probability-2e.pdf",
+        "docFile": "vershynin-high-dimensional-probability-2e.pdf",
+        "pageNum": 36,
+        "endPageNum": 57,
+        "totalPages": 341
+      }
+    },
+    {
+      "id": "cram-tbl-03",
+      "categoryId": "tables",
+      "chapterId": "ch3",
+      "tier": "S",
+      "title": "离散鞅、上鞅、下鞅与局部鞅核心定理速查表",
+      "prompt": "梳理鞅、下鞅、上鞅、UI 鞅与局部鞅在定义方向、Doob 最大不等式、收敛定理与可选停时上的精确差异。",
+      "answerMarkdown": "口诀记忆：==下鞅期望单调不减（如凸函数作用于鞅 $|M_n|^p$），上鞅期望单调不增（非负上鞅恒几乎必然收敛）==。\n\n| 对象或定理 | 关键不等式或条件 | 核心结论 | 常见失效陷阱 |\n| :--- | :--- | :--- | :--- |\n| 下鞅 / 上鞅 | $\\mathbb{E}[X_{n+1}\\mid\\mathcal{F}_n]\\ge X_n$ / $\\le X_n$ | 凸函数把鞅变为下鞅；Doob 分解唯一拆出可预测项 | 凹函数反方向变为上鞅 |\n| Doob 最大不等式 | 非负下鞅 $X_n\\ge 0$，$p>1$ | $\\lambda\\mathbb{P}(\\max_{k\\le n}X_k\\ge\\lambda)\\le\\mathbb{E}[X_n\\mathbf{1}_{\\{\\max\\ge\\lambda\\}}]$ | $L^p$ 界 $\\|X_n^*\\|_p\\le\\frac{p}{p-1}\\|X_n\\|_p$ 在 $p=1$ 爆破 |\n| 上穿收敛定理 | 下鞅满足 $\\sup_n\\mathbb{E}[X_n^+]<\\infty$ | 存在 $X_\\infty\\in L^1$ 使 $X_n\\to X_\\infty$ a.s. | 仅推 a.s.，不推 $L^1$ 收敛 |\n| UI 闭鞅定理 | 鞅 $\\{M_n\\}$ 一致可积 | a.s. 且 $L^1$ 收敛，且 $M_n=\\mathbb{E}[M_\\infty\\mid\\mathcal{F}_n]$ | 非 UI 正鞅极限期望可严格变小 |\n| 连续局部鞅 | 存在停时列 $\\tau_k\\uparrow\\infty$ 使 $M^{\\tau_k}$ 为鞅 | 非负局部鞅必是上鞅（由 Fatou 引理） | 局部鞅未必是真鞅（如三维 Bessel 倒数） |",
+      "pitfall": "证明 $L^1$ 有界鞅收敛时，只凭 $\\sup_n\\mathbb{E}|M_n|<\\infty$ 只能得到 a.s. 收敛，若要进一步写 $M_n=\\mathbb{E}[M_\\infty\\mid\\mathcal{F}_n]$ 必须升级到一致可积或 $L^p$（$p>1$）有界。",
+      "tags": [
+        "鞅论汇总表",
+        "Doob不等式",
+        "局部鞅",
+        "闭鞅"
+      ],
+      "cardId": "kc-ch3-1",
+      "textbookRef": {
+        "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+        "topic": "§4.2–4.8 鞅收敛、Doob 不等式与可选停时",
+        "pdfUrl": "materials/textbooks/durrett-pte-5e.pdf",
+        "docFile": "durrett-pte-5e.pdf",
+        "pageNum": 225,
+        "endPageNum": 271,
+        "totalPages": 490
+      }
+    },
+    {
+      "id": "cram-tbl-04",
+      "categoryId": "tables",
+      "chapterId": "ch3",
+      "tier": "A",
+      "title": "马尔可夫链状态分类、常返判定与混合速率对照表",
+      "prompt": "对比暂留、零常返、正常返、可逆遍历与 Doeblin 次要化链在返回概率、级数判据、平稳测度与收敛速率上的区别。",
+      "answerMarkdown": "==有限不可约链必正常返且必存在唯一平稳分布；可数无限链必须区分零常返与正常返==：\n\n| 链或状态类型 | 返回时间 $T_x^+$ 与级数判据 | 平稳分布存在性 | 长期收敛速率 |\n| :--- | :--- | :--- | :--- |\n| 暂留状态 | $\\mathbb{P}_x(T_x^+<\\infty)<1$，$\\sum_n p^n(x,x)<\\infty$ | 无平稳概率分布 | $p^n(x,y)\\to 0$ |\n| 零常返状态 | $\\mathbb{P}_x(T_x^+<\\infty)=1$，$\\mathbb{E}_x[T_x^+]=\\infty$ | 仅有无穷总质量不变测度 | $p^n(x,y)\\to 0$，无极限分布 |\n| 正常返不可约 | $\\mathbb{E}_x[T_x^+]<\\infty$，$\\pi(x)=1/\\mathbb{E}_x[T_x^+]$ | 存在唯一平稳分布 $\\pi$ | 非周期时 $\\|P^n(x,\\cdot)-\\pi\\|_{\\mathrm{TV}}\\to 0$ |\n| 有限可逆非周期 | $\\pi(x)P(x,y)=\\pi(y)P(y,x)$ | 细致平稳直接确定 $\\pi$ | 几何衰减 $O(\\lambda_*^n)$，由谱隙控 |\n| Doeblin 次要化 | 存在 $m,\\delta>0,\\nu$ 使 $P^m(x,\\cdot)\\ge\\delta\\nu(\\cdot)$ | 唯一平稳分布 $\\pi$ | 一致几何收缩 $\\sup_x\\|P^{km}(x,\\cdot)-\\pi\\|_{\\mathrm{TV}}\\le(1-\\delta)^k$ |",
+      "pitfall": "在无界可数状态空间上，细致平稳方程若有正的归一化求和解 $\\sum_x\\pi(x)=1$，就能直接同时推出该不可约链正常返且 $\\pi$ 为唯一平稳分布。",
+      "tags": [
+        "马尔可夫链表",
+        "常返性",
+        "Doeblin收缩",
+        "遍历性"
+      ],
+      "cardId": "kc-ch3-2",
+      "textbookRef": {
+        "bookTitle": "Levin–Peres–Wilmer《马尔可夫链与混合时间》2e",
+        "topic": "Ch. 1 & Ch. 21 有限与可数状态空间马氏链分类",
+        "pdfUrl": "materials/textbooks/levin-peres-wilmer-markov-mixing-2e.pdf",
+        "docFile": "levin-peres-wilmer-markov-mixing-2e.pdf",
+        "pageNum": 18,
+        "endPageNum": 32,
+        "totalPages": 461
+      }
+    },
+    {
+      "id": "cram-tbl-05",
+      "categoryId": "tables",
+      "chapterId": "ch3",
+      "tier": "A",
+      "title": "泊松过程与标准布朗运动核心性质对照表",
+      "prompt": "对比泊松过程 $N_t$ 与标准布朗运动 $B_t$ 的增量分布、轨道光滑性、二次变差、条件结构与特征鞅。",
+      "answerMarkdown": "==泊松过程与布朗运动分别是纯跳跃与连续轨道两类最基本 Lévy 过程，二次变差分别等于 $N_t$ 与确定性时间 $t$==：\n\n| 对比维度 | 齐次泊松过程 $N_t$（速率 $\\lambda$） | 标准布朗运动 $B_t$ |\n| :--- | :--- | :--- |\n| 平稳独立增量 | $N_{t+s}-N_s\\sim\\operatorname{Poisson}(\\lambda t)$ | $B_{t+s}-B_s\\sim N(0,t)$ |\n| 轨道特征 | 右连左极阶梯函数，跳跃高度恒为 $1$ | 处处连续，几乎必然处处不可微 |\n| 变差与二次变差 | 有限总变差 $N_t$，二次变差 $[N]_t=N_t$ | 总变差无穷，二次变差 $[B]_t=t$ |\n| 补偿与指数鞅 | $N_t-\\lambda t$，$(N_t-\\lambda t)^2-\\lambda t$，$e^{\\theta N_t-\\lambda t(e^\\theta-1)}$ | $B_t$，$B_t^2-t$，$e^{\\theta B_t-\\frac{1}{2}\\theta^2 t}$ |\n| 标志性结构性质 | 给定 $N_t=n$，到达时刻同分布于 $n$ 个 $U(0,t)$ 次序统计量 | 尺度不变 $c^{-1/2}B_{ct}\\stackrel{d}{=}B_t$ 与时间反演 $tB_{1/t}$ |",
+      "pitfall": "注意补偿泊松鞅 $\\tilde N_t=N_t-\\lambda t$ 的二次变差仍是随机过程 $[\\tilde N]_t=N_t$（而不是确定性的 $\\lambda t$），确定性的 $\\lambda t$ 是其可预测二次变差 $\\langle\\tilde N\\rangle_t$。",
+      "tags": [
+        "泊松过程",
+        "布朗运动",
+        "Lévy过程",
+        "特征鞅"
+      ],
+      "cardId": "kc-ch3-3",
+      "textbookRef": {
+        "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+        "topic": "§3.7 泊松过程条件均匀性质与 §7.1–7.4 布朗运动",
+        "pdfUrl": "materials/textbooks/durrett-pte-5e.pdf",
+        "docFile": "durrett-pte-5e.pdf",
+        "pageNum": 182,
+        "endPageNum": 190,
+        "totalPages": 490
+      }
+    },
+    {
+      "id": "cram-tbl-06",
+      "categoryId": "tables",
+      "chapterId": "ch4",
+      "tier": "S",
+      "title": "四大点估计方法：矩估计、MLE、UMVUE 与 Bayes 估计对比表",
+      "prompt": "系统对比矩估计、极大似然估计、UMVUE 与 Bayes 估计的构造原理、有限样本表现、渐近效率与正则限制。",
+      "answerMarkdown": "考场遇到估计量比较题时，==按有限样本无偏最优性 UMVUE 与大样本渐近效率 MLE/BvM 两条主线精准对比==：\n\n| 估计方法 | 构造机制 | 有限样本无偏性 | 大样本性质（正则情形） | 主要局限或坑点 |\n| :--- | :--- | :--- | :--- | :--- |\n| 矩估计 MoM | 令样本矩等于总体理论矩求解 | 一般有偏 | 相合、渐近正态，常非渐近有效 | 依赖高阶矩存在，可能落出参数域 |\n| 极大似然 MLE | 最大化似然函数 $L(\\theta;X)$ | 常有偏，具重参数化不变性 | 强相合，渐近达 CRLB 方差 $I_1(\\theta)^{-1}/n$ | 非正则支撑或高维冗余参数可致不相合 |\n| UMVUE | 完备充分统计量条件化无偏估计 | 严格无偏，一致最小方差 | 正则指数族线性参数下渐近有效 | 可能不存在，或落在参数空间外（如负值） |\n| Bayes 估计 | 最小化后验期望损失 | 除退化情形外通常有偏 | BvM 定理保证渐近等价于 MLE | 有限样本依赖先验与损失函数选择 |",
+      "pitfall": "UMVUE 唯一性只在“无偏估计类”内部成立；若放宽允许微小偏差，如高维正态均值 James–Stein 收缩估计（$d\\ge 3$），其均方误差可在全参数空间严格碾压 UMVUE。",
+      "tags": [
+        "点估计对比表",
+        "MLE",
+        "UMVUE",
+        "Bayes估计"
+      ],
+      "cardId": "kc-ch4-2",
+      "textbookRef": {
+        "bookTitle": "Evans & Rosenthal《概率与统计》",
+        "topic": "§6.2–6.4 & §8.1 极大似然、信息界与无偏估计汇总",
+        "pdfUrl": "materials/textbooks/evans-rosenthal-probability-statistics-utoronto.pdf",
+        "docFile": "evans-rosenthal-probability-statistics-utoronto.pdf",
+        "pageNum": 326,
+        "endPageNum": 386,
+        "totalPages": 774
+      }
+    },
+    {
+      "id": "cram-tbl-07",
+      "categoryId": "tables",
+      "chapterId": "ch5",
+      "tier": "A",
+      "title": "大样本假设检验三驾马车：Wald、Score 与 GLRT 对比表",
+      "prompt": "写出检验 $H_0:\\theta=\\theta_0$ 时 Wald、Rao Score 与广义似然比 GLRT 统计量的显式形式，对比计算依赖与重参数化不变性。",
+      "answerMarkdown": "在正则内点假设 $H_0:\\theta=\\theta_0$（维数 $r$）下，==三者依概率彼此等价，在 $H_0$ 下共同收敛于 $\\chi_r^2$，在局部备择 $\\theta_0+h/\\sqrt{n}$ 下共同收敛于非中心 $\\chi_r^2(h^\\top I_1(\\theta_0)h)$==。\n\n| 检验方法 | 统计量显式公式 | 所需估计量 | 非线性重参数化不变性 | 几何直觉 |\n| :--- | :--- | :--- | :--- | :--- |\n| GLRT（Wilks） | $2[\\ell_n(\\hat\\theta)-\\ell_n(\\theta_0)]$ | 无约束 MLE 与 $H_0$ 约束 MLE | 严格不变 | 对数似然曲线竖直高度差 |\n| Wald 检验 | $(\\hat\\theta-\\theta_0)^\\top I_n(\\hat\\theta)(\\hat\\theta-\\theta_0)$ | 仅需无约束 MLE $\\hat\\theta$ | 不变性失效（Hauck–Donner 效应） | 参数轴水平马氏距离平方 |\n| Score（Rao） | $\\ell_n'(\\theta_0)^\\top I_n(\\theta_0)^{-1}\\ell_n'(\\theta_0)$ | 仅需 $H_0$ 下约束估计，无需算 $\\hat\\theta$ | 严格不变 | 原假设点处对数似然斜率平方 |",
+      "pitfall": "在多维或复杂约束模型中，若无约束 MLE 难以闭合求解，首选 Score 检验；若需对比非线性等价原假设（如 $\\theta=1$ 改写为 $\\theta^3=1$），只有 GLRT 与 Score 给出完全相同的 $p$ 值。",
+      "tags": [
+        "Wald检验",
+        "Score检验",
+        "GLRT",
+        "大样本三驾马车"
+      ],
+      "cardId": "kc-ch5-2",
+      "textbookRef": {
+        "bookTitle": "剑桥 Richard Nickl《统计学原理》",
+        "topic": "§2.2.3–2.2.4 GLRT、Wald 与 Score 渐近等价性",
+        "pdfUrl": "materials/uni-notes/cambridge-nickl-principles-of-statistics.pdf",
+        "docFile": "cambridge-nickl-principles-of-statistics.pdf",
+        "pageNum": 26,
+        "endPageNum": 36,
+        "totalPages": 132
+      }
+    },
+    {
+      "id": "cram-tbl-08",
+      "categoryId": "tables",
+      "chapterId": "ch6",
+      "tier": "A",
+      "title": "六大共轭先验族与后验超参数更新速查表",
+      "prompt": "默写出二项、泊松、指数、已知方差正态、已知均值正态与多项分布的共轭先验、后验参数以及后验均值收缩权重。",
+      "answerMarkdown": "指数族的共轭先验自动具有“虚拟先验样本量”解释，==后验均值总能写成先验均值与样本充分统计量的凸组合收缩形式==。\n\n| 似然模型（$n$ 样本） | 共轭先验 | 后验分布参数 | 后验均值公式 |\n| :--- | :--- | :--- | :--- |\n| $\\operatorname{Bin}(n,\\theta)$，$S=\\sum X_i$ | $\\operatorname{Beta}(\\alpha,\\beta)$ | $\\operatorname{Beta}(\\alpha+S,\\beta+n-S)$ | $\\frac{\\alpha+S}{\\alpha+\\beta+n}$ |\n| $\\operatorname{Poisson}(\\lambda)$，$S=\\sum X_i$ | $\\operatorname{Gamma}(\\alpha,\\beta)$（速率 $\\beta$） | $\\operatorname{Gamma}(\\alpha+S,\\beta+n)$ | $\\frac{\\alpha+S}{\\beta+n}$ |\n| $\\operatorname{Exp}(\\lambda)$，$S=\\sum X_i$ | $\\operatorname{Gamma}(\\alpha,\\beta)$ | $\\operatorname{Gamma}(\\alpha+n,\\beta+S)$ | $\\frac{\\alpha+n}{\\beta+S}$ |\n| $N(\\mu,\\sigma^2)$（$\\sigma^2$ 已知） | $N(\\mu_0,\\tau_0^2)$ | $N(\\mu_n,\\tau_n^2)$，$\\tau_n^{-2}=\\tau_0^{-2}+n\\sigma^{-2}$ | $\\frac{\\tau_0^{-2}\\mu_0+n\\sigma^{-2}\\bar X}{\\tau_0^{-2}+n\\sigma^{-2}}$ |\n| $N(\\mu,\\sigma^2)$（$\\mu$ 已知） | $\\operatorname{Inv-Gamma}(\\alpha,\\beta)$ | $\\operatorname{Inv-Gamma}(\\alpha+\\frac{n}{2},\\beta+\\frac{1}{2}\\sum(X_i-\\mu)^2)$ | $\\frac{\\beta+\\frac{1}{2}\\sum(X_i-\\mu)^2}{\\alpha+n/2-1}$ |\n| $\\operatorname{Multinomial}(n,p)$ | $\\operatorname{Dir}(\\alpha_1,\\dots,\\alpha_k)$ | $\\operatorname{Dir}(\\alpha_1+n_1,\\dots,\\alpha_k+n_k)$ | $\\frac{\\alpha_j+n_j}{\\sum\\alpha_r+n}$ |",
+      "pitfall": "使用 Gamma 与 Inverse-Gamma 时必须标清第二参数是速率（rate）还是尺度（scale）；上表全部采用密度含 $e^{-\\beta\\lambda}$ 与 $e^{-\\beta/\\sigma^2}$ 的速率/逆尺度标准写法。",
+      "tags": [
+        "共轭先验表",
+        "后验收缩",
+        "Beta–Binomial",
+        "Dirichlet"
+      ],
+      "cardId": "kc-ch6-1",
+      "textbookRef": {
+        "bookTitle": "Gelman 等《贝叶斯数据分析》BDA3",
+        "topic": "Ch. 2.4–2.5 单参数与正态共轭先验族",
+        "pdfUrl": "materials/textbooks/gelman-bayesian-data-analysis-3e.pdf",
+        "docFile": "gelman-bayesian-data-analysis-3e.pdf",
+        "pageNum": 43,
+        "endPageNum": 56,
+        "totalPages": 677
+      }
+    },
+    {
+      "id": "cram-play-01",
+      "categoryId": "playbooks",
+      "chapterId": "ch1",
+      "tier": "S",
+      "title": "特征函数压轴题四步通关模板（稳定律 / Bernstein / Stein）",
+      "prompt": "面对给出特征函数函数方程或分布刻画的半决赛压轴题（如 2026 P5/P6、2020 P2），如何按四步固定剧本严密封口？",
+      "answerMarkdown": "把随机变量分布刻画题化归为复值连续函数方程，按四步推进严密求解：\n\n- **第一步：原点邻域非零性推全实轴非零**。因 $\\varphi(0)=1$ 且连续，存在 $\\delta>0$ 使 $|t|\\le\\delta$ 时 $\\varphi(t)\\neq 0$；再利用函数方程的尺度倍增关系（如 2026 P5 的 $\\varphi(t)^n=\\varphi(nt)$ 或 2026 P6 的 $\\varphi_\\xi(u+v)\\varphi_\\eta(u-v)=\\varphi_\\xi(u)\\varphi_\\eta(u)\\varphi_\\xi(v)\\varphi_\\eta(-v)$），归纳证得 ==$\\varphi(t)\\neq 0$ 对所有 $t\\in\\mathbb{R}$ 成立==。\n- **第二步：取唯一连续对数化乘为加**。令 $\\varphi(t)=e^{\\psi(t)}$ 配 $\\psi(0)=0$，把乘积方程线性化为关于 $\\psi$ 的加法、齐次或有限差分方程。\n- **第三步：定型并锁定合法参数域**。在 2026 P6 中通过三阶差分 $\\Delta_h^3\\psi\\equiv 0$ 锁定二次多项式；在 2026 P5 中锁定 $\\psi(t)=-c|t|^\\alpha$，再用 $|\\varphi(t)|\\le 1$ 排除 $c<0$、用 $\\varphi''(0)$ 有限性或尾部积分排除 $\\alpha>2$。\n- **第四步：Stein 泛函直代 $f(x)=e^{itx}$**。若题干给泛函恒等式如 $\\lambda\\mathbb{E}[f(X+1)]=\\mathbb{E}[Xf(X)]$（2020 P2），直接取有界测试函数 $e^{itx}$ 化成一阶 ODE $\\varphi'(t)=i\\lambda e^{it}\\varphi(t)$，解出并引用唯一性定理收尾。",
+      "pitfall": "在未证明 $\\varphi$ 可微时，切忌直接对 $\\varphi(u+v)$ 求偏导！2026 P6 必须用对称有限差分算子 $\\Delta_h$ 绕过可微性，直接由连续性导出二次多项式。",
+      "tags": [
+        "特征函数套路",
+        "Bernstein定理",
+        "稳定律",
+        "Stein方程"
+      ],
+      "cardId": "kc-ch1-2",
+      "textbookRef": {
+        "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+        "topic": "§3.3 & §3.8 特征函数唯一性与稳定分布律",
+        "pdfUrl": "materials/textbooks/durrett-pte-5e.pdf",
+        "docFile": "durrett-pte-5e.pdf",
+        "pageNum": 133,
+        "endPageNum": 148,
+        "totalPages": 490
+      }
+    },
+    {
+      "id": "cram-play-02",
+      "categoryId": "playbooks",
+      "chapterId": "ch2",
+      "tier": "S",
+      "title": "无方差极限定理与矩收敛压轴套路：截断 + 双极限",
+      "prompt": "面对未假设有限方差的大数定律，或仅给弱收敛加高阶矩一致有界的矩收敛大题（如 2021 P1），如何写出滴水不漏的截断证明？",
+      "answerMarkdown": "处理重尾或仅给 $r$ 阶矩上界的极限题，标准武器是“有界截断 + 尾误差一致控 + 先 $n$ 后 $M$ 取双极限”：\n\n- **矩收敛有界连续截断（2021 P1）**：已知 $X_n\\xrightarrow{d} X$ 且 $\\sup_n\\mathbb{E}|X_n|^r\\le C$，欲证 $0<s<r$ 时 $\\mathbb{E}|X_n|^s\\to\\mathbb{E}|X|^s$。构造有界连续函数 $f_M(x)=|x|^s\\wedge M^s$，则截断尾差一致满足：\n$$0\\le \\mathbb{E}|X_n|^s-\\mathbb{E}[f_M(X_n)]\\le \\mathbb{E}\\!\\left[|X_n|^s\\mathbf{1}_{\\{|X_n|\\ge M\\}}\\right]\\le \\frac{\\mathbb{E}|X_n|^r}{M^{r-s}}\\le \\frac{C}{M^{r-s}}$$\n==先固定 $M$ 令 $n\\to\\infty$ 由弱收敛得 $\\mathbb{E}[f_M(X_n)]\\to\\mathbb{E}[f_M(X)]$，再令 $M\\uparrow\\infty$ 结合单调收敛定理与 Fatou 引理完成夹逼==。\n- **无方差 WLLN/SLLN 截断**：设 $Y_{nk}=X_k\\mathbf{1}_{\\{|X_k|\\le a_n\\}}$，只需分别验证两项：1. 截断概率和 $\\sum \\mathbb{P}(X_k\\neq Y_{nk})\\to 0$（SLLN 则证级数收敛套第一 BC 引理）；2. 截断变量方差和除以 $a_n^2$ 趋于 $0$（SLLN 配 Kronecker 引理与 Kolmogorov 级数定理）。",
+      "pitfall": "构造截断函数配合弱收敛 $X_n\\xrightarrow{d} X$ 时，函数必须连续有界！若写成不连续截断 $|x|^s\\mathbf{1}_{\\{|x|\\le M\\}}$，需额外避开 $X$ 分布的原子间断点，而 $|x|^s\\wedge M^s$ 处处连续完全免去麻烦。",
+      "tags": [
+        "截断法",
+        "双极限顺序",
+        "矩收敛",
+        "无方差大数律"
+      ],
+      "cardId": "kc-ch2-2",
+      "textbookRef": {
+        "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+        "topic": "§2.2.3 & §3.2 截断法弱大数与弱收敛矩定理",
+        "pdfUrl": "materials/textbooks/durrett-pte-5e.pdf",
+        "docFile": "durrett-pte-5e.pdf",
+        "pageNum": 64,
+        "endPageNum": 74,
+        "totalPages": 490
+      }
+    },
+    {
+      "id": "cram-play-03",
+      "categoryId": "playbooks",
+      "chapterId": "ch3",
+      "tier": "S",
+      "title": "布朗运动与随机游走首出时高阶矩三板斧",
+      "prompt": "如何系统求标准布朗运动或随机游走首出区间 $(-a,b)$ 的退出概率、期望首出时与高阶矩 $\\mathbb{E}[\\tau^k]$（如 2026 P4）？",
+      "answerMarkdown": "求首出时分布与各阶矩，按“指数鞅生成函数优先、多项式鞅逐阶递推、截断过极限封口”三板斧执行：\n\n- **第一斧：指数鞅一次拿全阶矩**。对称区间 $(-a,a)$ 上取偶函数鞅 $M_t(\\theta)=\\cosh(\\theta B_t)e^{-\\theta^2 t/2}$。在 $t\\le\\tau_a$ 上 $|B_t|\\le a$，故 $0\\le M_{t\\wedge\\tau_a}(\\theta)\\le \\cosh(\\theta a)$ 一致有界，由控制收敛直接得 ==$\\mathbb{E}[e^{-\\theta^2\\tau_a/2}]=\\frac{1}{\\cosh(\\theta a)}$==。令 $\\lambda=\\theta^2/2$ 并用泰勒展开 $\\operatorname{sech}(u)=1-\\frac{1}{2}u^2+\\frac{5}{24}u^4-\\dots$，秒读 $\\mathbb{E}[\\tau_a]=a^2$、$\\mathbb{E}[\\tau_a^2]=\\frac{5}{3}a^4$。\n- **第二斧：Itô 公式构造多项式鞅**。令 $\\partial_t f+\\frac{1}{2}\\partial_{xx}f=0$，按 Hermite 多项式依次得 $B_t^2-t$、$B_t^4-6tB_t^2+3t^2$、$B_t^6-15tB_t^4+45t^2B_t^2-15t^3$。\n- **第三斧：截断 $\\tau_a\\wedge n$ 严密过极限**。对多项式鞅写 $\\mathbb{E}[B_{\\tau_a\\wedge n}^4]+3\\mathbb{E}[(\\tau_a\\wedge n)^2]=6\\mathbb{E}[(\\tau_a\\wedge n)B_{\\tau_a\\wedge n}^2]$，用 $|B_{\\tau_a\\wedge n}|\\le a$ 配单调收敛与控制收敛即可无懈可击推得 $3\\mathbb{E}[\\tau_a^2]=6a^2\\mathbb{E}[\\tau_a]-a^4=5a^4$。",
+      "pitfall": "在多阶多项式鞅中，交叉项 $\\mathbb{E}[(\\tau_a\\wedge n)B_{\\tau_a\\wedge n}^2]$ 需先已证 $\\mathbb{E}[\\tau_a]<\\infty$，才能用 $a^2\\tau_a\\in L^1$ 作为支配函数合法调用控制收敛定理。",
+      "tags": [
+        "首出时高阶矩",
+        "指数鞅",
+        "Hermite多项式鞅",
+        "截断过极限"
+      ],
+      "cardId": "kc-ch3-1",
+      "textbookRef": {
+        "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+        "topic": "§7.4–7.6 布朗运动停时、指数鞅与首出时计算",
+        "pdfUrl": "materials/textbooks/durrett-pte-5e.pdf",
+        "docFile": "durrett-pte-5e.pdf",
+        "pageNum": 376,
+        "endPageNum": 392,
+        "totalPages": 490
+      }
+    },
+    {
+      "id": "cram-play-04",
+      "categoryId": "playbooks",
+      "chapterId": "ch3",
+      "tier": "A",
+      "title": "马尔可夫链指数遍历与混合时间证明套路",
+      "prompt": "面对马氏链全变差严格收缩、Doeblin 条件或混合时间上界大题（如 2022 P4），如何通过耦合或谱隙快速构建完整证明？",
+      "answerMarkdown": "证明分布向平稳态几何收敛，核心掌握“耦合不等式”与“谱隙控制”两条主路径：\n\n- **路径一：Doeblin 分裂耦合（一般非可逆链均适用）**。若存在 $\\delta\\in(0,1)$ 与概率测度 $\\nu$ 使 $P(x,\\cdot)\\ge\\delta\\nu(\\cdot)$ 对一切 $x$ 成立，将转移核改写为混合核 $P(x,\\cdot)=\\delta\\nu(\\cdot)+(1-\\delta)Q(x,\\cdot)$。对任意两初态 $(x,y)$ 构造同步耦合：每步以概率 $\\delta$ 共同从 $\\nu$ 抽样实现合并，以概率 $1-\\delta$ 独立按 $Q$ 转移。\n- **一步导出全变差收缩**：由耦合不等式立即得 ==$\\|P^n(x,\\cdot)-P^n(y,\\cdot)\\|_{\\mathrm{TV}}\\le\\mathbb{P}(\\tau_{\\mathrm{couple}}>n)\\le(1-\\delta)^n$==；对 $y$ 按平稳分布 $\\pi$ 积分即得一致几何遍历，同时通过 Cauchy 序列直接证得平稳分布的存在唯一性。\n- **路径二：可逆链谱隙与 Dirichlet 型**。若链可逆且状态空间较大，通过测试函数或规范路径法下界估计绝对谱隙 $\\gamma_*$，再由 $L^2(\\pi)$ 范数控制全变差距离。",
+      "pitfall": "注意全变差距离定义中的系数 $\\frac{1}{2}$：$\\|\\mu-\\nu\\|_{\\mathrm{TV}}=\\sup_A|\\mu(A)-\\nu(A)|=\\frac{1}{2}\\sum_x|\\mu(x)-\\nu(x)|$，在耦合论证与 $L^1$ 换算中切勿漏掉因子 $\\frac{1}{2}$。",
+      "tags": [
+        "Doeblin条件",
+        "耦合不等式",
+        "全变差收缩",
+        "混合时间"
+      ],
+      "cardId": "kc-ch3-2",
+      "textbookRef": {
+        "bookTitle": "Levin–Peres–Wilmer《马尔可夫链与混合时间》2e",
+        "topic": "Ch. 4–5 全变差距离、耦合不等式与 Doeblin 收缩",
+        "pdfUrl": "materials/textbooks/levin-peres-wilmer-markov-mixing-2e.pdf",
+        "docFile": "levin-peres-wilmer-markov-mixing-2e.pdf",
+        "pageNum": 63,
+        "endPageNum": 85,
+        "totalPages": 461
+      }
+    },
+    {
+      "id": "cram-play-05",
+      "categoryId": "playbooks",
+      "chapterId": "ch4",
+      "tier": "S",
+      "title": "非标准模型 UMVUE 构造与完备性判定实战模板",
+      "prompt": "面对高斯线性模型信噪比 $\\gamma=x_1\\beta/\\sigma$（2022 P5）或序贯停时博弈统计量（2023 P5），如何系统完成完备性检验与 UMVUE 构造？",
+      "answerMarkdown": "把复杂 UMVUE 题拆解为四个固定检查动作：\n\n- **第一步：因子分解找最小充分统计量 $T$**。把联合密度或路径概率写成 $h(x)g_\\theta(T(x))$，剔除无关路径信息。\n- **第二步：双向判定 $T$ 的完备性**。若属满秩指数族直接得完备；若为离散停时终止集或截断支撑模型，写出方程 $\\mathbb{E}_\\theta[u(T)]=\\sum_t u(t)c(t)\\theta^{a(t)}(1-\\theta)^{b(t)}\\equiv 0$：==当基函数线性无关（如幂级数或多项式系数唯一）则完备，若方程存在非零解 $u(T)\\not\\equiv 0$ 则不完备==（2023 P5 正借此判定完备性）。\n- **第三步：借助 Basu 定理或对称性算条件期望**。在 2022 P5 中，完备充分统计量 $(\\hat\\beta,\\mathrm{RSS})$ 彼此独立，于是待估信噪比 $\\gamma=x_1^\\top\\beta/\\sigma$ 直接按乘积拆分：$x_1^\\top\\hat\\beta$ 估 $x_1^\\top\\beta$，配独立的 $c_{n-p}\\mathrm{RSS}^{-1/2}$ 估 $\\sigma^{-1}$，用 Gamma 矩公式精确求出纠偏常数 $c_{n-p}$。\n- **第四步：用单观测示性函数做 Rao–Blackwell**。当无偏函数难以直猜时，先取最简初估如 $\\mathbf{1}_{\\{X_1=k\\}}$，再算 $\\mathbb{P}(X_1=k\\mid T)$ 即直接锁定 UMVUE。",
+      "pitfall": "涉及 $\\sigma^{-1}$ 的无偏纠偏时，$\\mathbb{E}[(\\mathrm{RSS}/\\sigma^2)^{-1/2}]=\\frac{\\Gamma((n-p-1)/2)}{\\sqrt{2}\\,\\Gamma((n-p)/2)}$ 必须要求自由度 $n-p>1$，写最终答案时务必注明样本量下限条件。",
+      "tags": [
+        "UMVUE实战",
+        "完备性判定",
+        "Basu拆积",
+        "序贯停时"
+      ],
+      "cardId": "kc-ch4-2",
+      "textbookRef": {
+        "bookTitle": "Evans & Rosenthal《概率与统计》",
+        "topic": "§8.1 完备性检验、Rao–Blackwell 与 UMVUE 构造",
+        "pdfUrl": "materials/textbooks/evans-rosenthal-probability-statistics-utoronto.pdf",
+        "docFile": "evans-rosenthal-probability-statistics-utoronto.pdf",
+        "pageNum": 451,
+        "endPageNum": 460,
+        "totalPages": 774
+      }
+    },
+    {
+      "id": "cram-play-06",
+      "categoryId": "playbooks",
+      "chapterId": "ch5",
+      "tier": "A",
+      "title": "线性回归分块投影 FWL 与留一公式压轴套路",
+      "prompt": "面对分块回归系数估计、偏相关系数或留一预测残差压轴题（如 2026 P2），如何用正交投影算子三行直出？",
+      "answerMarkdown": "把一切分块矩阵求逆转化为投影算子恒等式，避免繁琐分块代数：\n\n- **FWL 分块投影三行证明（2026 P2）**：对 $Y=X_1\\beta_1+X_2\\beta_2+\\varepsilon$，记 $P_1=X_1(X_1^\\top X_1)^{-1}X_1^\\top$、$M_1=I_n-P_1$，则 $M_1$ 对称幂等且 $M_1 X_1=0$。对正规方程 $X_1^\\top\\hat e=0, X_2^\\top\\hat e=0$ 写出 $Y=X_1\\hat\\beta_1+X_2\\hat\\beta_2+\\hat e$，两边左乘 $M_1$ 得 $M_1 Y = M_1 X_2\\hat\\beta_2 + M_1\\hat e$。因 $M_1\\hat e=\\hat e$ 且 $(M_1 X_2)^\\top\\hat e=0$，立得 ==$\\hat\\beta_2=(X_2^\\top M_1 X_2)^{-1}X_2^\\top M_1 Y$，且与残差完全一致==。\n- **Sherman–Morrison 留一残差公式**：删除第 $i$ 观测后的回归估计与预测残差满足：\n$$\\hat\\beta_{(-i)}=\\hat\\beta - \\frac{(X^\\top X)^{-1}x_i\\hat e_i}{1-h_{ii}}, \\qquad y_i-x_i^\\top\\hat\\beta_{(-i)}=\\frac{\\hat e_i}{1-h_{ii}}$$\n其中杠杆值 $h_{ii}=x_i^\\top(X^\\top X)^{-1}x_i\\in[0,1)$ 且 $\\sum_{i=1}^n h_{ii}=p$。",
+      "pitfall": "在 FWL 推导中，务必明确验证 $M_1\\hat e=\\hat e$（因为 $\\hat e\\perp\\operatorname{col}(X_1)$ 导致 $P_1\\hat e=0$）以及 $M_1 X_2$ 列满秩（由 $[X_1,X_2]$ 列满秩保证）。",
+      "tags": [
+        "FWL定理",
+        "正交投影算子",
+        "留一公式",
+        "杠杆值"
+      ],
+      "cardId": "kc-ch5-3",
+      "textbookRef": {
+        "bookTitle": "Evans & Rosenthal《概率与统计》",
+        "topic": "§10.3 多元线性回归正交投影与残差分解",
+        "pdfUrl": "materials/textbooks/evans-rosenthal-probability-statistics-utoronto.pdf",
+        "docFile": "evans-rosenthal-probability-statistics-utoronto.pdf",
+        "pageNum": 572,
+        "endPageNum": 586,
+        "totalPages": 774
+      }
+    },
+    {
+      "id": "cram-play-07",
+      "categoryId": "playbooks",
+      "chapterId": "ch6",
+      "tier": "S",
+      "title": "极小极大估计压轴套路：最不利正规先验序列法",
+      "prompt": "如何证明某个常风险估计量 $\\delta_0$（例如 2022 P6 中 2022 维异方差高斯均值向量的样本均值 $X$）在全参数空间下极小极大？",
+      "answerMarkdown": "证明 $\\delta_0$ 为极小极大估计的黄金准则依赖下界定理：对任意概率先验 $\\pi$，有 $\\sup_\\theta R(\\theta,\\delta)\\ge r(\\pi,\\delta)\\ge r(\\pi)$。\n\n- **第一步：计算候选估计的常风险**。如 $X\\sim N_d(\\theta,\\Sigma)$（$\\Sigma=\\operatorname{diag}(\\sigma_1^2,\\dots,\\sigma_d^2)$）配平方损失，直接算出 $R(\\theta,X)=\\sum_{j=1}^d\\sigma_j^2\\equiv C$。\n- **第二步：构造正规共轭先验序列 $\\{\\pi_k\\}$**。取独立先验 $\\theta_j\\sim N(0,\\tau_k^2)$（或各分量分别取 $\\tau_{k,j}^2=k\\sigma_j^2$），==确保每个 $\\pi_k$ 都是积分为 $1$ 的合法概率分布==。\n- **第三步：算精确 Bayes 风险并取极限**。对每个 $\\pi_k$，正态后验方差给出精确最小 Bayes 风险：\n$$r(\\pi_k)=\\sum_{j=1}^d\\frac{\\sigma_j^2\\tau_k^2}{\\sigma_j^2+\\tau_k^2}$$\n令 $\\tau_k^2\\to\\infty$，得 ==$\\lim_{k\\to\\infty}r(\\pi_k)=\\sum_{j=1}^d\\sigma_j^2=\\sup_\\theta R(\\theta,X)$==。\n- **第四步：结论收口**。对任意估计量 $\\delta$ 必有 $\\sup_\\theta R(\\theta,\\delta)\\ge r(\\pi_k)$ 对一切 $k$ 成立，取极限得 $\\sup_\\theta R(\\theta,\\delta)\\ge C=\\sup_\\theta R(\\theta,X)$，证毕 $X$ 极小极大。",
+      "pitfall": "在 $d\\ge 3$ 维时样本均值 $X$ 虽然极小极大，却因 James–Stein 收缩现象而不容许；切勿混淆“极小极大”与“容许”两个独立概念。",
+      "tags": [
+        "极小极大定理",
+        "先验序列法",
+        "Bayes风险",
+        "决策论"
+      ],
+      "cardId": "kc-ch6-2",
+      "textbookRef": {
+        "bookTitle": "Evans & Rosenthal《概率与统计》",
+        "topic": "§8.4 决策风险、最不利先验序列与极小极大性",
+        "pdfUrl": "materials/textbooks/evans-rosenthal-probability-statistics-utoronto.pdf",
+        "docFile": "evans-rosenthal-probability-statistics-utoronto.pdf",
+        "pageNum": 478,
+        "endPageNum": 488,
+        "totalPages": 774
+      }
+    },
+    {
+      "id": "cram-play-08",
+      "categoryId": "playbooks",
+      "chapterId": "ch6",
+      "tier": "A",
+      "title": "大样本渐近与 Delta / Slutsky 联动口试模板",
+      "prompt": "面对复杂统计量比值、方差稳定化变换或 M-估计渐近分布题（如 2023 P6），如何一套连招处理一阶与二阶退化情形？",
+      "answerMarkdown": "把非线性统计量的渐近分布问题拆为“联合正态 + Delta 映射 + Slutsky 枢轴化”三步流水线：\n\n- **第一步：多元 CLT 或 M-估计影响函数展开**。先证基础统计量满足 $\\sqrt{n}(\\hat\\eta_n-\\eta)\\xrightarrow{d} N(0,\\Sigma)$；对 M-估计 $\\sum \\psi(X_i,\\hat\\theta)=0$，一阶泰勒展开得渐近三明治方差 $A^{-1}BA^{-\\top}$。\n- **第二步：多元一阶 Delta 方法**。若 $g$ 在 $\\eta$ 可微且梯度 $\\nabla g(\\eta)\\neq 0$，则 ==$\\sqrt{n}(g(\\hat\\eta_n)-g(\\eta))\\xrightarrow{d} N(0,\\nabla g(\\eta)^\\top\\Sigma\\nabla g(\\eta))$==；求方差稳定化变换时令 $g'(\\theta)\\propto \\sigma(\\theta)^{-1}$ 积分即可（如二项 $\\arcsin\\sqrt{\\hat p}$、泊松 $\\sqrt{\\bar X}$）。\n- **第三步：梯度退化转二阶 Delta**。若 $\\nabla g(\\eta)=0$ 而 Hessian $H_g(\\eta)\\neq 0$，缩放因子改为 $n$，导出 ==$n(g(\\hat\\eta_n)-g(\\eta))\\xrightarrow{d} \\frac{1}{2}Z^\\top H_g(\\eta)Z$（加权卡方分布）==。\n- **第四步：Slutsky 构造渐近置信区间**。用相合估计 $\\hat\\Sigma_n\\xrightarrow{p}\\Sigma$ 替代未知方差，依连续映射与 Slutsky 定理得到标准正态枢轴量。",
+      "pitfall": "使用二阶 Delta 方法时，缩放速度由 $\\sqrt{n}$ 跃升为 $n$，极限分布也不再正态而是二次型；切忌在 $\\nabla g(\\eta)=0$ 处仍输出方差为零的退化正态而不继续展开。",
+      "tags": [
+        "Delta方法",
+        "二阶退化",
+        "Slutsky定理",
+        "方差稳定化"
+      ],
+      "cardId": "kc-ch6-3",
+      "textbookRef": {
+        "bookTitle": "剑桥 Richard Nickl《统计学原理》",
+        "topic": "§2.2.2 Delta 方法、M-估计展开与渐近检验",
+        "pdfUrl": "materials/uni-notes/cambridge-nickl-principles-of-statistics.pdf",
+        "docFile": "cambridge-nickl-principles-of-statistics.pdf",
+        "pageNum": 21,
+        "endPageNum": 30,
+        "totalPages": 132
+      }
+    }
+  ]
+}
