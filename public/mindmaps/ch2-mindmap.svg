@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 568" width="1130" height="568">
+<rect width="1130" height="568" fill="#FAF7F0"/>
+<rect x="16" y="16" width="1098" height="536" fill="#FFFDF9" stroke="#E2D9C8" stroke-width="1.2"/>
+<text x="42" y="48" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="19.5" font-weight="700" fill="#1B365D">Module 2 · 条件期望、极限定理与高维集中</text>
+<text x="42" y="70" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.2" fill="#64748B">参考：Durrett PTE 5e · Vershynin HDP 2e · van Handel Princeton APC550</text>
+<line x1="42" y1="80" x2="1088" y2="80" stroke="#E7DFCE" stroke-width="1"/>
+<path d="M 332.0 290.0 L 370.0 290.0 L 370.0 146.0 L 408.0 146.0" fill="none" stroke="#1E40AF" stroke-width="2.0" stroke-opacity="0.72"/>
+<path d="M 582.8 146.0 L 627.8 146.0 L 627.8 104.0 L 672.8 104.0" fill="none" stroke="#1E40AF" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 582.8 146.0 L 627.8 146.0 L 627.8 146.0 L 672.8 146.0" fill="none" stroke="#1E40AF" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 582.8 146.0 L 627.8 146.0 L 627.8 188.0 L 672.8 188.0" fill="none" stroke="#1E40AF" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 332.0 290.0 L 370.0 290.0 L 370.0 290.0 L 408.0 290.0" fill="none" stroke="#0F766E" stroke-width="2.0" stroke-opacity="0.72"/>
+<path d="M 596.8 290.0 L 634.8 290.0 L 634.8 248.0 L 672.8 248.0" fill="none" stroke="#0F766E" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 596.8 290.0 L 634.8 290.0 L 634.8 290.0 L 672.8 290.0" fill="none" stroke="#0F766E" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 596.8 290.0 L 634.8 290.0 L 634.8 332.0 L 672.8 332.0" fill="none" stroke="#0F766E" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 332.0 290.0 L 370.0 290.0 L 370.0 434.0 L 408.0 434.0" fill="none" stroke="#B45309" stroke-width="2.0" stroke-opacity="0.72"/>
+<path d="M 568.7 434.0 L 620.8 434.0 L 620.8 392.0 L 672.8 392.0" fill="none" stroke="#B45309" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 568.7 434.0 L 620.8 434.0 L 620.8 434.0 L 672.8 434.0" fill="none" stroke="#B45309" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 568.7 434.0 L 620.8 434.0 L 620.8 476.0 L 672.8 476.0" fill="none" stroke="#B45309" stroke-width="1.35" stroke-opacity="0.52"/>
+<rect x="42.0" y="260.0" width="290.0" height="60" fill="#1B365D" stroke="#0F172A" stroke-width="1.2"/>
+<text x="187.0" y="296.0" text-anchor="middle" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="15.5" font-weight="700" fill="#FFFDF9">Module 2 · 极限定理与集中</text>
+<rect x="408.0" y="127.0" width="174.8" height="38" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.65"/>
+<text x="424.0" y="151.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#1E40AF">条件期望的测度论定义</text>
+<rect x="672.8" y="88.0" width="341.4" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="672.8" y="88.0" width="3.5" height="32" fill="#1E40AF"/>
+<text x="686.8" y="108.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="塔性质 $\mathbb{E}[\mathbb{E}[X|\mathcal{G}]|\mathcal{H}]=\mathbb{E}[X|\mathcal{H}]$">L² 正交投影解释、拉出已知量与塔性质 E[E[X|G]|H]</text>
+<rect x="672.8" y="130.0" width="396.4" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="672.8" y="130.0" width="3.5" height="32" fill="#1E40AF"/>
+<text x="686.8" y="150.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">条件 Jensen 不等式与条件方差分解 Var(X) = E[Var]+Var[E]</text>
+<rect x="672.8" y="172.0" width="213.9" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="672.8" y="172.0" width="3.5" height="32" fill="#1E40AF"/>
+<text x="686.8" y="192.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">正则条件概率分布与全期望计算</text>
+<rect x="408.0" y="271.0" width="188.8" height="38" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.65"/>
+<text x="424.0" y="295.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#0F766E">大数定律与中心极限定理</text>
+<rect x="672.8" y="232.0" width="377.5" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="672.8" y="232.0" width="3.5" height="32" fill="#0F766E"/>
+<text x="686.8" y="252.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Khintchine 弱大数定律与 Kolmogorov 三级数 / 强大数定律</text>
+<rect x="672.8" y="274.0" width="287.8" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="672.8" y="274.0" width="3.5" height="32" fill="#0F766E"/>
+<text x="686.8" y="294.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Lindeberg-Feller CLT 与 Lyapunov 矩条件</text>
+<rect x="672.8" y="316.0" width="363.4" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="672.8" y="316.0" width="3.5" height="32" fill="#0F766E"/>
+<text x="686.8" y="336.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="Berry-Esseen 误差界 $O(n^{-1/2})$">Berry-Esseen 收敛速率界 O(n^{-1/2}) 与局部极限定理</text>
+<rect x="408.0" y="415.0" width="160.7" height="38" fill="#FFFBEB" stroke="#B45309" stroke-width="1.65"/>
+<text x="424.0" y="439.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#B45309">集中不等式与大偏差</text>
+<rect x="672.8" y="376.0" width="397.8" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="672.8" y="376.0" width="3.5" height="32" fill="#B45309"/>
+<text x="686.8" y="396.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Markov / Chebyshev / Chernoff 指数矩界与 Cramér 率函数</text>
+<rect x="672.8" y="418.0" width="383.4" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="672.8" y="418.0" width="3.5" height="32" fill="#B45309"/>
+<text x="686.8" y="438.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Hoeffding、Bernstein、McDiarmid 有界差分与 Azuma 鞅界</text>
+<rect x="672.8" y="460.0" width="330.0" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="672.8" y="460.0" width="3.5" height="32" fill="#B45309"/>
+<text x="686.8" y="480.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">次高斯/次指数范数、矩阵 Bernstein 与覆盖网论证</text>
+</svg>

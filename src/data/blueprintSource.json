@@ -1,0 +1,98 @@
+[
+  {
+    "chapterId": "ch1",
+    "layerTag": "Module 1 · Probability Foundations & Char. Functions",
+    "sections": [
+      "测度概率空间 $(\\Omega,\\mathcal{F},\\mathbb{P})$、$\\pi\\text{-}\\lambda$ 定理、Copula 与 Sklar 分解（2026 P1）、分布变换与偏正态（2026 P3）",
+      "特征函数 $\\varphi_X(t)=\\mathbb{E}[e^{itX}]$、傅里叶反演与 Lévy 连续性定理、稳定律与高斯刻画（2026 P5/P6、2022 P1）",
+      "四种收敛模式（a.s. / 依概率 / $L^p$ / 依分布）、Slutsky 定理、一致可积性与截断矩收敛（2021 P1）"
+    ],
+    "formulas": [
+      "特征函数求矩 $\\varphi_X^{(k)}(0)=i^k\\mathbb{E}[X^k]$；稳定律 $\\varphi(t)=\\exp(i\\mu t-\\gamma|t|^\\alpha)$",
+      "Sklar 分解 $H(u,v)=C(F_U(u),F_V(v))$；一致可积截断 $\\mathbb{E}[|X_n|^s\\mathbf{1}_{|X_n|\\ge M}]\\le M^{-(r-s)}\\mathbb{E}|X_n|^r$"
+    ],
+    "examTraps": "特征函数导数务必检查阶矩存在性；$\\alpha\\le 1$ 非退化稳定律无一阶矩，依分布收敛不会自动推出期望收敛，必须补一致可积或控制收敛！",
+    "pptFile": "cambridge-part2-probability-and-measure.pdf",
+    "textbookDoc": "durrett-pte-5e.pdf"
+  },
+  {
+    "chapterId": "ch2",
+    "layerTag": "Module 2 · Limit Theorems & Concentration",
+    "sections": [
+      "关于 $\\sigma$-代数的条件期望、塔性质与 $L^2$ 最佳预测、Borel–Cantelli 第一与第二引理（2019/2021/2023 真题）",
+      "弱大数定律（截断法）、Kolmogorov 强大数定律与三角阵列 Lindeberg–Feller 中心极限定理（2020 P4 旋转不变性）",
+      "非渐近集中不等式：Markov / Chebyshev / Chernoff / Hoeffding（2020 P1 凸性上界 $\\cosh\\|X\\|_\\infty$）与次高斯/Bernstein 尾界"
+    ],
+    "formulas": [
+      "Hoeffding 引理 $\\mathbb{E}[e^{\\lambda(X-\\mu)}]\\le e^{\\lambda^2(b-a)^2/8}$；Chernoff 界 $\\mathbb{P}(X\\ge t)\\le \\inf_{\\lambda>0}e^{-\\lambda t}\\mathbb{E}[e^{\\lambda X}]$",
+      "Borel–Cantelli 高阶矩技巧 $\\mathbb{P}(|S_n|/n^\\alpha\\ge n^{-1})\\le C_k n^{-(2k\\alpha-k-1)}$（2021 P3）"
+    ],
+    "examTraps": "Borel–Cantelli 第二引理需要事件（至少两两）独立；证明 $S_n/n^\\alpha\\to 0$ a.s. 时二阶矩常不够用，须升至 $2k$ 阶矩使级数 $\\sum n^{-p}$ 收敛！",
+    "pptFile": "cambridge-norris-prob-measure.pdf",
+    "textbookDoc": "vershynin-high-dimensional-probability-2e.pdf"
+  },
+  {
+    "chapterId": "ch3",
+    "layerTag": "Module 3 · Martingales, Markov Chains & Brownian Motion",
+    "sections": [
+      "离散/连续鞅构造、可选停时定理 OST（2020 P3 破产概率、2026 P4 布朗首出时 $\\mathbb{E}[\\tau_a^2]=\\frac{5}{3}a^4$）与鞅收敛定理（2024 Finals Ind P3）",
+      "马尔可夫链常返/正常返（2019 P2）、强马尔可夫性（2021 P2）、全变差耦合与 Doeblin 指数混合（2022 P2/P4）",
+      "泊松过程叠加/稀疏、布朗运动反射原理、指数鞅最大值分布（2025 Finals Ov P2）与 Itô 公式"
+    ],
+    "formulas": [
+      "布朗多项式鞅 $B_t^2-t,\\; B_t^4-6tB_t^2+3t^2,\\; \\exp(\\theta B_t-\\frac{1}{2}\\theta^2 t)$；$\\mathbb{E}[\\tau_a^2]=\\frac{5}{3}a^4$",
+      "全变差耦合 $\\|\\mu-\\nu\\|_{\\text{TV}}=\\inf\\mathbb{P}(X\\ne Y)$；Doeblin 收缩 $\\|\\mu P^n-\\pi\\|_{\\text{TV}}\\le (1-\\theta)^n$"
+    ],
+    "examTraps": "对无界停时 $\\tau$ 套用 OST 必须先截断 $\\tau\\wedge n$ 再用有界/控制/单调收敛取极限！全变差距离定义 $\\sup_A|\\mu(A)-\\nu(A)|$ 比 $L^1$ 范数少因子 2，切勿漏掉 $1/2$！",
+    "pptFile": "cambridge-part3-advanced-probability.pdf",
+    "textbookDoc": "levin-peres-wilmer-markov-mixing-2e.pdf"
+  },
+  {
+    "chapterId": "ch4",
+    "layerTag": "Module 4 · Point Estimation & Fisher Information",
+    "sections": [
+      "三大抽样分布（$\\chi^2, t, F$）、Cochran 正交投影分解、顺序统计量与样本分位数渐近分布（2024 P5）",
+      "充分统计量因子分解、指数族完备性、Rao–Blackwell 降方差与 Lehmann–Scheffé 唯一 UMVUE（2022 P5、2023 P5）",
+      "极大似然估计 MLE、矩估计、得分函数零均值、Fisher 信息 $I_n(\\theta)$ 与 Cramér–Rao 方差下界（2024 Finals Team P2）"
+    ],
+    "formulas": [
+      "Cramér–Rao 下界 $\\operatorname{Var}_\\theta(T)\\ge \\frac{[g'(\\theta)]^2}{I_n(\\theta)}$；正则指数族 $I_1(\\eta)=\\nabla^2 A(\\eta)=\\operatorname{Cov}_\\eta(T)$",
+      "Lehmann–Scheffé：充分完备统计量 $T$ 的无偏函数 $\\delta(T)$ 必为唯一 UMVUE"
+    ],
+    "examTraps": "支集依赖参数（如 $\\operatorname{Unif}(0,\\theta)$）破坏积分与求导交换，Cramér–Rao 下界失效；验证完备性时务必确认自然参数空间含非空开集，不能把曲线指数族当满秩族！",
+    "pptFile": "cambridge-part1b-statistics-lent.pdf",
+    "textbookDoc": "evans-rosenthal-probability-statistics-utoronto.pdf"
+  },
+  {
+    "chapterId": "ch5",
+    "layerTag": "Module 5 · Hypothesis Testing & Linear Models",
+    "sections": [
+      "Neyman–Pearson 最优势检验、单调似然比 Karlin–Rubin UMP 检验、精确随机化检验与功效分析（2021 P6、2023 P6）",
+      "广义似然比检验 GLRT、Wilks 卡方渐近定理、Wald / Score 检验等价性与区间估计对偶（2025 P1 极小极大置信区间）",
+      "高斯线性模型最小二乘、Gauss–Markov BLUE、Frisch–Waugh–Lovell 残差投影（2026 P2）与留一法帽子矩阵公式（2024 Finals Ind P4）"
+    ],
+    "formulas": [
+      "FWL 投影 $\\hat\\beta_2=(X_2^\\top M_1 X_2)^{-1}X_2^\\top M_1 Y,\\; M_1=I_n-X_1(X_1^\\top X_1)^{-1}X_1^\\top$",
+      "Wilks 渐近 $2\\ln\\Lambda_n\\xrightarrow{d}\\chi^2_{p-p_0}$；留一公式 $\\hat\\beta_{[i]}=\\hat\\beta-(X^\\top X)^{-1}x_i\\frac{\\hat\\varepsilon_i}{1-h_{ii}}$"
+    ],
+    "examTraps": "非高斯误差下 OLS 仍是 BLUE 但 $t/F$ 检验仅具渐近有效性；做 GLRT 时边界原假设（如 $\\sigma^2=0$）下 Wilks 极限退化为 $\\frac{1}{2}\\delta_0+\\frac{1}{2}\\chi^2_1$ 混合分布！",
+    "pptFile": "cambridge-nickl-principles-of-statistics.pdf",
+    "textbookDoc": "evans-rosenthal-probability-statistics-utoronto.pdf"
+  },
+  {
+    "chapterId": "ch6",
+    "layerTag": "Module 6 · Bayesian, Asymptotics & Filtering",
+    "sections": [
+      "贝叶斯共轭族（Beta–二项 / 正态–正态 / Gamma–泊松）、Dirichlet 过程与 Pólya 坛预测律（2023 P1）",
+      "统计决策论：Bayes 规则、等风险估计与最不利先验序列证明极小极大性（2022 P6、2025 P2 决策反例）",
+      "大样本渐近（Delta 法、MLE / M-估计一致收敛率 2024 P4 & 2025 P4、Bernstein–von Mises）与 Kalman 线性滤波"
+    ],
+    "formulas": [
+      "共轭正态后验均值 $\\mu_{\\text{post}}=\\frac{\\tau^{-2}\\mu_0+n\\sigma^{-2}\\bar x}{\\tau^{-2}+n\\sigma^{-2}}$；Kalman 增益 $K_t=P_{t|t-1}(P_{t|t-1}+R)^{-1}$",
+      "Minimax 判据：等风险规则 $\\delta_0$ 若满足 $R(\\theta,\\delta_0)\\equiv c=\\lim_{k\\to\\infty}r(\\pi_k,\\delta_{\\pi_k})$，则 $\\delta_0$ 极小极大"
+    ],
+    "examTraps": "高维均值估计（$d\\ge 3$）中样本均值 $\\mathbf{X}$ 虽极小极大但不可容许（James–Stein 收缩严格降风险）；证明极小极大性时构造先验序列后必须验证 $\\lim r(\\pi_k,\\delta_{\\pi_k})=\\sup_\\theta R(\\theta,\\delta_0)$！",
+    "pptFile": "cambridge-part3-modern-statistical-methods.pdf",
+    "textbookDoc": "gelman-bayesian-data-analysis-3e.pdf"
+  }
+]

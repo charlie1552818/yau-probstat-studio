@@ -1,0 +1,817 @@
+{
+  "version": "2026-12-20-v1",
+  "siteId": "yau-probstat-studio",
+  "title": "丘赛概率与统计四大核心通法专题",
+  "subtitle": "锚定 2026 第十七届丘赛概率统计半决赛第 1 题（Copula 与综合概率统计），系统贯通四大高频解题引擎、本地 8 部教材精确页码与原书课后习题",
+  "sidebarTitle": "四大核心通法",
+  "sidebarSubtitle": "许宝騄奖 · 概率统计核心证明引擎",
+  "anchorPaperId": 1,
+  "anchorQuestionIndex": 0,
+  "anchorQuestionId": "ps-wr-2026-q1",
+  "anchorQuestionLabel": "2026 半决赛第 1 题（Copula 与概率统计综合）",
+  "selectionMatrix": {
+    "title": "考场 4 大核心证明与推演工具选型速查矩阵",
+    "headers": [
+      "题型与数学结构",
+      "首选主力通法",
+      "10 秒验算 / 补强工具",
+      "高频避坑要点"
+    ],
+    "rows": [
+      [
+        "弱收敛、高斯/稳定律刻画、矩收敛、随机和极限定理（2026 P5/P6、2022 P1、2021 P1）",
+        "01 特征函数与截断法证明极限定理",
+        "原点邻域非零性 + 截断 $f_M(x)=|x|^s\\wedge M^s$ + 极端分布验算",
+        "依分布收敛不能直接推期望收敛；未假设方差存在时不得对 $\\varphi(t)$ 在原点求二阶导"
+      ],
+      [
+        "停时概率/高阶矩、随机游走、马氏链常返与混合时间、布朗运动首出时（2026 P4、2022 P2/P4、2020 P3）",
+        "02 鞅构造、可选停时 OST 与耦合混合论证",
+        "指数鞅 Laplace 变换展开 + 反射原理 + 小状态矩阵直算",
+        "无界停时套 OST 必须先截断 $\\tau\\wedge n$ 再证一致可积/控制收敛；TV 距离比 $L^1$ 少因子 $2$"
+      ],
+      [
+        "充分完备统计量、线性模型/停时 UMVUE、MLE 效率与干扰参数方差膨胀（2022 P5、2023 P5、2024 Finals）",
+        "03 指数族充分完备统计量与 UMVUE/Cramér–Rao 下界",
+        "Rao–Blackwell 条件化第一观测 + $n\\to\\infty$ 渐近方差对比 CRLB",
+        "验证满秩指数族须确认自然参数空间含非空开集；支集依赖参数时 Cramér–Rao 正则性失效"
+      ],
+      [
+        "最优势/精确假设检验、GLRT 渐近、贝叶斯共轭后验、极小极大决策与滤波（2023 P6、2022 P6、2023 P1）",
+        "04 Neyman–Pearson 似然比、Wilks 渐近与贝叶斯决策",
+        "先验精度加权极限检验（$\\tau\\to\\infty$ 回归 MLE）+ 对称置换消干扰参数",
+        "证极小极大须用正规先验序列取 Bayes 风险极限，不能直接把广义先验当作合法概率测度"
+      ]
+    ]
+  },
+  "methods": [
+    {
+      "id": "char-fn-truncation",
+      "code": "01",
+      "shortTitle": "特征函数与截断法证明极限定理",
+      "sidebarHint": "CH1–2 · Lévy 连续与一致可积",
+      "title": "1. 特征函数与截断法证明极限定理（弱收敛、高斯刻画与矩收敛通法）",
+      "badge": "概率基础 · 首选引擎",
+      "tone": "accent",
+      "summary": "用特征函数将独立卷积化为代数乘积，以 Lévy 连续性定理和原点非零性锁定高斯/稳定律，并用有界连续截断 $f_M$ 配合高阶矩或 Borel–Cantelli 严密打通矩收敛与几乎必然收敛。",
+      "derivationMarkdown": "### 核心定位：把分布卷积与弱极限化为复分析与截断控制\n\n在丘赛概率统计半决赛（如 **2026 P5 稳定律**、**2026 P6 Bernstein 正态刻画**、**2022 P1 高斯弱极限闭性**、**2021 P1 一致可积矩收敛**、**2020 P2 泊松 Stein 特征函数刻画**）中，超过 40% 的概率证明题围绕**特征函数**与**截断法**展开。\n\n#### 1. 特征函数四步标准套路\n定义 $\\varphi_X(t) = \\mathbb{E}[e^{itX}]$（严格使用正指数 $+itX$ 惯例）：\n1. **化独立和为乘积**：$\\varphi_{X+Y}(t) = \\varphi_X(t)\\varphi_Y(t)$；若出现函数方程（如 2026 P5 $\\varphi(t)^n=\\varphi(nt)$ 或 2026 P6 $\\varphi_\\xi(u+v)\\varphi_\\eta(u-v)=\\varphi_\\xi(u)\\varphi_\\eta(u)\\varphi_\\xi(v)\\varphi_\\eta(-v)$），第一步永远是利用 $\\varphi(0)=1$ 与连续性，通过尺度倍增证明 $\\varphi(t)$ **在全实轴处处非零**。\n2. **取连续对数化乘为加**：一旦处处非零，存在唯一连续 $\\psi(t)$（$\\psi(0)=0$）使 $\\varphi(t)=e^{\\psi(t)}$，进而利用有限差分（如 $\\Delta_h^3\\psi\\equiv 0$）或标度齐次性锁定二次/线性形式。\n3. **验证 Lévy 原点连续性锁紧性**：弱收敛 $X_n\\xrightarrow{d} X$ 的充要条件是 $\\varphi_n(t)\\to\\varphi(t)$ 且 $\\varphi$ 在 $t=0$ 处连续；反过来，若 $X_n\\sim N(\\mu_n,\\sigma_n^2)$ 依分布收敛（2022 P1），先由模 $|\\varphi_n(t)|=e^{-\\sigma_n^2 t^2/2}$ 锁定 $\\sigma_n^2\\to\\sigma^2<\\infty$，再用积分 $\\int_0^t e^{i\\mu_n s}\\,\\mathrm{d}s$ 锁死 $\\mu_n\\to\\mu$。\n4. **Stein / 微分方程直接识别特征函数（2020 P2）**：在泛函恒等式 $\\lambda\\mathbb{E}[f(X+1)]=\\mathbb{E}[Xf(X)]$ 中直接代入有界光滑函数 $f(x)=e^{itx}$，立得一阶 ODE $\\varphi'(t) = i\\lambda e^{it}\\varphi(t) \\implies \\varphi(t) = e^{\\lambda(e^{it}-1)}$，由唯一性定理一步证毕 $X\\sim\\operatorname{Poisson}(\\lambda)$！\n\n#### 2. 截断法（Truncation）处理矩收敛与无方差弱大数\n当题目仅给 $X_n\\xrightarrow{d} X$ 且 $\\sup_n\\mathbb{E}|X_n|^r\\le C$（2021 P1）或无有限方差大数定律时，构造有界连续截断 $f_M(x) = |x|^s \\wedge M^s$：\n$$0 \\le \\mathbb{E}|X_n|^s - \\mathbb{E}[f_M(X_n)] \\le \\mathbb{E}\\!\\left[|X_n|^s\\mathbf{1}_{\\{|X_n|\\ge M\\}}\\right] \\le \\frac{\\mathbb{E}|X_n|^r}{M^{r-s}} \\le \\frac{C}{M^{r-s}}$$\n严格按照**先固定 $M$ 令 $n\\to\\infty$，再令 $M\\uparrow\\infty$ 结合单调收敛定理**的顺序取双极限，即可无懈可击地导出 $\\lim_{n\\to\\infty}\\mathbb{E}|X_n|^s = \\mathbb{E}|X|^s$。\n\n> **考场自检清单：**\n> - 对重尾稳定律（如 Cauchy $\\alpha=1$），$\\varphi(t)=e^{-|t|}$ 在原点不可导，切忌写 $\\varphi'(0)=i\\mathbb{E}[X]$!\n> - 在有界零均值 MGF 上界题（2020 P1）中，记住端点割线凸性 $\\mathbb{E}[e^{\\lambda X}]\\le\\cosh(\\lambda\\|X\\|_\\infty)\\le e^{\\lambda^2\\|X\\|_\\infty^2/2}$。",
+      "textbookRefs": [
+        {
+          "id": "ps-m1-durrett-cf",
+          "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+          "section": "§3.3 Characteristic Functions & Lévy Continuity (P.133–145)",
+          "pdfUrl": "materials/textbooks/durrett-pte-5e.pdf",
+          "docFile": "durrett-pte-5e.pdf",
+          "pageNum": 133,
+          "endPageNum": 145,
+          "totalPages": 490,
+          "highlightNote": "系统给出特征函数反演公式、紧性积分界与 Lévy 连续性定理的完整证明，直接对应 2022 P1 与 2026 P5/P6。",
+          "previewClips": [
+            {
+              "page": 133,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 134,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        },
+        {
+          "id": "ps-m1-durrett-wlln",
+          "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+          "section": "§2.2 Weak Laws & Triangular Array Truncation (P.66–74)",
+          "pdfUrl": "materials/textbooks/durrett-pte-5e.pdf",
+          "docFile": "durrett-pte-5e.pdf",
+          "pageNum": 66,
+          "endPageNum": 74,
+          "totalPages": 490,
+          "highlightNote": "展示无方差随机和的截断分解模板与 Chebyshev 联合估计。",
+          "previewClips": [
+            {
+              "page": 66,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 67,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        },
+        {
+          "id": "ps-m1-vershynin-hoeff",
+          "bookTitle": "Vershynin《高维概率论》2e",
+          "section": "§2.2–2.6 Hoeffding / Chernoff & Subgaussian Bounds (P.36–50)",
+          "pdfUrl": "materials/textbooks/vershynin-high-dimensional-probability-2e.pdf",
+          "docFile": "vershynin-high-dimensional-probability-2e.pdf",
+          "pageNum": 36,
+          "endPageNum": 50,
+          "totalPages": 341,
+          "highlightNote": "详解 MGF 指数倾斜优化与次高斯等价刻画，衔接 2020 P1 与 2021 P3。",
+          "previewClips": [
+            {
+              "page": 36,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 37,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "durrett-pte-0151",
+          "bookId": "durrett-pte",
+          "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+          "chapterTitle": "Chapter",
+          "number": "Exercise 3.3.2",
+          "title": "Exercise 3.3.2 · 3.3.2. (i) Imitate the proof of Theorem 3.3.11 t",
+          "reason": "【特征函数反演】Durrett Ex. 3.3.2：格点分布特征函数反演公式，训练离散与连续反演转换",
+          "pdfPath": "materials/textbooks/durrett-pte-5e.pdf",
+          "page": 139,
+          "totalPages": 490,
+          "clips": [
+            {
+              "page": 139,
+              "y0": 0.503,
+              "y1": 0.7078
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "durrett-pte-0165",
+          "bookId": "durrett-pte",
+          "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+          "chapterTitle": "Chapter",
+          "number": "Exercise 3.3.14",
+          "title": "Exercise 3.3.14 · 3.3.14. Let X1, X2, . . . be i.i.d. with charact",
+          "reason": "【特征函数极限定理】Durrett Ex. 3.3.14：利用特征函数展开证明经典收敛与方差刻画",
+          "pdfPath": "materials/textbooks/durrett-pte-5e.pdf",
+          "page": 144,
+          "totalPages": 490,
+          "clips": [
+            {
+              "page": 144,
+              "y0": 0.735,
+              "y1": 0.95
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "durrett-pte-0170",
+          "bookId": "durrett-pte",
+          "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+          "chapterTitle": "Chapter",
+          "number": "Exercise 3.3.19",
+          "title": "Exercise 3.3.19 · pp y Exercise 3.3.19. Show that exp(−|t|α) is a",
+          "reason": "【2026 P5 母题】Durrett Ex. 3.3.19：证明 $\\exp(-|t|^\\alpha)$ 为合法特征函数，直击稳定律与重尾理论",
+          "pdfPath": "materials/textbooks/durrett-pte-5e.pdf",
+          "page": 146,
+          "totalPages": 490,
+          "clips": [
+            {
+              "page": 146,
+              "y0": 0.5294,
+              "y1": 0.7794
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "vershynin-hdp-0017",
+          "bookId": "vershynin-hdp",
+          "bookTitle": "Vershynin《高维概率论》2e",
+          "chapterTitle": "Exercises",
+          "number": "Exercise 2.10",
+          "title": "Exercise 2.10 · 2.10 K (Hoeffding inequality for bounded random",
+          "reason": "【2020 P1 延伸】Vershynin Ex. 2.10：有界随机变量 Hoeffding 指数尾界完整证明",
+          "pdfPath": "materials/textbooks/vershynin-high-dimensional-probability-2e.pdf",
+          "page": 59,
+          "totalPages": 341,
+          "clips": [
+            {
+              "page": 59,
+              "y0": 0.5129,
+              "y1": 0.5656
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        }
+      ]
+    },
+    {
+      "id": "martingale-ost-coupling",
+      "code": "02",
+      "shortTitle": "鞅构造、可选停时 OST 与耦合混合论证",
+      "sidebarHint": "CH3 · 多项式/指数鞅与 TV 耦合",
+      "title": "2. 鞅构造、可选停时 OST 与耦合混合论证（随机过程核心引擎）",
+      "badge": "随机过程 · 压轴利器",
+      "tone": "success",
+      "summary": "系统掌握离散/连续鞅构造（线性、多项式与 Wald 指数鞅）、截断可选停时定理（OST）严密取极限，以及全变差最大耦合与 Doeblin/谱隙指数混合证明。",
+      "derivationMarkdown": "### 核心定位：把复杂路径极值与首出时问题化为守恒量方程\n\n随机过程是丘赛概率统计拉开奖牌差距的核心模块（**2026 P4 布朗首出时二阶矩**、**2024 P1 多人博弈期望步数**、**2022 P2/P4 全变差耦合与 Doeblin 混合**、**2020 P3 非对称随机游走击中概率**、**2025 Finals Ov P2 指数鞅上确界**）。\n\n#### 1. 三大鞅构造模板与 OST 严密三步走\n对随机游走 $S_n = a + \\sum_{i=1}^n X_i$ 或标准布朗运动 $B_t$：\n- **指数 Wald 鞅**：令 $\\phi(\\theta)=\\mathbb{E}[e^{\\theta X_1}]$，则 $M_n = e^{\\theta S_n}/\\phi(\\theta)^n$ 为鞅；找非零根 $\\phi(\\theta_0)=1$ 即得常数倍指数鞅（如 2020 P3 中 $(q/p)^{S_n}$）。连续时间对应 $\\exp(\\theta B_t - \\frac{1}{2}\\theta^2 t)$ 与对称版 $\\cosh(\\lambda B_t)e^{-\\lambda^2 t/2}$。\n- **热方程多项式鞅（2026 P4）**：解 $(\\partial_t + \\frac{1}{2}\\partial_{xx})f(t,x)=0$ 自动产出全族布朗鞅：\n$$M_t^{(1)} = B_t, \\quad M_t^{(2)} = B_t^2 - t, \\quad M_t^{(3)} = B_t^3 - 3tB_t, \\quad M_t^{(4)} = B_t^4 - 6tB_t^2 + 3t^2$$\n- **无界停时 OST 严谨落地**：对 $\\tau_a = \\inf\\{t\\ge 0:|B_t|=a\\}$ 切忌直接写 $\\mathbb{E}[M_{\\tau_a}]=M_0$，必须：\n  1. 先对有界停时 $\\tau_a\\wedge n$ 写 $\\mathbb{E}[M_{\\tau_a\\wedge n}] = M_0$；\n  2. 由低阶鞅先得 $\\mathbb{E}[\\tau_a]=a^2 < \\infty$，再由 $3\\mathbb{E}[(\\tau_a\\wedge n)^2]\\le 6a^2\\mathbb{E}[\\tau_a\\wedge n]\\le 6a^4$ 得 $\\mathbb{E}[\\tau_a^2]<\\infty$；\n  3. 验证 $|M_{\\tau_a\\wedge n}^{(4)}| \\le a^4 + 6a^2\\tau_a + 3\\tau_a^2 \\in L^1$，应用控制收敛定理令 $n\\to\\infty$，解出 $\\mathbb{E}[\\tau_a^2] = \\frac{5}{3}a^4$!\n\n#### 2. 全变差距离最大耦合与 Doeblin 指数混合（2022 P2 & P4）\n任意两测度 $\\mu = f_1\\cdot m,\\; \\nu = f_2\\cdot m$，令公共底 $f = f_1\\wedge f_2$、重叠面积 $a = \\int f\\,\\mathrm{d}m$：\n- **耦合上界**：对任意耦合 $(X,Y)\\in\\mathcal{C}(\\mu,\\nu)$ 及 $A$，有 $\\mu(A)-\\nu(A) \\le \\mathbb{P}(X\\in A, Y\\notin A) \\le \\mathbb{P}(X\\neq Y)$；\n- **最大耦合达等号**：以概率 $a$ 在对角线按密度 $f/a$ 共同采样 $X=Y$，以概率 $1-a$ 独立按 $(f_1-f)/(1-a)$ 与 $(f_2-f)/(1-a)$ 采样，恰有 $\\mathbb{P}(X\\neq Y)=1-a=\\|\\mu-\\nu\\|_{\\text{TV}}$。\n- **Doeblin 次要化**：若 $p(x,y_0)\\ge\\theta$ 一致成立，每步可按概率 $\\theta$ 强行耦合到 $y_0$，立即导出 $\\|\\mu P^n - \\pi\\|_{\\text{TV}} \\le (1-\\theta)^n$！",
+      "textbookRefs": [
+        {
+          "id": "ps-m2-durrett-ost",
+          "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+          "section": "§4.8 Optional Stopping Theorems (P.263–271)",
+          "pdfUrl": "materials/textbooks/durrett-pte-5e.pdf",
+          "docFile": "durrett-pte-5e.pdf",
+          "pageNum": 263,
+          "endPageNum": 271,
+          "totalPages": 490,
+          "highlightNote": "系统给出可选停时定理的三大充分条件与赌徒破产概率/期望步数推导。",
+          "previewClips": [
+            {
+              "page": 263,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 264,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        },
+        {
+          "id": "ps-m2-levin-coup",
+          "bookTitle": "Levin–Peres–Wilmer《马尔可夫链与混合时间》2e",
+          "section": "Ch. 4–5 Total Variation, Coupling & Mixing (P.63–89)",
+          "pdfUrl": "materials/textbooks/levin-peres-wilmer-markov-mixing-2e.pdf",
+          "docFile": "levin-peres-wilmer-markov-mixing-2e.pdf",
+          "pageNum": 63,
+          "endPageNum": 89,
+          "totalPages": 461,
+          "highlightNote": "给出全变差耦合对偶定理（2022 P2 原题）、黏合时间上界与经典链混合时间计算。",
+          "previewClips": [
+            {
+              "page": 63,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 64,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        },
+        {
+          "id": "ps-m2-vh-ito",
+          "bookTitle": "van Handel《随机微积分与滤波控制》",
+          "section": "§4.4 Itô Calculus & Martingales (P.106–112)",
+          "pdfUrl": "materials/textbooks/van-handel-stochastic-calculus-filtering-control.pdf",
+          "docFile": "van-handel-stochastic-calculus-filtering-control.pdf",
+          "pageNum": 106,
+          "endPageNum": 112,
+          "totalPages": 265,
+          "highlightNote": "清晰展示如何用 Itô 公式与局部鞅生成布朗运动停时计算工具（对应 2026 P4）。",
+          "previewClips": [
+            {
+              "page": 106,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 107,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "durrett-pte-0244",
+          "bookId": "durrett-pte",
+          "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+          "chapterTitle": "Chapter",
+          "number": "Exercise 4.3.1",
+          "title": "Exercise 4.3.1 · 4.3.1. Give an example of a martingale Xn with s",
+          "reason": "【鞅收敛反例】Durrett Ex. 4.3.1：检验非一致可积鞅的收敛陷阱，强化 OST 边界意识",
+          "pdfPath": "materials/textbooks/durrett-pte-5e.pdf",
+          "page": 241,
+          "totalPages": 490,
+          "clips": [
+            {
+              "page": 241,
+              "y0": 0.5452,
+              "y1": 0.6219
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "durrett-pte-0264",
+          "bookId": "durrett-pte",
+          "bookTitle": "Rick Durrett《概率论：理论与例子》5e",
+          "chapterTitle": "Chapter",
+          "number": "Exercise 4.7.5",
+          "title": "Exercise 4.7.5 · 4.7.5. Use the first few lines of the proof of L",
+          "reason": "【停时定理实战】Durrett Ex. 4.7.5：倒向鞅与停时核心练习，巩固一致可积闭鞅性质",
+          "pdfPath": "materials/textbooks/durrett-pte-5e.pdf",
+          "page": 263,
+          "totalPages": 490,
+          "clips": [
+            {
+              "page": 263,
+              "y0": 0.5932,
+              "y1": 0.8432
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "levin-markov-0035",
+          "bookId": "levin-markov",
+          "bookTitle": "Levin–Peres–Wilmer《马尔可夫链与混合时间》2e",
+          "chapterTitle": "Chapter 5. Coupling",
+          "number": "Exercise 5.1",
+          "title": "Exercise 5.1 · Exercise 5.1. A mild generalization of Theorem 5",
+          "reason": "【2022 P2/P4 直击】Levin Ex. 5.1：耦合上界控制全变差距离与混合时间收缩",
+          "pdfPath": "materials/textbooks/levin-peres-wilmer-markov-mixing-2e.pdf",
+          "page": 89,
+          "totalPages": 461,
+          "clips": [
+            {
+              "page": 89,
+              "y0": 0.3594,
+              "y1": 0.5425
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "van-handel-sde-0003",
+          "bookId": "van-handel-sde",
+          "bookTitle": "Ramon van Handel《随机微积分与滤波控制》",
+          "chapterTitle": "Problem sets",
+          "number": "Problem Q.3",
+          "title": "Problem Q.3 · Q. 3. Let Wt be a Wiener process. 1. Prove that",
+          "reason": "【2026 P4 同源】van Handel Problem Q.3：Wiener 过程多项式/指数鞅与停时应用",
+          "pdfPath": "materials/textbooks/van-handel-stochastic-calculus-filtering-control.pdf",
+          "page": 248,
+          "totalPages": 265,
+          "clips": [
+            {
+              "page": 248,
+              "y0": 0.4544,
+              "y1": 0.7044
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        }
+      ]
+    },
+    {
+      "id": "exp-family-umvue-cr",
+      "code": "03",
+      "shortTitle": "指数族充分完备统计量与 UMVUE/Cramér-Rao 下界",
+      "sidebarHint": "CH4 · Lehmann–Scheffé 与信息矩阵",
+      "title": "3. 指数族充分完备统计量与 UMVUE / Cramér–Rao 下界（点估计通法）",
+      "badge": "数理统计 · 核心骨架",
+      "tone": "warn",
+      "summary": "依托正则指数族结构一键识别充分完备统计量，结合 Rao–Blackwell 条件化、正交投影独立性构造 UMVUE，并用 Fisher 信息矩阵与 Schur 补定量分析多参数渐近效率。",
+      "derivationMarkdown": "### 核心定位：点估计最优性的两条黄金主线\n\n丘赛统计大题（**2022 P5 线性模型信噪比 UMVUE**、**2023 P5 序贯停时完备性与 UMVUE**、**2023 Finals Ind P4 异方差泊松 UMVUE**、**2024 Finals Team P2 干扰参数对 MLE 渐近方差的影响**）均围绕「充分完备 $\\to$ UMVUE」与「Fisher 信息 $\\to$ 方差下界」双轨展开。\n\n#### 1. 寻找唯一 UMVUE 的标准四步法\n1. **化为正则指数族验证充分完备**：将联合密度写成\n$$f_{\\boldsymbol{\\eta}}(\\mathbf{x}) = h(\\mathbf{x})\\exp\\!\\left(\\sum_{j=1}^k \\eta_j T_j(\\mathbf{x}) - A(\\boldsymbol{\\eta})\\right)$$\n若自然参数空间包含 $\\mathbb{R}^k$ 中的非空开集（满秩指数族），则 $T(\\mathbf{X})=(T_1,\\dots,T_k)$ 自动是**充分完备统计量**。若是秩亏线性模型（如 2022 P5 $k<p$），先取列空间正交基 $Q_{n\\times k}$ 重写 $X\\beta=Q\\eta$ 再应用满秩定理!\n2. **非指数族边界完备性检验（2023 P5）**：直接写 $\\mathbb{E}_\\theta[g(T)]=0$，通过模 $\\theta^{r+1}$、幂级数系数唯一性或 Laplace 变换唯一性证 $g\\equiv 0$。\n3. **构造无偏估计量并条件化**：若容易猜出 $T$ 的无偏函数 $\\delta(T)$（如利用正交独立性 $\\hat\\theta\\perp\\hat\\sigma^2$ 乘以 $\\chi^2$ 修正因子），直接由 Lehmann–Scheffé 宣判唯一 UMVUE；否则取最简单的粗略无偏估计（如单观测示性函数 $\\mathbf{1}_{\\{X_1=1\\}}$），算条件期望 $\\mathbb{E}[\\delta\\mid T]$（Rao–Blackwell 化）。\n\n#### 2. 多参数 Fisher 信息矩阵与干扰参数效率损失（2024 Finals Team P2）\n设参数分为 $(\\alpha, \\beta)$，单位观测 Fisher 信息矩阵分块为\n$$I(\\alpha,\\beta) = \\begin{pmatrix} I_{\\alpha\\alpha} & I_{\\alpha\\beta} \\\\ I_{\\beta\\alpha} & I_{\\beta\\beta} \\end{pmatrix}$$\n- 已知真实 $\\alpha=\\alpha_0$ 时，$\\tilde\\beta$ 的渐近方差为 $I_{\\beta\\beta}^{-1}$；\n- $\\alpha,\\beta$ 均未知时，联合 MLE $\\hat\\beta$ 的渐近方差为逆矩阵右下角块（Schur 补之逆）：\n$$\\operatorname{AVar}(\\hat\\beta) = \\left(I_{\\beta\\beta} - I_{\\beta\\alpha} I_{\\alpha\\alpha}^{-1} I_{\\alpha\\beta}\\right)^{-1} \\succeq I_{\\beta\\beta}^{-1}$$\n因为 $I_{\\beta\\alpha}I_{\\alpha\\alpha}^{-1}I_{\\alpha\\beta} \\succeq 0$，未知干扰参数永不降低 $\\hat\\beta$ 的渐近方差，且等号成立当且仅当两参数**Fisher 正交**（$I_{\\alpha\\beta}=0$，例如正态分布中的均值 $\\mu$ 与方差 $\\sigma^2$）！",
+      "textbookRefs": [
+        {
+          "id": "ps-m3-er-suff",
+          "bookTitle": "Evans & Rosenthal《概率与统计》",
+          "section": "§6.1–6.4 Sufficiency, MLE & Fisher Information (P.316–385)",
+          "pdfUrl": "materials/textbooks/evans-rosenthal-probability-statistics-utoronto.pdf",
+          "docFile": "evans-rosenthal-probability-statistics-utoronto.pdf",
+          "pageNum": 316,
+          "endPageNum": 330,
+          "totalPages": 774,
+          "highlightNote": "详述因子分解、最小充分统计量与得分函数/Fisher 信息正则条件。",
+          "previewClips": [
+            {
+              "page": 316,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 317,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        },
+        {
+          "id": "ps-m3-er-umvue",
+          "bookTitle": "Evans & Rosenthal《概率与统计》",
+          "section": "§8.1 Unbiased Estimation, CRLB & UMVUE (P.451–460)",
+          "pdfUrl": "materials/textbooks/evans-rosenthal-probability-statistics-utoronto.pdf",
+          "docFile": "evans-rosenthal-probability-statistics-utoronto.pdf",
+          "pageNum": 451,
+          "endPageNum": 460,
+          "totalPages": 774,
+          "highlightNote": "完整推导 Cramér–Rao 不等式、Rao–Blackwell 定理与 Lehmann–Scheffé UMVUE。",
+          "previewClips": [
+            {
+              "page": 451,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 452,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        },
+        {
+          "id": "ps-m3-cam-stat",
+          "bookTitle": "剑桥 Part IB《数理统计》讲义",
+          "section": "Sufficiency, Exponential Families & Linear Models (P.6–14, 42–48)",
+          "pdfUrl": "materials/uni-notes/cambridge-part1b-statistics-lent.pdf",
+          "docFile": "cambridge-part1b-statistics-lent.pdf",
+          "pageNum": 6,
+          "endPageNum": 14,
+          "totalPages": 53,
+          "highlightNote": "剑桥精炼讲义版本：指数族完备性、高斯线性模型正交投影独立性一气呵成。",
+          "previewClips": [
+            {
+              "page": 6,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 7,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "evans-rosenthal-0139",
+          "bookId": "evans-rosenthal",
+          "bookTitle": "Evans & Rosenthal《概率与统计》",
+          "chapterTitle": "Chapter",
+          "number": "Exercise 6.1.15",
+          "title": "Exercise 6.1.15 · 6.1.15 Show that T defined in Example 6.1.6 is a",
+          "reason": "【充分统计量】Evans–Rosenthal Ex. 6.1.15：严格验证统计量充分性与因子分解",
+          "pdfPath": "materials/textbooks/evans-rosenthal-probability-statistics-utoronto.pdf",
+          "page": 321,
+          "totalPages": 774,
+          "clips": [
+            {
+              "page": 321,
+              "y0": 0.2699,
+              "y1": 0.673
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "evans-rosenthal-0140",
+          "bookId": "evans-rosenthal",
+          "bookTitle": "Evans & Rosenthal《概率与统计》",
+          "chapterTitle": "Chapter",
+          "number": "Exercise 6.1.21",
+          "title": "Exercise 6.1.21 · 6.1.21 Determine the form of a minimal sufficien",
+          "reason": "【最小充分性】Evans–Rosenthal Ex. 6.1.21：用似然比等价类判定最小充分统计量",
+          "pdfPath": "materials/textbooks/evans-rosenthal-probability-statistics-utoronto.pdf",
+          "page": 321,
+          "totalPages": 774,
+          "clips": [
+            {
+              "page": 321,
+              "y0": 0.671,
+              "y1": 0.9309
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "evans-rosenthal-0183",
+          "bookId": "evans-rosenthal",
+          "bookTitle": "Evans & Rosenthal《概率与统计》",
+          "chapterTitle": "Chapter",
+          "number": "Exercise 8.1.3",
+          "title": "Exercise 8.1.3 · ance 2 Prove that s2 n 1 1 n i 1 xi x 2 is unbia",
+          "reason": "【无偏方差估计】Evans–Rosenthal Ex. 8.1.3：样本方差无偏性与高斯下效率检验",
+          "pdfPath": "materials/textbooks/evans-rosenthal-probability-statistics-utoronto.pdf",
+          "page": 458,
+          "totalPages": 774,
+          "clips": [
+            {
+              "page": 458,
+              "y0": 0.3343,
+              "y1": 0.5843
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "evans-rosenthal-0184",
+          "bookId": "evans-rosenthal",
+          "bookTitle": "Evans & Rosenthal《概率与统计》",
+          "chapterTitle": "Chapter",
+          "number": "Exercise 8.1.12",
+          "title": "Exercise 8.1.12 · 8.1.12 Suppose that x1 xn is a sample from a Uni",
+          "reason": "【非正则支集对比】Evans–Rosenthal Ex. 8.1.12：Uniform[0,θ] 完备充分统计量与 UMVUE（对比 CRLB 失效场景）",
+          "pdfPath": "materials/textbooks/evans-rosenthal-probability-statistics-utoronto.pdf",
+          "page": 459,
+          "totalPages": 774,
+          "clips": [
+            {
+              "page": 459,
+              "y0": 0.1732,
+              "y1": 0.4232
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        }
+      ]
+    },
+    {
+      "id": "np-wilks-bayes-decision",
+      "code": "04",
+      "shortTitle": "Neyman-Pearson 似然比、Wilks 渐近与贝叶斯决策",
+      "sidebarHint": "CH5–6 · 检验最优性与极小极大",
+      "title": "4. Neyman–Pearson 似然比、Wilks 渐近与贝叶斯决策（检验与决策通法）",
+      "badge": "检验与决策 · 综合收官",
+      "tone": "info",
+      "summary": "打通频率派假设检验（NP 引理、精确条件/随机化检验、GLRT 与 Wilks 渐近）与贝叶斯决策论（共轭后验、最不利先验序列证明极小极大性及 Copula 联合效应推断）。",
+      "derivationMarkdown": "### 核心定位：最优检验、极小极大决策与联合分布统计推断的统一框架\n\n结合 **2026 P1（Copula 序数处理效应）**、**2025 P1（单观测极小极大置信区间）**、**2023 P6（潜变量精确假设检验）**、**2022 P6（2022 维均值极小极大性）** 与 **2021 P5–P6（重随机化精确置换检验）**，丘赛高阶统计考察的核心能力是在复杂设定下建立最优性证明。\n\n#### 1. Neyman–Pearson 与精确无干扰参数检验\n- **NP 引理核心不等式**：对任意水平 $\\le\\alpha$ 的检验 $\\phi$ 与似然比检验 $\\phi_{\\text{NP}} = \\mathbf{1}_{\\{f_1 > k f_0\\}} + \\gamma\\mathbf{1}_{\\{f_1=kf_0\\}}$，逐点恒有 $(\\phi_{\\text{NP}} - \\phi)(f_1 - k f_0) \\ge 0$。两边积分立得 $\\mathbb{E}_1[\\phi_{\\text{NP}} - \\phi] \\ge k\\mathbb{E}_0[\\phi_{\\text{NP}} - \\phi] \\ge 0$。\n- **消除未知干扰参数的两大法宝**：\n  1. **充分统计量条件化 / 对称可交换性**（2023 P6）：在 $H_0$ 下将 $(X,Y)$ 限制在非对角事件总数 $M=N_{10}+N_{01}$ 上，条件分布精确为 $\\operatorname{Bin}(M,1/2)$，彻底消去未知 $\\lambda$；\n  2. **随机化精确置换检验**（2021 P6）：在强原假设 $H_0: Y_i(1)=Y_i(0)$ 下，所有潜在结果由观测值完全补全，按已知的机器学习/重随机化分配机制模拟 $W$ 的精确分布即可直接读取小样本精确 $p$-值！\n\n#### 2. Wilks 广义似然比渐近与局部二次展开（2024 P4 / 2025 P4）\n在真值 $\\theta_0$ 附近做二阶 Taylor 展开，若得分向量 $n^{-1/2}S_n(\\theta_0)\\xrightarrow{d}N(0,I_1)$ 且负 Hessian $n^{-1}H_n(\\theta_0)\\xrightarrow{\\mathbb{P}}I_1$，则：\n$$2\\big(\\ell_n(\\hat\\theta_n) - \\ell_n(\\theta_0)\\big) = \\sqrt{n}(\\hat\\theta_n-\\theta_0)^\\top I_1(\\theta_0)\\sqrt{n}(\\hat\\theta_n-\\theta_0) + o_p(1) \\xrightarrow{d} \\chi^2_p$$\n在有限样本一致速率题（2024 P4）中，同样用二阶展开配合球面 $\\|u\\|=r_n$ 上的强凹性下界 $\\frac{1}{2}C_1 n r_n^2$ 压过线性得分项 $\\|S_n\\|\\cdot r_n$，即证 $\\max_{\\alpha\\in\\mathcal{A}}\\|\\hat\\beta_\\alpha-\\beta(\\alpha)\\|=O_p(n^{-1/3})$。\n\n#### 3. 贝叶斯共轭后验与极小极大性证明模板（2022 P6）\n对任意候选估计量 $\\delta_0$，欲证其极小极大性，构造正规先验序列 $\\pi_k$ 并走三步链条：\n$$\\sup_\\theta R(\\theta,\\delta) \\ge r(\\pi_k,\\delta) \\ge r(\\pi_k,\\delta_{\\pi_k}) \\xrightarrow{k\\to\\infty} \\sup_\\theta R(\\theta,\\delta_0)$$\n对 2022 P6 取独立共轭先验 $\\theta_i\\sim N(0,\\tau^2)$，Bayes 风险闭合表达式 $\\sum_{i=1}^{2022}\\frac{\\tau^2}{\\tau^2+i^2}$ 随 $\\tau\\to\\infty$ 精确逼近常风险 $2022$，从而一步封口！",
+      "textbookRefs": [
+        {
+          "id": "ps-m4-nickl-wilks",
+          "bookTitle": "剑桥 Richard Nickl《统计学原理》",
+          "section": "§2.2.3–2.2.5 Wilks LRT, LAN & Bernstein–von Mises (P.26–43)",
+          "pdfUrl": "materials/uni-notes/cambridge-nickl-principles-of-statistics.pdf",
+          "docFile": "cambridge-nickl-principles-of-statistics.pdf",
+          "pageNum": 26,
+          "endPageNum": 43,
+          "totalPages": 132,
+          "highlightNote": "严密证明 Wilks 似然比卡方渐近定理、局部渐近正态性（LAN）与 Le Cam 风格 BvM 定理。",
+          "previewClips": [
+            {
+              "page": 26,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 27,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        },
+        {
+          "id": "ps-m4-er-np",
+          "bookTitle": "Evans & Rosenthal《概率与统计》",
+          "section": "§8.2 & §8.4 Neyman–Pearson & Decision Theory (P.460–487)",
+          "pdfUrl": "materials/textbooks/evans-rosenthal-probability-statistics-utoronto.pdf",
+          "docFile": "evans-rosenthal-probability-statistics-utoronto.pdf",
+          "pageNum": 460,
+          "endPageNum": 487,
+          "totalPages": 774,
+          "highlightNote": "系统涵盖 NP 引理、Karlin–Rubin UMP 检验、Bayes 规则与极小极大定理。",
+          "previewClips": [
+            {
+              "page": 460,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 461,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        },
+        {
+          "id": "ps-m4-gelman-conj",
+          "bookTitle": "Gelman 等《贝叶斯数据分析》BDA3",
+          "section": "Ch. 2–4 Conjugate Families & Large-Sample Asymptotics (P.43–106)",
+          "pdfUrl": "materials/textbooks/gelman-bayesian-data-analysis-3e.pdf",
+          "docFile": "gelman-bayesian-data-analysis-3e.pdf",
+          "pageNum": 43,
+          "endPageNum": 60,
+          "totalPages": 677,
+          "highlightNote": "给出 Beta–Binomial 与 Normal–Normal 共轭后验闭式更新与渐近正态连接。",
+          "previewClips": [
+            {
+              "page": 43,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            },
+            {
+              "page": 44,
+              "y0": 0.04,
+              "y1": 0.96,
+              "x0": 0.04,
+              "x1": 0.96
+            }
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "id": "evans-rosenthal-0188",
+          "bookId": "evans-rosenthal",
+          "bookTitle": "Evans & Rosenthal《概率与统计》",
+          "chapterTitle": "Chapter",
+          "number": "Exercise 8.2.1",
+          "title": "Exercise 8.2.1 · 8.2.1 Suppose that a statistical model is given",
+          "reason": "【NP 引理基础】Evans–Rosenthal Ex. 8.2.1：简单假设似然比最优势检验构造与功效计算",
+          "pdfPath": "materials/textbooks/evans-rosenthal-probability-statistics-utoronto.pdf",
+          "page": 471,
+          "totalPages": 774,
+          "clips": [
+            {
+              "page": 471,
+              "y0": 0.3776,
+              "y1": 0.6276
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "evans-rosenthal-0190",
+          "bookId": "evans-rosenthal",
+          "bookTitle": "Evans & Rosenthal《概率与统计》",
+          "chapterTitle": "Chapter",
+          "number": "Exercise 8.2.12",
+          "title": "Exercise 8.2.12 · 8.2.12 Prove that 0 in (8.2.7) is UMP size for H",
+          "reason": "【UMP 单侧检验】Evans–Rosenthal Ex. 8.2.12：证明单调似然比族的一致最优势水平 α 检验",
+          "pdfPath": "materials/textbooks/evans-rosenthal-probability-statistics-utoronto.pdf",
+          "page": 472,
+          "totalPages": 774,
+          "clips": [
+            {
+              "page": 472,
+              "y0": 0.5713,
+              "y1": 0.8213
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "evans-rosenthal-0197",
+          "bookId": "evans-rosenthal",
+          "bookTitle": "Evans & Rosenthal《概率与统计》",
+          "chapterTitle": "Chapter",
+          "number": "Exercise 8.4.1",
+          "title": "Exercise 8.4.1 · 8.4.1 Suppose we observe a sample x1 xn from a B",
+          "reason": "【决策与极小极大】Evans–Rosenthal Ex. 8.4.1：计算风险函数、Bayes 估计与极小极大规则",
+          "pdfPath": "materials/textbooks/evans-rosenthal-probability-statistics-utoronto.pdf",
+          "page": 486,
+          "totalPages": 774,
+          "clips": [
+            {
+              "page": 486,
+              "y0": 0.1738,
+              "y1": 0.6739
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        },
+        {
+          "id": "gelman-bda3-0027",
+          "bookId": "gelman-bda3",
+          "bookTitle": "Gelman 等《贝叶斯数据分析》BDA3",
+          "chapterTitle": "Chapter",
+          "number": "Problem 9",
+          "title": "Problem 9 · 9. Conjugate normal model: suppose y is an indep",
+          "reason": "【2022 P6 共轭基础】Gelman BDA3 Ch.3 Problem 9：多元/一元共轭正态先验与后验参数精确更新",
+          "pdfPath": "materials/textbooks/gelman-bayesian-data-analysis-3e.pdf",
+          "page": 92,
+          "totalPages": 677,
+          "clips": [
+            {
+              "page": 92,
+              "y0": 0.113,
+              "y1": 0.1942
+            }
+          ],
+          "hasSolution": false,
+          "solutionPdfPath": null,
+          "solutionPage": null,
+          "solutionLabel": null,
+          "solutionClips": null
+        }
+      ]
+    }
+  ]
+}

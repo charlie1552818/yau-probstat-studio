@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1113 568" width="1113" height="568">
+<rect width="1113" height="568" fill="#FAF7F0"/>
+<rect x="16" y="16" width="1081" height="536" fill="#FFFDF9" stroke="#E2D9C8" stroke-width="1.2"/>
+<text x="42" y="48" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="19.5" font-weight="700" fill="#1B365D">Module 1 · 概率空间、特征函数与收敛模式</text>
+<text x="42" y="70" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.2" fill="#64748B">参考：Durrett PTE 5e · Cambridge Probability &amp; Measure · Grinstead-Snell</text>
+<line x1="42" y1="80" x2="1071" y2="80" stroke="#E7DFCE" stroke-width="1"/>
+<path d="M 332.0 290.0 L 370.0 290.0 L 370.0 146.0 L 408.0 146.0" fill="none" stroke="#1E40AF" stroke-width="2.0" stroke-opacity="0.72"/>
+<path d="M 570.3 146.0 L 614.5 146.0 L 614.5 104.0 L 658.8 104.0" fill="none" stroke="#1E40AF" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 570.3 146.0 L 614.5 146.0 L 614.5 146.0 L 658.8 146.0" fill="none" stroke="#1E40AF" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 570.3 146.0 L 614.5 146.0 L 614.5 188.0 L 658.8 188.0" fill="none" stroke="#1E40AF" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 332.0 290.0 L 370.0 290.0 L 370.0 290.0 L 408.0 290.0" fill="none" stroke="#0F766E" stroke-width="2.0" stroke-opacity="0.72"/>
+<path d="M 568.7 290.0 L 613.7 290.0 L 613.7 248.0 L 658.8 248.0" fill="none" stroke="#0F766E" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 568.7 290.0 L 613.7 290.0 L 613.7 290.0 L 658.8 290.0" fill="none" stroke="#0F766E" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 568.7 290.0 L 613.7 290.0 L 613.7 332.0 L 658.8 332.0" fill="none" stroke="#0F766E" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 332.0 290.0 L 370.0 290.0 L 370.0 434.0 L 408.0 434.0" fill="none" stroke="#B45309" stroke-width="2.0" stroke-opacity="0.72"/>
+<path d="M 582.8 434.0 L 620.8 434.0 L 620.8 392.0 L 658.8 392.0" fill="none" stroke="#B45309" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 582.8 434.0 L 620.8 434.0 L 620.8 434.0 L 658.8 434.0" fill="none" stroke="#B45309" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 582.8 434.0 L 620.8 434.0 L 620.8 476.0 L 658.8 476.0" fill="none" stroke="#B45309" stroke-width="1.35" stroke-opacity="0.52"/>
+<rect x="42.0" y="260.0" width="290.0" height="60" fill="#1B365D" stroke="#0F172A" stroke-width="1.2"/>
+<text x="187.0" y="296.0" text-anchor="middle" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="15.5" font-weight="700" fill="#FFFDF9">Module 1 · 概率基础</text>
+<rect x="408.0" y="127.0" width="162.3" height="38" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.65"/>
+<text x="424.0" y="151.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#1E40AF">公理化概率与 0-1 律</text>
+<rect x="658.8" y="88.0" width="301.1" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="658.8" y="88.0" width="3.5" height="32" fill="#1E40AF"/>
+<text x="672.8" y="108.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">π-λ 单调类定理、测度唯一性与独立 σ-代数</text>
+<rect x="658.8" y="130.0" width="344.3" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="658.8" y="130.0" width="3.5" height="32" fill="#1E40AF"/>
+<text x="672.8" y="150.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">第一/第二 Borel-Cantelli 引理与独立事件无限次发生</text>
+<rect x="658.8" y="172.0" width="333.5" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="658.8" y="172.0" width="3.5" height="32" fill="#1E40AF"/>
+<text x="672.8" y="192.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Kolmogorov 0-1 律与 Hewitt-Savage 可交换 0-1 律</text>
+<rect x="408.0" y="271.0" width="160.7" height="38" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.65"/>
+<text x="424.0" y="295.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#0F766E">随机变量与收敛层级</text>
+<rect x="658.8" y="232.0" width="337.2" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="658.8" y="232.0" width="3.5" height="32" fill="#0F766E"/>
+<text x="672.8" y="252.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">几乎必然 a.s. / L^p / 依概率 P / 依分布 d 收敛关系</text>
+<rect x="658.8" y="274.0" width="337.3" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="658.8" y="274.0" width="3.5" height="32" fill="#0F766E"/>
+<text x="672.8" y="294.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Skorokhod 表示、Slutsky 定理与连续映射定理 CMT</text>
+<rect x="658.8" y="316.0" width="236.9" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="658.8" y="316.0" width="3.5" height="32" fill="#0F766E"/>
+<text x="672.8" y="336.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="一致可积性 + 依概率收敛 $\iff L^1$ 收敛">一致可积性 UI 与 L¹ 收敛充要判据</text>
+<rect x="408.0" y="415.0" width="174.8" height="38" fill="#FFFBEB" stroke="#B45309" stroke-width="1.65"/>
+<text x="424.0" y="439.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#B45309">特征函数与经典分布族</text>
+<rect x="658.8" y="376.0" width="338.8" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="658.8" y="376.0" width="3.5" height="32" fill="#B45309"/>
+<text x="672.8" y="396.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18" data-latex="特征函数 $\varphi_X(t)=\mathbb{E}[e^{itX}]$ 与独立和乘积">特征函数 φ_X(t) = E[e^{itX}]、反演公式与矩导出</text>
+<rect x="658.8" y="418.0" width="394.5" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="658.8" y="418.0" width="3.5" height="32" fill="#B45309"/>
+<text x="672.8" y="438.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Lévy 连续性定理：φ_n(t) → φ(t) 且在 0 连续 &lt;=&gt; 弱收敛</text>
+<rect x="658.8" y="460.0" width="339.7" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="658.8" y="460.0" width="3.5" height="32" fill="#B45309"/>
+<text x="672.8" y="480.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">多元正态分布、线性变换、条件高斯与 Wishart/χ²</text>
+</svg>

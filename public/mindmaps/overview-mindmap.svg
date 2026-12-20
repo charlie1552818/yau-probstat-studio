@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1138 1000" width="1138" height="1000">
+<rect width="1138" height="1000" fill="#FAF7F0"/>
+<rect x="16" y="16" width="1106" height="968" fill="#FFFDF9" stroke="#E2D9C8" stroke-width="1.2"/>
+<text x="42" y="48" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="19.5" font-weight="700" fill="#1B365D">丘成桐大学生数学竞赛 · 概率与统计全景图谱</text>
+<text x="42" y="70" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.2" fill="#64748B">依据官方《Syllabus on Probability and Statistics》6 大模块与名校开放教材构建</text>
+<line x1="42" y1="80" x2="1096" y2="80" stroke="#E7DFCE" stroke-width="1"/>
+<path d="M 332.0 506.0 L 370.0 506.0 L 370.0 146.0 L 408.0 146.0" fill="none" stroke="#1E40AF" stroke-width="2.0" stroke-opacity="0.72"/>
+<path d="M 582.8 146.0 L 643.5 146.0 L 643.5 104.0 L 704.2 104.0" fill="none" stroke="#1E40AF" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 582.8 146.0 L 643.5 146.0 L 643.5 146.0 L 704.2 146.0" fill="none" stroke="#1E40AF" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 582.8 146.0 L 643.5 146.0 L 643.5 188.0 L 704.2 188.0" fill="none" stroke="#1E40AF" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 332.0 506.0 L 370.0 506.0 L 370.0 290.0 L 408.0 290.0" fill="none" stroke="#0F766E" stroke-width="2.0" stroke-opacity="0.72"/>
+<path d="M 628.2 290.0 L 666.2 290.0 L 666.2 248.0 L 704.2 248.0" fill="none" stroke="#0F766E" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 628.2 290.0 L 666.2 290.0 L 666.2 290.0 L 704.2 290.0" fill="none" stroke="#0F766E" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 628.2 290.0 L 666.2 290.0 L 666.2 332.0 L 704.2 332.0" fill="none" stroke="#0F766E" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 332.0 506.0 L 370.0 506.0 L 370.0 434.0 L 408.0 434.0" fill="none" stroke="#B45309" stroke-width="2.0" stroke-opacity="0.72"/>
+<path d="M 628.2 434.0 L 666.2 434.0 L 666.2 392.0 L 704.2 392.0" fill="none" stroke="#B45309" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 628.2 434.0 L 666.2 434.0 L 666.2 434.0 L 704.2 434.0" fill="none" stroke="#B45309" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 628.2 434.0 L 666.2 434.0 L 666.2 476.0 L 704.2 476.0" fill="none" stroke="#B45309" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 332.0 506.0 L 370.0 506.0 L 370.0 578.0 L 408.0 578.0" fill="none" stroke="#6D28D9" stroke-width="2.0" stroke-opacity="0.72"/>
+<path d="M 600.0 578.0 L 652.1 578.0 L 652.1 536.0 L 704.2 536.0" fill="none" stroke="#6D28D9" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 600.0 578.0 L 652.1 578.0 L 652.1 578.0 L 704.2 578.0" fill="none" stroke="#6D28D9" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 600.0 578.0 L 652.1 578.0 L 652.1 620.0 L 704.2 620.0" fill="none" stroke="#6D28D9" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 332.0 506.0 L 370.0 506.0 L 370.0 722.0 L 408.0 722.0" fill="none" stroke="#BE123C" stroke-width="2.0" stroke-opacity="0.72"/>
+<path d="M 585.9 722.0 L 645.0 722.0 L 645.0 680.0 L 704.2 680.0" fill="none" stroke="#BE123C" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 585.9 722.0 L 645.0 722.0 L 645.0 722.0 L 704.2 722.0" fill="none" stroke="#BE123C" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 585.9 722.0 L 645.0 722.0 L 645.0 764.0 L 704.2 764.0" fill="none" stroke="#BE123C" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 332.0 506.0 L 370.0 506.0 L 370.0 866.0 L 408.0 866.0" fill="none" stroke="#0369A1" stroke-width="2.0" stroke-opacity="0.72"/>
+<path d="M 600.0 866.0 L 652.1 866.0 L 652.1 824.0 L 704.2 824.0" fill="none" stroke="#0369A1" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 600.0 866.0 L 652.1 866.0 L 652.1 866.0 L 704.2 866.0" fill="none" stroke="#0369A1" stroke-width="1.35" stroke-opacity="0.52"/>
+<path d="M 600.0 866.0 L 652.1 866.0 L 652.1 908.0 L 704.2 908.0" fill="none" stroke="#0369A1" stroke-width="1.35" stroke-opacity="0.52"/>
+<rect x="42.0" y="476.0" width="290.0" height="60" fill="#1B365D" stroke="#0F172A" stroke-width="1.2"/>
+<text x="187.0" y="512.0" text-anchor="middle" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="15.5" font-weight="700" fill="#FFFDF9">丘赛 · 概率与统计</text>
+<rect x="408.0" y="127.0" width="174.8" height="38" fill="#EFF6FF" stroke="#1E40AF" stroke-width="1.65"/>
+<text x="424.0" y="151.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#1E40AF">1. 测度概率与特征函数</text>
+<rect x="704.2" y="88.0" width="270.1" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="704.2" y="88.0" width="3.5" height="32" fill="#1E40AF"/>
+<text x="718.2" y="108.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">概率空间、Borel-Cantelli 引理与 0-1 律</text>
+<rect x="704.2" y="130.0" width="265.3" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="704.2" y="130.0" width="3.5" height="32" fill="#1E40AF"/>
+<text x="718.2" y="150.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">分布函数、独立性、卷积与四类收敛关系</text>
+<rect x="704.2" y="172.0" width="291.2" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="704.2" y="172.0" width="3.5" height="32" fill="#1E40AF"/>
+<text x="718.2" y="192.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">特征函数反演、Lévy 连续性定理与矩母函数</text>
+<rect x="408.0" y="271.0" width="220.2" height="38" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.65"/>
+<text x="424.0" y="295.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#0F766E">2. 条件期望、极限定理与集中</text>
+<rect x="704.2" y="232.0" width="283.0" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="704.2" y="232.0" width="3.5" height="32" fill="#0F766E"/>
+<text x="718.2" y="252.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Radon-Nikodym 条件期望正交投影与塔性质</text>
+<rect x="704.2" y="274.0" width="343.1" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="704.2" y="274.0" width="3.5" height="32" fill="#0F766E"/>
+<text x="718.2" y="294.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">强弱大数定律 SLLN、中心极限定理 CLT 与 Lindeberg</text>
+<rect x="704.2" y="316.0" width="363.0" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="704.2" y="316.0" width="3.5" height="32" fill="#0F766E"/>
+<text x="718.2" y="336.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">大偏差 Cramér 率函数、Hoeffding 与次高斯集中不等式</text>
+<rect x="408.0" y="415.0" width="220.2" height="38" fill="#FFFBEB" stroke="#B45309" stroke-width="1.65"/>
+<text x="424.0" y="439.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#B45309">3. 鞅、马尔可夫链与布朗运动</text>
+<rect x="704.2" y="376.0" width="311.2" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="704.2" y="376.0" width="3.5" height="32" fill="#B45309"/>
+<text x="718.2" y="396.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">离散鞅可选停时定理、Doob 极大不等式与鞅收敛</text>
+<rect x="704.2" y="418.0" width="323.9" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="704.2" y="418.0" width="3.5" height="32" fill="#B45309"/>
+<text x="718.2" y="438.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">马尔可夫链常返/遍历性、细致平稳与混合时间谱隙</text>
+<rect x="704.2" y="460.0" width="332.5" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="704.2" y="460.0" width="3.5" height="32" fill="#B45309"/>
+<text x="718.2" y="480.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">泊松过程、布朗运动反射原理、Itô 公式与随机滤波</text>
+<rect x="408.0" y="559.0" width="192.0" height="38" fill="#F5F3FF" stroke="#6D28D9" stroke-width="1.65"/>
+<text x="424.0" y="583.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#6D28D9">4. 抽样分布与点估计理论</text>
+<rect x="704.2" y="520.0" width="374.5" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="704.2" y="520.0" width="3.5" height="32" fill="#6D28D9"/>
+<text x="718.2" y="540.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">充分统计量因子分解、完备性与 Lehmann-Scheffé UMVUE</text>
+<rect x="704.2" y="562.0" width="264.3" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="704.2" y="562.0" width="3.5" height="32" fill="#6D28D9"/>
+<text x="718.2" y="582.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Rao-Blackwell 降方差与指数族自然参数</text>
+<rect x="704.2" y="604.0" width="372.9" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="704.2" y="604.0" width="3.5" height="32" fill="#6D28D9"/>
+<text x="718.2" y="624.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Fisher 信息、Cramér-Rao 信息下界与 MLE 一致渐近正态</text>
+<rect x="408.0" y="703.0" width="177.9" height="38" fill="#FFF1F2" stroke="#BE123C" stroke-width="1.65"/>
+<text x="424.0" y="727.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#BE123C">5. 假设检验与置信区间</text>
+<rect x="704.2" y="664.0" width="308.7" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="704.2" y="664.0" width="3.5" height="32" fill="#BE123C"/>
+<text x="718.2" y="684.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Neyman-Pearson 根本引理与一致最优检验 UMP</text>
+<rect x="704.2" y="706.0" width="346.7" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="704.2" y="706.0" width="3.5" height="32" fill="#BE123C"/>
+<text x="718.2" y="726.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">单调似然比 MLR、广义似然比检验 GLRT 与 Wilks 定理</text>
+<rect x="704.2" y="748.0" width="346.9" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="704.2" y="748.0" width="3.5" height="32" fill="#BE123C"/>
+<text x="718.2" y="768.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">枢轴量法置信区间、卡方拟合优度与线性回归 F/t 检验</text>
+<rect x="408.0" y="847.0" width="192.0" height="38" fill="#F0F9FF" stroke="#0369A1" stroke-width="1.65"/>
+<text x="424.0" y="871.0" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="13.8" font-weight="700" fill="#0369A1">6. 贝叶斯推断与高维渐近</text>
+<rect x="704.2" y="808.0" width="318.4" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="704.2" y="808.0" width="3.5" height="32" fill="#0369A1"/>
+<text x="718.2" y="828.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">共轭先验、后验分布、Bayes 风险与极大极小估计</text>
+<rect x="704.2" y="850.0" width="303.0" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="704.2" y="850.0" width="3.5" height="32" fill="#0369A1"/>
+<text x="718.2" y="870.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">Delta 方法、Slutsky 定理与渐近相对效率 ARE</text>
+<rect x="704.2" y="892.0" width="336.9" height="32" fill="#FFFFFF" stroke="#D6CEC0" stroke-width="1.05"/>
+<rect x="704.2" y="892.0" width="3.5" height="32" fill="#0369A1"/>
+<text x="718.2" y="912.5" font-family="PingFang Local, PingFang SC, 苹方, Microsoft YaHei, sans-serif" font-size="12.6" fill="#1E1B18">经验过程、次指数尾界、MCMC 与 Kalman-Bucy 滤波</text>
+</svg>
