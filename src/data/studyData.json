@@ -198,7 +198,8 @@
         }
       ],
       "linkedProblems": [
-        "ps-p-4"
+        "ps-p-4",
+        "ps-phd-ch1"
       ],
       "diagramType": "ps-clt-conv"
     },
@@ -332,7 +333,8 @@
         }
       ],
       "linkedProblems": [
-        "ps-p-3"
+        "ps-p-3",
+        "ps-phd-ch2"
       ],
       "diagramType": "ps-concentration"
     },
@@ -465,7 +467,8 @@
         }
       ],
       "linkedProblems": [
-        "ps-p-5"
+        "ps-p-5",
+        "ps-phd-ch3"
       ],
       "diagramType": "ps-markov-bm"
     },
@@ -572,7 +575,8 @@
       ],
       "linkedProblems": [
         "ps-p-7",
-        "ps-p-8"
+        "ps-p-8",
+        "ps-phd-ch4"
       ],
       "diagramType": "ps-cr-mle"
     },
@@ -677,7 +681,8 @@
         }
       ],
       "linkedProblems": [
-        "ps-p-9"
+        "ps-p-9",
+        "ps-phd-ch5"
       ],
       "diagramType": "ps-np-power"
     },
@@ -812,7 +817,8 @@
       ],
       "linkedProblems": [
         "ps-p-11",
-        "ps-p-12"
+        "ps-p-12",
+        "ps-phd-ch6"
       ],
       "diagramType": "ps-bayes-kalman"
     }
@@ -2012,6 +2018,684 @@
         "oneSentenceCore": "Pólya 坛条件概率关于示性函数和自封闭，配条件期望塔性质即证 Dirichlet 过程的聚合不变性。",
         "keyConditions": "2023 半决赛首题（现代贝叶斯非参核心概念）",
         "whyTriggered": "Dirichlet 过程条件预测律与示性变量投影"
+      }
+    },
+    {
+      "id": "ps-phd-ch1",
+      "chapterId": "ch1",
+      "sourceBadge": "博士资格考前沿精讲 · CH1",
+      "type": "comprehensive",
+      "typeLabel": "Stein 逼近·可交换对与非渐近 Wasserstein CLT",
+      "pptRef": "cambridge-part2-probability-and-measure.pdf",
+      "diagramType": "ps-clt-conv",
+      "title": "研究前沿精讲 1：Stein 方法可交换对耦合与显式 $O(n^{-1/2})$ Wasserstein 中心极限定理",
+      "stem": "设 $Z \\sim N(0, 1)$，1-Wasserstein 距离定义为 $d_W(W, Z) = \\sup_{h \\in \\operatorname{Lip}(1)} |\\mathbb{E}[h(W)] - \\mathbb{E}[h(Z)]|$。(a) 建立正态分布的 Stein 微分刻画引理并求解 Stein 方程 $f_h'(w) - w f_h(w) = h(w) - \\mathbb{E}[h(Z)]$，证明正则性一致界 $\\|f_h'\\|_\\infty \\le \\sqrt{2/\\pi}$ 与 $\\|f_h''\\|_\\infty \\le 2$；(b) 对满足线性回归条件 $\\mathbb{E}[W' - W \\mid W] = -\\lambda W$ 的可交换对 $(W, W')$ 证明 Rinott–Rotar Wasserstein 误差界；(c) 对标准化独立和 $W = \\frac{1}{\\sqrt{n}}\\sum_{i=1}^n X_i$ 构造单坐标重抽样耦合，推导有限样本 $O(n^{-1/2})$ Berry–Esseen 速率。",
+      "triggers": [
+        {
+          "stemClause": "Stein differential operator f'(w) - w f(w) = h(w) - E[h(Z)]",
+          "knowledgePoint": "Stein 正态刻画方程与高斯核一阶正则提升",
+          "why": "直接以一阶线性微分算子替代特征函数反演，借助高斯核积分表示把 1-Lipschitz 测试函数提升到全局有界二阶导解 $f_h$，绕过独立乘积结构。",
+          "locator": {
+            "corpusId": "tb-0025",
+            "sourceKind": "word_textbook",
+            "docFile": "durrett-pte-5e.pdf",
+            "paraIndex": 25,
+            "chapter": "Rick Durrett《概率论：理论与例子》5e",
+            "section": "Ch. 3 · Central Limit Theorems",
+            "subHeading": "Normal Approximation Beyond Characteristic Functions",
+            "page": "P.121",
+            "searchPrefix": "Chapter 3 Central Limit Theorems The first fo"
+          }
+        },
+        {
+          "stemClause": "Exchangeable pair (W, W') with E[W' - W | W] = -lambda W",
+          "knowledgePoint": "反对称零期望恒等式与条件二阶矩方差集中",
+          "why": "利用 $(W, W') \\stackrel{d}{=} (W', W)$ 导出 $\\mathbb{E}[(W'-W)(f(W')+f(W))]=0$，把 $\\mathbb{E}[W f(W)]$ 精确改写为差分 Taylor 展开，从而把逼近误差分解为条件方差偏离与三阶增量。",
+          "locator": {
+            "corpusId": "tb-0029",
+            "sourceKind": "word_textbook",
+            "docFile": "durrett-pte-5e.pdf",
+            "paraIndex": 29,
+            "chapter": "Rick Durrett《概率论：理论与例子》5e",
+            "section": "Ch. 3.3 · Characteristic Functions & Convergence Rates",
+            "subHeading": "Berry–Esseen Rate Comparison",
+            "page": "P.141",
+            "searchPrefix": "3.3. CHARACTERISTIC FUNCTIONS 133 so we have 1−("
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "Step 1 · 构造 Stein 方程有界解并证明正则常数 $\\sqrt{2/\\pi}$ 与 $2$",
+          "citations": [],
+          "teacherWalkthrough": "记 $\\tilde{h}(w) = h(w) - \\mathbb{E}[h(Z)]$。在方程 $f'(w) - w f(w) = \\tilde{h}(w)$ 两边同乘积分因子 $e^{-w^2/2}$ 并积分，得唯一两端衰减解 $f_h(w) = e^{w^2/2}\\int_{-\\infty}^w \\tilde{h}(t) e^{-t^2/2}\\,\\mathrm{d}t = -e^{w^2/2}\\int_w^{\\infty} \\tilde{h}(t) e^{-t^2/2}\\,\\mathrm{d}t$。利用 $\\tilde{h}(t) - \\tilde{h}(s) = \\int_s^t h'(u)\\,\\mathrm{d}u$ 与 $\\mathbb{E}[\\tilde{h}(Z)] = 0$，可将解改写为对称卷积核形式：$$f_h(w) = -\\frac{1}{\\varphi(w)}\\int_{-\\infty}^{\\infty} h'(u)\\,\\Phi(u \\wedge w)\\bar{\\Phi}(u \\vee w)\\,\\mathrm{d}u.$$ 逐项求导并使用 $|h'(u)| \\le 1$，立即得出 $|f_h'(w)| \\le \\frac{2}{\\varphi(w)}(\\varphi(w) - w\\bar{\\Phi}(w))(\\varphi(w) + w\\Phi(w))$，其在 $w = 0$ 处达到全局最大值 $2\\varphi(0) = \\sqrt{2/\\pi}$。进一步对 $f_h'(w) = w f_h(w) + \\tilde{h}(w)$ 求导并利用 Mills 比渐近展开抵消无穷远处的 $w$ 发散项，证得全实轴一致二阶导界 $\\|f_h''\\|_\\infty \\le 2$。",
+          "marginNote": "核心机制在于高斯积分核自动把 Lipschitz 测试函数平滑提升一阶导数，从而让 Taylor 展开余项受控于绝对常数 2。"
+        },
+        {
+          "kind": "derivation",
+          "title": "Step 2 · 用反对称恒等式把可交换对转化为 Stein 残差界",
+          "citations": [],
+          "teacherWalkthrough": "令 $D = W' - W$。因 $(W, W') \\stackrel{d}{=} (W', W)$，反对称函数 $F(w, w') = (w' - w)(f(w') + f(w))$ 的期望必恒为零：$0 = \\mathbb{E}[D(f(W') + f(W))] = 2\\mathbb{E}[D f(W)] + \\mathbb{E}[D(f(W') - f(W))]$。将线性回归假设 $\\mathbb{E}[D \\mid W] = -\\lambda W$ 代入第一项，解出关键恒等式 $$\\mathbb{E}[W f(W)] = \\frac{1}{2\\lambda}\\mathbb{E}\\big[D(f(W') - f(W))\\big].$$ 接着将 $f(W') - f(W) = D f'(W) + R$（$|R| \\le \\frac{1}{2}\\|f''\\|_\\infty D^2 \\le D^2$）代入 Stein 方程期望差 $\\mathbb{E}[h(W)] - \\mathbb{E}[h(Z)] = \\mathbb{E}[f'(W) - W f(W)]$，并按 $W$ 取条件期望，立即得出 $$d_W(W, Z) \\le \\sqrt{\\frac{2}{\\pi}}\\,\\mathbb{E}\\!\\left[\\left|1 - \\frac{1}{2\\lambda}\\mathbb{E}[D^2 \\mid W]\\right|\\right] + \\frac{1}{2\\lambda}\\,\\mathbb{E}\\big[|D|^3\\big].$$",
+          "marginNote": "可交换对只需局部构造一步马尔可夫转移（例如 Gibbs 采样单点更新），因此能直接处理相依图子图计数与自旋磁化问题。"
+        },
+        {
+          "kind": "derivation",
+          "title": "Step 3 · 单坐标重抽样耦合落地 $O(n^{-1/2})$ 非渐近速率",
+          "citations": [],
+          "teacherWalkthrough": "对标准化独立和 $W = \\frac{1}{\\sqrt{n}}\\sum_{i=1}^n X_i$，独立均匀抽取坐标 $I \\in \\{1, \\dots, n\\}$ 并用独立副本 $X_I'$ 替换 $X_I$，令 $W' = W + \\frac{X_I' - X_I}{\\sqrt{n}}$。此时 $D = \\frac{X_I' - X_I}{\\sqrt{n}}$，条件于全样本 $X$ 得 $\\mathbb{E}[D \\mid X] = -\\frac{1}{n} W$，故 $\\lambda = \\frac{1}{n}$；条件平方增量为 $\\frac{1}{2\\lambda}\\mathbb{E}[D^2 \\mid X] = \\frac{1}{2} + \\frac{1}{2n}\\sum_{i=1}^n X_i^2$，其与 $1$ 之差的 $L^1$ 范数由方差根控为 $\\frac{\\sqrt{\\mathbb{E}[X_1^4] - 1}}{2\\sqrt{n}}$；三阶绝对项满足 $\\frac{1}{2\\lambda}\\mathbb{E}[|D|^3] = \\frac{\\mathbb{E}[|X_1' - X_1|^3]}{2\\sqrt{n}} \\le \\frac{4\\mathbb{E}[|X_1|^3]}{\\sqrt{n}}$。合并两项直接获得显式无渐近常数的 $O(n^{-1/2})$ Wasserstein 中心极限定理上界。",
+          "marginNote": "把 $d_W$ 转为 Kolmogorov 距离 $d_K$ 只需平滑指示函数，一般损失开方；若用 Stein 指示函数正则界或零偏倚耦合则可直接保住 $O(n^{-1/2})$。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ps-phd-ch1-ab-1",
+          "sourceTag": "博士资格考前沿 · Stein 方法",
+          "locationLabel": "CH1 可交换对与非渐近 CLT",
+          "corpusId": "tb-0025",
+          "searchPrefix": "Chapter 3 Central Limit Theorems The first fo",
+          "note": "Stein 算子把特征函数法替换为局部耦合与微分正则性估计，是现代高维与相依极限定理的核心引擎。"
+        }
+      ],
+      "examReadyAnswer": "由高斯分部积分得 Stein 解 $f_h$ 满足 $\\|f_h'\\|_\\infty \\le \\sqrt{2/\\pi}$ 与 $\\|f_h''\\|_\\infty \\le 2$；再由可交换对反对称恒等式与 $\\mathbb{E}[D\\mid W] = -\\lambda W$ 导出 $d_W(W,Z) \\le \\sqrt{\\frac{2}{\\pi}}\\,\\mathbb{E}|1 - \\frac{1}{2\\lambda}\\mathbb{E}[D^2\\mid W]| + \\frac{1}{2\\lambda}\\mathbb{E}|D|^3$；单坐标重抽样取 $\\lambda = 1/n$ 立即得到显式 $O(n^{-1/2})$ 速率。",
+      "textbookRefs": [
+        {
+          "bookTitle": "Nathan Ross ·《Fundamentals of Stein's Method》",
+          "topic": "Ch. 2–3 Stein's Method, Normal Approximation & Exchangeable Pairs",
+          "pdfUrl": "materials/phd-monographs/ross-steins-method.pdf",
+          "docFile": "ross-steins-method.pdf",
+          "pageNum": 6,
+          "endPageNum": 22,
+          "totalPages": 86
+        },
+        {
+          "bookTitle": "Nathan Ross ·《Fundamentals of Stein's Method》",
+          "topic": "§3.6 Kolmogorov Metric Normal Approximation",
+          "pdfUrl": "materials/phd-monographs/ross-steins-method.pdf",
+          "docFile": "ross-steins-method.pdf",
+          "pageNum": 33,
+          "endPageNum": 36,
+          "totalPages": 86
+        },
+        {
+          "bookTitle": "Martin Hairer ·《An Introduction to Stochastic PDEs》",
+          "topic": "§3.4 Wasserstein Distance on Polish Spaces",
+          "pdfUrl": "materials/phd-monographs/hairer-intro-spde.pdf",
+          "docFile": "hairer-intro-spde.pdf",
+          "pageNum": 15,
+          "endPageNum": 17,
+          "totalPages": 92
+        }
+      ],
+      "closingRecap": {
+        "oneSentenceCore": "Stein 方程的全局二阶导正则界与可交换对反对称恒等式联合将分布逼近归结为局部条件二阶矩集中与三阶绝对增量。",
+        "keyConditions": "博士资格考概率论核心超纲题 · 衔接特征函数与现代相依极限理论",
+        "whyTriggered": "需要绕过特征函数乘法结构、在有限样本或相依变量下给出显式 $O(n^{-1/2})$ 收敛速率"
+      }
+    },
+    {
+      "id": "ps-phd-ch2",
+      "chapterId": "ch2",
+      "sourceBadge": "博士资格考前沿精讲 · CH2",
+      "type": "comprehensive",
+      "typeLabel": "随机矩阵 Stieltjes 变换·大偏差与相变机制",
+      "pptRef": "cambridge-norris-prob-measure.pdf",
+      "diagramType": "ps-concentration",
+      "title": "研究前沿精讲 2：Wigner 半圆律 Stieltjes 自洽方程与 Sanov–Varadhan 大偏差相变统一视角",
+      "stem": "在高维概率与统计物理中，经验谱测度与宏观序参量的极限分布共同服从预解式自洽与大偏差变分原理。(a) 对标准对称 Wigner 矩阵 $H_N = W_N/\\sqrt{N}$，由 Schur 补公式与二次型集中推导极限 Stieltjes 变换满足 $m(z)^2 + z m(z) + 1 = 0$，并通过 Stieltjes–Perron 反演得到 Wigner 半圆律 $\\rho_{\\mathrm{sc}}(x) = \\frac{1}{2\\pi}\\sqrt{(4 - x^2)_+}$；(b) 从 GOE 联合特征值密度写出 Dyson 库仑气体能量泛函 $\\mathcal{E}[\\mu]$，说明半圆律作为唯一平衡测度的大偏差变分本质；(c) 对比 Curie–Weiss 铁磁模型在 Varadhan 积分引理下的倾斜速率函数 $I_{\\beta,0}(m) = I_0(m) - \\frac{\\beta}{2}m^2 + \\psi(\\beta,0)$，阐明临界逆温 $\\beta_c = 1$ 处从高斯 $\\sqrt{N}$ 涨落跃迁到 $N^{1/4}$ 四次非高斯涨落的机理。",
+      "triggers": [
+        {
+          "stemClause": "Wigner resolvent G_kk(z) = (H_kk - z - h_k^T G^(k) h_k)^{-1}",
+          "knowledgePoint": "Schur 补预解式自洽方程与 Stieltjes–Perron 反演",
+          "why": "删除第 $k$ 行列使列向量 $h_k$ 与子阵预解式 $G^{(k)}$ 严格独立，从而二次型集中在归一化迹 $m_N(z)$ 附近，直接闭合出二次代数方程。",
+          "locator": {
+            "corpusId": "tb-0461",
+            "sourceKind": "word_textbook",
+            "docFile": "van-handel-probability-high-dimension-princeton.pdf",
+            "paraIndex": 461,
+            "chapter": "Ramon van Handel《高维概率》Princeton APC 550",
+            "section": "Ch. 1 · High-Dimensional Random Structures",
+            "subHeading": "Random Matrices & Gibbs Measures",
+            "page": "P.7",
+            "searchPrefix": "1 Introduction 1.1 What is this course abo"
+          }
+        },
+        {
+          "stemClause": "Varadhan integral lemma and Curie–Weiss tilted rate function",
+          "knowledgePoint": "大偏差变分极小与临界点四次非高斯标度",
+          "why": "指数倾斜测度的宏观自由能由参考速率函数与交互能的 Legendre 变分给出；当二阶曲率在临界点归零时，四阶展开主导导致反常 $N^{1/4}$ 标度。",
+          "locator": {
+            "corpusId": "tb-0479",
+            "sourceKind": "word_textbook",
+            "docFile": "van-handel-probability-high-dimension-princeton.pdf",
+            "paraIndex": 479,
+            "chapter": "Ramon van Handel《高维概率》Princeton APC 550",
+            "section": "Ch. 3.3 · The Entropy Method & Variational Principles",
+            "subHeading": "Relative Entropy & Gibbs Tilting",
+            "page": "P.61",
+            "searchPrefix": "3.3 The entropy method 55 3.10 (Random gra"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "Step 1 · Schur 补预解式闭合 $m^2 + zm + 1 = 0$ 与唯一全纯分支筛选",
+          "citations": [],
+          "teacherWalkthrough": "记预解式 $G(z) = (H_N - z I_N)^{-1}$ 与删去第 $k$ 行列后的子阵预解式 $G^{(k)}(z)$。由分块求逆给出 $G_{kk}(z) = (H_{kk} - z - h_k^\\top G^{(k)}(z) h_k)^{-1}$。因为 $h_k$ 与 $G^{(k)}(z)$ 独立，二次型条件期望为 $\\frac{1}{N}\\operatorname{Tr} G^{(k)}(z)$，且由四阶矩有界与 $\\|G^{(k)}\\|_{\\mathrm{op}} \\le (\\operatorname{Im} z)^{-1}$ 控出条件方差为 $O(N^{-1}(\\operatorname{Im} z)^{-2})$；再结合 Cauchy 交错界 $|\\operatorname{Tr} G - \\operatorname{Tr} G^{(k)}| \\le (\\operatorname{Im} z)^{-1}$，取平均并利用集中不等式得极限 Stieltjes 变换满足 $m(z) = (-z - m(z))^{-1}$，即 $m(z)^2 + zm(z) + 1 = 0$。要求 $\\operatorname{Im} m(z) > 0$ 且 $m(z) \\sim -z^{-1}$ 锁定唯一分支 $m_{\\mathrm{sc}}(z) = \\frac{-z + \\sqrt{z^2 - 4}}{2}$，沿实轴取虚部极限 $\\frac{1}{\\pi}\\lim_{\\eta\\downarrow 0}\\operatorname{Im} m_{\\mathrm{sc}}(x+i\\eta)$ 即得半圆律 $\\rho_{\\mathrm{sc}}(x) = \\frac{1}{2\\pi}\\sqrt{(4 - x^2)_+}$。",
+          "marginNote": "相比矩方法需做繁复 Catalan 树计数，Stieltjes 预解式法仅需四阶矩即可一步收拢并直接推广到局部半圆律。"
+        },
+        {
+          "kind": "derivation",
+          "title": "Step 2 · Dyson 库仑气体 $N^2$-速率大偏差与平衡测度变分",
+          "citations": [],
+          "teacherWalkthrough": "在 GOE 谱分解 $H_N = O\\Lambda O^\\top$ 中，反对称 Maurer–Cartan 形式给出 Jacobian 排斥项 $\\prod_{i<j}|\\lambda_i - \\lambda_j|$，于是联合特征值密度呈库仑气体形式 $p_N(\\lambda) = Z_N^{-1}\\exp(-N^2\\mathcal{E}[\\mu_N])$，其中宏观能量泛函为 $$\\mathcal{E}[\\mu] = \\frac{1}{4}\\int x^2\\,\\mathrm{d}\\mu(x) - \\frac{1}{2}\\iint \\ln|x - y|\\,\\mathrm{d}\\mu(x)\\,\\mathrm{d}\\mu(y).$$ 由对数势核正定性可知 $\\mathcal{E}[\\mu]$ 严格凸，根据 Ben Arous–Guionnet 大偏差定理，经验谱分布 $\\mu_N$ 以超指数速度 $N^2$ 满足以 $\\mathcal{E}[\\mu] - \\inf\\mathcal{E}$ 为速率函数的 LDP！其一阶变分方程在支集内化为奇异主值积分方程 $\\mathrm{P.V.}\\int_{-2}^2 \\frac{\\rho^*(y)}{x - y}\\,\\mathrm{d}y = \\frac{x}{2}$，恰好由 $\\rho_{\\mathrm{sc}}$ 唯一求解。",
+          "marginNote": "注意随机矩阵经验谱的大偏差速度是 $N^2$，远快于独立样本 Sanov 定理的速度 $N$，这体现了特征值之间长程对数排斥带来的极强刚性。"
+        },
+        {
+          "kind": "derivation",
+          "title": "Step 3 · Varadhan 积分引理与 Curie–Weiss 临界四次非高斯相变",
+          "citations": [],
+          "teacherWalkthrough": "在 Curie–Weiss 模型中，均匀参考测度下磁化强度 $m_N$ 满足以二元熵 $I_0(m) = \\frac{1+m}{2}\\ln(1+m) + \\frac{1-m}{2}\\ln(1-m)$ 为速率函数的 Cramér LDP。由 Varadhan 积分引理，Gibbs 配分函数的比自由能为 $\\psi(\\beta, 0) = \\sup_{m\\in[-1,1]}\\{\\frac{\\beta}{2}m^2 - I_0(m)\\}$，倾斜速率函数为 $I_{\\beta, 0}(m) = I_0(m) - \\frac{\\beta}{2}m^2 + \\psi(\\beta, 0)$。在 $m = 0$ 处展开 $I_0(m) - \\frac{\\beta}{2}m^2 = \\frac{1 - \\beta}{2}m^2 + \\frac{1}{12}m^4 + O(m^6)$：当 $\\beta < 1$ 时唯一极小点在 $m = 0$ 且二次项正定，呈标准 $\\sqrt{N}$ 高斯涨落；当 $\\beta > 1$ 时出现双极小自发磁化 $\\pm m^*(\\beta)$（$m^* = \\tanh(\\beta m^*)$），速率函数非凸；恰在临界点 $\\beta_c = 1$ 处二次项精确归零、四次项 $\\frac{1}{12}m^4$ 主导，经 Hubbard–Stratonovich 高斯变换证得 $N^{1/4} m_N \\xrightarrow{d} Z_*^{-1} e^{-x^4/12}\\,\\mathrm{d}x$。",
+          "marginNote": "一阶相变对应 SCGF 折点与非凸速率函数，二阶临界相变对应速率函数二阶导归零与反常临界涨落指数 $N^{1/4}$。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ps-phd-ch2-ab-1",
+          "sourceTag": "博士资格考前沿 · RMT 与 LDP",
+          "locationLabel": "CH2 半圆律与大偏差相变",
+          "corpusId": "tb-0461",
+          "searchPrefix": "1 Introduction 1.1 What is this course abo",
+          "note": "预解式自洽方程与 Varadhan 变分极小把随机矩阵谱分布和平均场统计力学相变统一在大偏差框架之下。"
+        }
+      ],
+      "examReadyAnswer": "Wigner 矩阵经 Schur 补预解式自洽导出 $m^2+zm+1=0$ 与半圆律 $\\rho_{\\mathrm{sc}}(x)=\\frac{1}{2\\pi}\\sqrt{(4-x^2)_+}$，同时也是 Dyson 库仑气体 $N^2$-速率 LDP 的唯一平衡测度；Curie–Weiss 经 Varadhan 引理得倾斜速率函数 $I_0(m)-\\frac{\\beta}{2}m^2+\\psi(\\beta,0)$，在 $\\beta_c=1$ 处二次项归零导出非高斯临界极限 $N^{1/4}m_N \\xrightarrow{d} Z_*^{-1}e^{-x^4/12}$。",
+      "textbookRefs": [
+        {
+          "bookTitle": "Livan, Novaes & Vivo ·《Introduction to Random Matrices: Theory and Practice》",
+          "topic": "Ch. 4 & Ch. 8 Coulomb Gas & Resolvent Semicircle Derivation",
+          "pdfUrl": "materials/phd-monographs/livan-novaes-vivo-rmt-intro.pdf",
+          "docFile": "livan-novaes-vivo-rmt-intro.pdf",
+          "pageNum": 25,
+          "endPageNum": 58,
+          "totalPages": 112
+        },
+        {
+          "bookTitle": "László Erdős ·《Universality of Wigner Random Matrices》",
+          "topic": "§2.1–2.3 Resolvent Formulas & Local Semicircle Law",
+          "pdfUrl": "materials/phd-monographs/erdos-wigner-universality.pdf",
+          "docFile": "erdos-wigner-universality.pdf",
+          "pageNum": 46,
+          "endPageNum": 70,
+          "totalPages": 111
+        },
+        {
+          "bookTitle": "Hugo Touchette ·《The Large Deviation Approach to Statistical Mechanics》",
+          "topic": "Ch. 5 Varadhan Lemma & Curie–Weiss Phase Transition",
+          "pdfUrl": "materials/phd-monographs/touchette-large-deviations-statmech.pdf",
+          "docFile": "touchette-large-deviations-statmech.pdf",
+          "pageNum": 37,
+          "endPageNum": 54,
+          "totalPages": 95
+        }
+      ],
+      "closingRecap": {
+        "oneSentenceCore": "Stieltjes 预解式自洽与 Varadhan 倾斜变分分别是随机矩阵宏观谱律与统计力学临界相变的双核心分析工具。",
+        "keyConditions": "博士资格考前沿核心 · 随机矩阵谱理论与大偏差统计力学交叉",
+        "whyTriggered": "需要处理强相依粒子系统（对数排斥特征值与全连接自旋）的宏观极限与反常临界涨落"
+      }
+    },
+    {
+      "id": "ps-phd-ch3",
+      "chapterId": "ch3",
+      "sourceBadge": "博士资格考前沿精讲 · CH3",
+      "type": "comprehensive",
+      "typeLabel": "线性 SPDE 温和解·SLE 共形演化与 Bessel 相变",
+      "pptRef": "cambridge-part3-stochastic-calc-lent.pdf",
+      "diagramType": "ps-markov-bm",
+      "title": "研究前沿精讲 3：一维随机热方程温和解时空正则性与 $\\mathrm{SLE}_\\kappa$ Bessel 过程相变机制",
+      "stem": "连续时间随机分析在现代概率论中沿两大前沿方向纵深发展：无穷维随机偏微分方程（SPDE）与二维共形不变随机曲线（SLE）。(a) 对圆环 $\\mathbb{T}$ 上的线性随机热方程 $\\partial_t u = (\\partial_{xx} - m^2)u + \\dot{W}(t,x)$，用 Fourier 模态展开构造 Da Prato–Zabczyk 温和解，证明其空间 $(\\frac{1}{2}-\\varepsilon)$-Hölder、时间 $(\\frac{1}{4}-\\varepsilon)$-Hölder 正则性及 $d \\ge 2$ 时函数值解的崩溃机制；(b) 识别唯一不变高斯测度 $\\mathcal{N}(0, (-2A)^{-1})$ 及其 Cameron–Martin 空间 $H^1(\\mathbb{T})$；(c) 对上半平面弦向 $\\mathrm{SLE}_\\kappa$，将边界点吞没距离约化为有效维数 $\\delta(\\kappa) = 1 + 4/\\kappa$ 的 Bessel 过程，严格证明 $\\kappa = 4$ 处的简单曲线相变与 $\\kappa = 8$ 处的空间填充相变。",
+      "triggers": [
+        {
+          "stemClause": "Mild solution u(t) = S(t)u_0 + integral_0^t S(t-s) dW(s)",
+          "knowledgePoint": "解析半群随机卷积、抛物标度与 Hilbert–Schmidt 迹条件",
+          "why": "把无界时空白噪声转化为平滑热半群卷积，以 Fourier 模态方差和 $\\sum (|k|^2+m^2)^{-1}$ 精准判定函数值解存在的临界空间维数 $d = 1$。",
+          "locator": {
+            "corpusId": "tb-0601",
+            "sourceKind": "word_textbook",
+            "docFile": "van-handel-stochastic-calculus-filtering-control.pdf",
+            "paraIndex": 601,
+            "chapter": "Ramon van Handel《Stochastic Calculus, Filtering, and Control》",
+            "section": "Ch. 4.4 · Itô Calculus & Stochastic Integrals",
+            "subHeading": "Stochastic Convolutions & Martingale Estimates",
+            "page": "P.106",
+            "searchPrefix": "4.4. The Itˆo calculus 102 In the genera"
+          }
+        },
+        {
+          "stemClause": "Chordal SLE_kappa Loewner ODE driven by sqrt(kappa) B_t",
+          "knowledgePoint": "Bessel 过程约化 $\\delta = 1 + 4/\\kappa$ 与一维扩散尺度函数",
+          "why": "共形映射把随机平面曲线吞没实轴的几何事件精确转化为一维 Bessel 扩散击中原点的经典停时问题，其临界维数 $\\delta = 2$ 精确对应 $\\kappa = 4$。",
+          "locator": {
+            "corpusId": "tb-0072",
+            "sourceKind": "word_textbook",
+            "docFile": "durrett-pte-5e.pdf",
+            "paraIndex": 72,
+            "chapter": "Rick Durrett《概率论：理论与例子》5e",
+            "section": "Ch. 7 · Brownian Motion & One-Dimensional Diffusions",
+            "subHeading": "Scale Functions & Hitting Probabilities",
+            "page": "P.361",
+            "searchPrefix": "Chapter 7 Brownian Motion Brownian motion is "
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "Step 1 · 随机热方程 Fourier 模态展开、维数临界性与抛物双 Hölder 正则性",
+          "citations": [],
+          "teacherWalkthrough": "将柱状白噪声展开为 $W(t) = \\sum_{k\\in\\mathbb{Z}} \\beta_k(t) e_k$，温和解第 $k$ 个模态服从独立 Ornstein–Uhlenbeck 方程，平稳方差为 $\\frac{1 - e^{-2(k^2+m^2)t}}{2(k^2+m^2)}$。在 $d$ 维环面 $\\mathbb{T}^d$ 上，$\\mathbb{E}\\|Z(t)\\|_{L^2}^2 \\asymp \\sum_{k\\in\\mathbb{Z}^d}(|k|^2+m^2)^{-1}$，仅当 $d = 1$ 时收敛，而在 $d \\ge 2$ 时发散（迫使解退化为负阶 Sobolev 广义函数）。在 $d = 1$ 中，对空间增量按高频截断 $k_* = |x-y|^{-1}$ 得 $\\mathbb{E}[|u(t,x)-u(t,y)|^2] \\lesssim |x-y|$；对时间增量按抛物截断 $k_* = |t-s|^{-1/2}$ 得 $\\mathbb{E}[|u(t,x)-u(s,x)|^2] \\lesssim |t-s|^{1/2}$。结合高斯各阶矩超压缩性 $\\mathbb{E}|\\Delta u|^{2p} = (2p-1)!!(\\mathbb{E}|\\Delta u|^2)^p$ 与 Kolmogorov 连续性定理，确立局部空间 $(\\frac{1}{2}-\\varepsilon)$-Hölder 与时间 $(\\frac{1}{4}-\\varepsilon)$-Hölder 正则性。",
+          "marginNote": "牢记抛物方程的空间-时间标度比 $x \\sim t^{1/2}$，所以时间 Hölder 指数永远精确等于空间指数的一半。"
+        },
+        {
+          "kind": "derivation",
+          "title": "Step 2 · 唯一不变高斯测度 $\\mathcal{N}(0, (-2A)^{-1})$ 与 Cameron–Martin 零测度结构",
+          "citations": [],
+          "teacherWalkthrough": "令 $t \\to \\infty$，各独立模态方差收敛于 $\\frac{1}{2(k^2+m^2)}$，对应迹类协方差算子 $Q_\\infty = (-2A)^{-1}$。因为 $S(t) Q_\\infty S(t)^* + \\int_0^t S(2s)\\,\\mathrm{d}s = Q_\\infty$ 且 $\\|S(t)\\|_{\\mathrm{op}} = e^{-m^2 t} \\to 0$，高斯测度 $\\mu_\\infty = \\mathcal{N}(0, (-2A)^{-1})$ 是随机热方程的唯一不变测度。其 Cameron–Martin 空间为 $Q_\\infty^{1/2}(L^2(\\mathbb{T})) = H^1(\\mathbb{T})$（内积范数平方 $2\\int_{\\mathbb{T}}(|h'|^2 + m^2|h|^2)\\,\\mathrm{d}x$），虽控制全部绝对连续平移方向，但在 $\\mu_\\infty$ 下满足零测度悖论 $\\mu_\\infty(H^1(\\mathbb{T})) = 0$，平稳空间廓线局部同胚于标准布朗运动轨道。",
+          "marginNote": "Cameron–Martin 空间是无穷维 Girsanov 变换的容许漂移集合，也是 Malliavin 微积分与大偏差 Freidlin–Wentzell 作用泛函的基石。"
+        },
+        {
+          "kind": "derivation",
+          "title": "Step 3 · 弦向 $\\mathrm{SLE}_\\kappa$ 约化为 $\\mathrm{BES}(1 + 4/\\kappa)$ 与 $\\kappa = 4, 8$ 相变证明",
+          "citations": [],
+          "teacherWalkthrough": "对实轴边界点 $x > 0$，设 $X_t = \\frac{g_t(x) - \\sqrt{\\kappa}B_t}{\\sqrt{\\kappa}}$。由弦向 Loewner 方程 $\\mathrm{d}g_t(x) = \\frac{2}{g_t(x) - \\sqrt{\\kappa}B_t}\\,\\mathrm{d}t$ 直接得 $$\\mathrm{d}X_t = \\frac{2/\\kappa}{X_t}\\,\\mathrm{d}t - \\mathrm{d}B_t,$$ 对照 Bessel 过程漂移 $\\frac{\\delta - 1}{2 X_t}$ 锁定有效维数 $\\delta(\\kappa) = 1 + \\frac{4}{\\kappa}$。该一维扩散的尺度函数为 $s(u) = u^{2-\\delta}/(2-\\delta)$（$\\delta \\ne 2$）与 $s(u) = \\ln u$（$\\delta = 2$）。由可选停时定理 $\\mathbb{P}(T_\\varepsilon < T_R) = \\frac{s(R)-s(X_0)}{s(R)-s(\\varepsilon)}$：当 $\\kappa \\le 4$（$\\delta \\ge 2$）时 $s(0^+) = -\\infty$，令 $\\varepsilon \\downarrow 0$ 立即证得 $\\mathbb{P}(\\tau_x < \\infty) = 0$，曲线为简单曲线；当 $\\kappa > 4$（$\\delta < 2$）时 $s(0^+) = 0$ 而 $s(+\\infty) = +\\infty$，推出 $\\mathbb{P}(\\tau_x < \\infty) = 1$，曲线不断触碰边界并吞没区域；当 $\\kappa \\ge 8$ 时 Hausdorff 维数 $d_H = \\min(1 + \\kappa/8, 2)$ 饱和于 $2$，曲线成为空间填充 Peano 曲线。",
+          "marginNote": "三大物理地标参数必记：$\\kappa = 2$（LERW）、$\\kappa = 8/3$（共形限制/SAW）、$\\kappa = 6$（临界渗流）、$\\kappa = 8$（UST Peano 曲线）。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ps-phd-ch3-ab-1",
+          "sourceTag": "博士资格考前沿 · SPDE 与 SLE",
+          "locationLabel": "CH3 随机热方程与共形演化",
+          "corpusId": "tb-0601",
+          "searchPrefix": "4.4. The Itˆo calculus 102 In the genera",
+          "note": "一维随机热方程的 $(1/2-, 1/4-)$ 抛物正则性与 $\\mathrm{SLE}_\\kappa$ 的 $\\delta = 1 + 4/\\kappa$ Bessel 约化是现代随机分析双巅峰。"
+        }
+      ],
+      "examReadyAnswer": "1D 随机热方程温和解的 Fourier 模态方差为 $\\frac{1-e^{-2(k^2+m^2)t}}{2(k^2+m^2)}$，仅在 $d=1$ 具函数值解，具空间 $(1/2-\\varepsilon)$、时间 $(1/4-\\varepsilon)$ Hölder 正则性与唯一不变测度 $\\mathcal{N}(0,(-2A)^{-1})$；弦向 $\\mathrm{SLE}_\\kappa$ 边界距离约化为 $\\delta=1+4/\\kappa$ 维 Bessel 过程，尺度函数锁定 $\\kappa=4$（简单 vs. 自触吞没）与 $\\kappa=8$（空间填充）相变。",
+      "textbookRefs": [
+        {
+          "bookTitle": "Martin Hairer ·《An Introduction to Stochastic PDEs》",
+          "topic": "Ch. 4 & Ch. 6 Gaussian Measures, Mild SPDE Solutions & Regularity",
+          "pdfUrl": "materials/phd-monographs/hairer-intro-spde.pdf",
+          "docFile": "hairer-intro-spde.pdf",
+          "pageNum": 27,
+          "endPageNum": 67,
+          "totalPages": 92
+        },
+        {
+          "bookTitle": "Wendelin Werner · Saint-Flour《Random Planar Curves and SLE》",
+          "topic": "Ch. 2–3 Chordal SLE, Bessel Process & Phase Transitions",
+          "pdfUrl": "materials/phd-monographs/werner-sle-saint-flour.pdf",
+          "docFile": "werner-sle-saint-flour.pdf",
+          "pageNum": 19,
+          "endPageNum": 34,
+          "totalPages": 100
+        },
+        {
+          "bookTitle": "Wendelin Werner · Saint-Flour《Random Planar Curves and SLE》",
+          "topic": "Ch. 9–10 Critical Lattice Models & SLE6 / SLE8",
+          "pdfUrl": "materials/phd-monographs/werner-sle-saint-flour.pdf",
+          "docFile": "werner-sle-saint-flour.pdf",
+          "pageNum": 71,
+          "endPageNum": 90,
+          "totalPages": 100
+        }
+      ],
+      "closingRecap": {
+        "oneSentenceCore": "Fourier 模态迹条件控制无穷维 SPDE 正则性，Bessel 尺度函数锁定随机共形曲线的几何相变阈值。",
+        "keyConditions": "博士资格考与研究前沿 · 现代随机分析两大支柱",
+        "whyTriggered": "从有限维 Itô 微积分跃升至无穷维随机场与二维共形不变缩放极限"
+      }
+    },
+    {
+      "id": "ps-phd-ch4",
+      "chapterId": "ch4",
+      "sourceBadge": "博士资格考前沿精讲 · CH4",
+      "type": "comprehensive",
+      "typeLabel": "James–Stein 收缩·SURE 超调和与 LAN 效率",
+      "pptRef": "cambridge-nickl-principles-of-statistics.pdf",
+      "diagramType": "ps-cr-mle",
+      "title": "研究前沿精讲 4：高维均值 James–Stein 收缩支配（SURE 与超调和判据）及 LAN 卷积效率理论",
+      "stem": "经典有限样本 UMVUE 与 Cramér–Rao 理论在高维与局部渐近语境下面临两项根本重构：(a) 对 $X \\sim N_d(\\theta, I_d)$ 下的估计量 $\\hat{\\theta}_g(X) = X + g(X)$，用多维 Stein 分部积分推导无偏风险估计（SURE），证明当 $d \\ge 3$ 时 James–Stein 估计量满足精确风险 $R(\\theta, \\hat{\\theta}_{\\mathrm{JS}}) = d - (d-2)^2\\mathbb{E}_\\theta[\\|X\\|_2^{-2}] < d$，并在 $\\theta = 0$ 处将风险从 $d$ 压降至常数 $2$；(b) 对广义 Bayes 型收缩 $\\hat{\\theta}_m(X) = X + \\nabla\\ln m(X)$ 验证超调和判据 $R(\\theta, \\hat{\\theta}_m) - d = 4\\mathbb{E}_\\theta[\\Delta(\\sqrt{m(X)})/\\sqrt{m(X)}]$；(c) 在正则参数模型中由均方可微（DQM）建立局部渐近正态性（LAN），并用特征函数解析延拓证明 Hájek–Le Cam 卷积定理，解释 Hodges 超有效估计量因违背正则性而局部极大风险发散的本质。",
+      "triggers": [
+        {
+          "stemClause": "SURE risk identity d + E[||g(X)||^2 + 2 div g(X)]",
+          "knowledgePoint": "Stein 无偏风险估计与 $d \\ge 3$ 调和位势收缩",
+          "why": "将依赖未知真值 $\\theta$ 的平方风险改写为纯可观测散度泛函，把高维收缩风险控制直接映射到拉普拉斯算子 $\\Delta(\\sqrt{m}) \\le 0$ 的超调和几何。",
+          "locator": {
+            "corpusId": "tb-0147",
+            "sourceKind": "word_textbook",
+            "docFile": "evans-rosenthal-probability-statistics-utoronto.pdf",
+            "paraIndex": 147,
+            "chapter": "Evans & Rosenthal《概率与统计》",
+            "section": "Ch. 8.1 · Optimal Point Estimation & Admissibility",
+            "subHeading": "Beyond Unbiasedness: Shrinkage & Decision Theory",
+            "page": "P.451",
+            "searchPrefix": "Chapter 8: Optimal Inferences 437 Defini"
+          }
+        },
+        {
+          "stemClause": "DQM implies LAN quadratic log-likelihood and Hajek-Le Cam convolution",
+          "knowledgePoint": "局部渐近正态性与正则估计量卷积分解 $Z + W$",
+          "why": "LAN 在 $\\theta_0 + h/\\sqrt{n}$ 邻域把一般统计实验弱收敛为高斯平移实验，迫使任何正则估计量的极限分布必为最优高斯极限与独立噪声之卷积。",
+          "locator": {
+            "corpusId": "tb-0158",
+            "sourceKind": "word_textbook",
+            "docFile": "evans-rosenthal-probability-statistics-utoronto.pdf",
+            "paraIndex": 158,
+            "chapter": "Evans & Rosenthal《概率与统计》",
+            "section": "Ch. 10 · Fisher Information & Asymptotic Efficiency",
+            "subHeading": "Score Function & Asymptotic Variance",
+            "page": "P.550",
+            "searchPrefix": "536 Section 10.2: Categorical Response and"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "Step 1 · 多维 Stein 引理导出 SURE 与 James–Stein 精确风险公式",
+          "citations": [],
+          "teacherWalkthrough": "展开 $R(\\theta, X + g(X)) = \\mathbb{E}_\\theta\\|X - \\theta\\|_2^2 + \\mathbb{E}_\\theta\\|g(X)\\|_2^2 + 2\\sum_{i=1}^d \\mathbb{E}_\\theta[(X_i - \\theta_i)g_i(X)]$。对每个坐标套用高斯分部积分 $\\mathbb{E}_\\theta[(X_i - \\theta_i)g_i(X)] = \\mathbb{E}_\\theta[\\partial_i g_i(X)]$，即得 SURE 公式 $R(\\theta, \\hat{\\theta}_g) = d + \\mathbb{E}_\\theta[\\|g(X)\\|_2^2 + 2\\nabla\\cdot g(X)]$。取 $g(x) = -c x/\\|x\\|_2^2$，计算 $\\nabla\\cdot g(x) = -c(d-2)/\\|x\\|_2^2$ 与 $\\|g(x)\\|_2^2 = c^2/\\|x\\|_2^2$。当 $d \\ge 3$ 时 $\\mathbb{E}_\\theta[\\|X\\|_2^{-2}] < \\infty$，二次系数 $c^2 - 2c(d-2)$ 在 $c^* = d - 2$ 处取最小值 $-(d-2)^2 < 0$，证明 $R(\\theta, \\hat{\\theta}_{\\mathrm{JS}}) = d - (d-2)^2\\mathbb{E}_\\theta[\\|X\\|_2^{-2}] < d$ 对一切 $\\theta$ 严格成立！且在 $\\theta = 0$ 处利用 $\\mathbb{E}[(\\chi^2_d)^{-1}] = (d-2)^{-1}$ 得精确风险 $R(0, \\hat{\\theta}_{\\mathrm{JS}}) = 2$。",
+          "marginNote": "当 $d = 1, 2$ 时布朗运动常返且 $\\|x\\|^{-2}$ 不可积，$X$ 容许；当 $d \\ge 3$ 时布朗运动暂留且存在正调和位势 $\\|x\\|^{-(d-2)}$，打破 MLE 容许性。"
+        },
+        {
+          "kind": "derivation",
+          "title": "Step 2 · 超调和位势判据与正部 James–Stein 严格改进",
+          "citations": [],
+          "teacherWalkthrough": "令 $g(x) = \\nabla\\ln m(x)$（$m > 0$ 光滑），直接算得 $\\|g\\|_2^2 + 2\\nabla\\cdot g = \\frac{2\\Delta m}{m} - \\frac{\\|\\nabla m\\|_2^2}{m^2} = 4\\frac{\\Delta(\\sqrt{m})}{\\sqrt{m}}$。因此只要 $\\sqrt{m}$ 超调和（特别地 $m$ 自身超调和 $\\Delta m \\le 0$），就必然保证 $R(\\theta, X + \\nabla\\ln m(X)) \\le d$！将 $m(x) = \\|x\\|_2^{-(d-2)}$（满足 $\\Delta m = 0$）代入恰好复原 James–Stein 估计量。进一步，在球 $B = \\{\\|X\\|_2^2 < d - 2\\}$ 上 James–Stein 系数变负产生过冲反号，截断为正部估计量 $\\hat{\\theta}_{\\mathrm{JS}}^+(X) = (1 - \\frac{d-2}{\\|X\\|_2^2})_+ X$ 后利用正态密度对称比 $p_\\theta(x)/p_\\theta(-x) = e^{2\\theta^\\top x}$ 即可证其在每一点 $\\theta$ 上都严格降低风险。",
+          "marginNote": "位势论视角解释了为什么 James–Stein 不是孤立技巧，而是 $d \\ge 3$ 维超调和广义先验家族的冰山一角。"
+        },
+        {
+          "kind": "derivation",
+          "title": "Step 3 · DQM 导出 LAN 展开、卷积定理与 Hodges 超有效剖析",
+          "citations": [],
+          "teacherWalkthrough": "在均方可微（DQM）下，令 $W_{n,i} = 2(\\sqrt{p_{\\theta_0+h/\\sqrt{n}}(X_i)/p_{\\theta_0}(X_i)} - 1)$，利用 $\\mathbb{E}_0[W_{n,i}] = -\\frac{1}{4n} h^\\top I(\\theta_0) h + o(n^{-1})$ 与 $\\frac{1}{4}\\sum W_{n,i}^2 \\to \\frac{1}{4} h^\\top I(\\theta_0) h$，合并两项系数 $-\\frac{1}{4} - \\frac{1}{4} = -\\frac{1}{2}$ 证得 LAN 展开 $\\Lambda_n(h) = h^\\top \\Delta_{n,\\theta_0} - \\frac{1}{2} h^\\top I(\\theta_0) h + o_{P_0}(1)$。对任意正则估计量 $T_n$，在局部测度下特征函数极限配合 Le Cam 第三引理给出 $\\mathbb{E}[e^{it^\\top(U-h)}]_h \\to \\mathbb{E}[e^{it^\\top U}] = e^{-it^\\top h}\\mathbb{E}[e^{it^\\top U + h^\\top \\Delta - \\frac{1}{2} h^\\top I h}]$；因高斯矩母函数解析，延拓 $h \\in \\mathbb{C}^d$ 并代入 $h = is - i I^{-1}t$ 立即证得 $W = U - I^{-1}\\Delta$ 与 $Z = I^{-1}\\Delta \\sim N(0, I^{-1})$ 严格独立！Hodges 估计量 $\\bar{X}_n\\mathbf{1}_{\\{|\\bar{X}_n| > n^{-1/4}\\}}$ 在 $\\theta_n = n^{-1/4}$ 处局部均方风险发散为 $\\Omega(\\sqrt{n})$，因而违背正则性，严格维护了卷积定理与局部极小极大下界。",
+          "marginNote": "把局部实验弱收敛为高斯平移模型是 Le Cam 决策论最核心的思想，半参数有效得分 $\\tilde{\\ell}_\\theta = \\dot{\\ell}_\\theta - \\Pi(\\dot{\\ell}_\\theta\\mid\\overline{\\dot{\\mathcal{P}}_\\eta})$ 即其无穷维投影推广。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ps-phd-ch4-ab-1",
+          "sourceTag": "博士资格考前沿 · Stein 与 LAN",
+          "locationLabel": "CH4 收缩估计与渐近效率",
+          "corpusId": "tb-0147",
+          "searchPrefix": "Chapter 8: Optimal Inferences 437 Defini",
+          "note": "SURE 超调和判据与 LAN 卷积定理分别从高维有限样本和局部渐近两个维度确立了现代点估计的效率边界。"
+        }
+      ],
+      "examReadyAnswer": "SURE 恒等式导出 James–Stein 精确风险 $d - (d-2)^2\\mathbb{E}_\\theta[\\|X\\|_2^{-2}]$（原点处为常数 $2$）及超调和充分条件 $\\Delta(\\sqrt{m})\\le 0$；DQM 蕴含 LAN 二次似然比展开，经复变解析延拓证得正则估计量极限分布必分解为 $N(0, I(\\theta_0)^{-1}) + W$（独立卷积），揭示 Hodges 估计量因局部极大风险发散而违背正则性。",
+      "textbookRefs": [
+        {
+          "bookTitle": "Rigollet & Hütter · MIT 18.S997《High-Dimensional Statistics》",
+          "topic": "§2.3 Gaussian Sequence Model & Shrinkage",
+          "pdfUrl": "materials/phd-monographs/rigollet-hutter-high-dim-stats.pdf",
+          "docFile": "rigollet-hutter-high-dim-stats.pdf",
+          "pageNum": 57,
+          "endPageNum": 60,
+          "totalPages": 168
+        },
+        {
+          "bookTitle": "Nathan Ross ·《Fundamentals of Stein's Method》",
+          "topic": "Ch. 2 Stein's Identity & Integration by Parts",
+          "pdfUrl": "materials/phd-monographs/ross-steins-method.pdf",
+          "docFile": "ross-steins-method.pdf",
+          "pageNum": 6,
+          "endPageNum": 11,
+          "totalPages": 86
+        },
+        {
+          "bookTitle": "John Duchi · Stanford STATS 311《Information Theory and Statistics》",
+          "topic": "Ch. 10 & Ch. 15 Constrained Risk, LAN & Fisher Information",
+          "pdfUrl": "materials/phd-monographs/duchi-info-theory-statistics.pdf",
+          "docFile": "duchi-info-theory-statistics.pdf",
+          "pageNum": 221,
+          "endPageNum": 246,
+          "totalPages": 495
+        }
+      ],
+      "closingRecap": {
+        "oneSentenceCore": "高维下无偏性让位于超调和收缩，大样本下逐点方差让位于 LAN 正则卷积与局部极小极大效率。",
+        "keyConditions": "博士资格考数理统计核心 · 有限样本决策论与现代渐近理论交汇点",
+        "whyTriggered": "理解高维不可容许性与局部渐近最优性的严格数学机理"
+      }
+    },
+    {
+      "id": "ps-phd-ch5",
+      "chapterId": "ch5",
+      "sourceBadge": "博士资格考前沿精讲 · CH5",
+      "type": "comprehensive",
+      "typeLabel": "极小极大信息论下界·Le Cam / Fano 与 f-散度",
+      "pptRef": "cambridge-nickl-principles-of-statistics.pdf",
+      "diagramType": "ps-np-power",
+      "title": "研究前沿精讲 5：Le Cam 两点法、Fano 多假设打包与 $f$-散度数据处理极小极大下界体系",
+      "stem": "如何严格证明一个统计算法已经达到信息论意义下的最优收敛速率？(a) 建立 $f$-散度数据处理不等式 $D_f(KP \\| KQ) \\le D_f(P \\| Q)$，并对比 Pinsker 不等式与 Bretagnolle–Huber 不等式在不同 KL 散度区间的锐利度；(b) 用 Le Cam 两点归约结合光滑凸包扰动推导 $\\beta$-Hölder 密度点估计的极小极大速率 $n^{-2\\beta/(2\\beta+1)}$；(c) 证明 Fano 不等式与稀疏 Varshamov–Gilbert 填充引理，确立 $s$-稀疏线性回归的极小极大下界 $\\frac{s\\sigma^2}{n}\\ln(ep/s)$，说明为何两点法无法捕捉高维度量熵因子 $s\\ln(ep/s)$。",
+      "triggers": [
+        {
+          "stemClause": "Reduction from minimax estimation to finite hypothesis testing",
+          "knowledgePoint": "Neyman–Pearson 全变差检验下界与 Fano 互信息瓶颈",
+          "why": "任何在 $\\rho$ 度量下精度优于 $\\delta$ 的估计量都能无损转化为 $2\\delta$-分离有限假设集上的最小距离检验，从而受信息论信道容量严格制约。",
+          "locator": {
+            "corpusId": "tb-0148",
+            "sourceKind": "word_textbook",
+            "docFile": "evans-rosenthal-probability-statistics-utoronto.pdf",
+            "paraIndex": 148,
+            "chapter": "Evans & Rosenthal《概率与统计》",
+            "section": "Ch. 8.2 · Optimal Hypothesis Testing",
+            "subHeading": "Neyman–Pearson Reduction to Testing Error",
+            "page": "P.460",
+            "searchPrefix": "446 Section 8.2: Optimal Hypothesis Test"
+          }
+        },
+        {
+          "stemClause": "Varshamov-Gilbert packing on weight-s binary slice",
+          "knowledgePoint": "局部组合填充数 $\\ln|\\Omega| \\asymp s\\ln(ep/s)$",
+          "why": "稀疏参数空间的几何复杂度由等权布尔切片内的极大 $s/2$-填充决定，体积比值贪心界精确给出支撑选择熵 $s\\ln(ep/s)$。",
+          "locator": {
+            "corpusId": "tb-0150",
+            "sourceKind": "word_textbook",
+            "docFile": "evans-rosenthal-probability-statistics-utoronto.pdf",
+            "paraIndex": 150,
+            "chapter": "Evans & Rosenthal《概率与统计》",
+            "section": "Ch. 8.4 · Decision Theory & Minimaxity",
+            "subHeading": "Minimax Risk Lower Bounds",
+            "page": "P.478",
+            "searchPrefix": "464 Section 8.4: Decision Theory (Advanc"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "Step 1 · $f$-散度数据处理不等式与 Pinsker / Bretagnolle–Huber 转换链",
+          "citations": [],
+          "teacherWalkthrough": "对马尔可夫核 $K$，输入输出联合测度 $\\tilde{P}, \\tilde{Q}$ 保持似然比不变，输出似然比满足 $\\frac{\\mathrm{d}(KP)}{\\mathrm{d}(KQ)}(Y) = \\mathbb{E}_{\\tilde{Q}}[\\frac{\\mathrm{d}P}{\\mathrm{d}Q}(X)\\mid Y]$。对凸函数 $f$ 套用条件 Jensen 不等式立得 $D_f(KP \\| KQ) \\le D_f(P \\| Q)$，等号成立充要条件是输出构成充分统计量。在两点归约 $\\inf_\\psi\\{P_0(\\psi=1)+P_1(\\psi=0)\\} = 1 - \\|P_0-P_1\\|_{\\mathrm{TV}}$ 中，将难以直接拆乘积的全变差距离转换为可加的 KL 散度：小 KL 区间用 Pinsker $\\|P_0-P_1\\|_{\\mathrm{TV}} \\le \\sqrt{\\frac{1}{2}D_{\\mathrm{KL}}(P_0\\|P_1)}$；大 KL 区间（特别是 $D_{\\mathrm{KL}} \\ge 2$）改用由 Cauchy–Schwarz 与对数 Jensen 证得的 Bretagnolle–Huber 下界 $1 - \\|P_0-P_1\\|_{\\mathrm{TV}} \\ge \\frac{1}{2}\\exp(-D_{\\mathrm{KL}}(P_0\\|P_1))$。",
+          "marginNote": "乘积测度上 KL 散度严格可加 $D_{\\mathrm{KL}}(P^{\\otimes n}\\|Q^{\\otimes n}) = n D_{\\mathrm{KL}}(P\\|Q)$，这是所有信息论下界把 $n$ 个样本化简为单样本计算的枢纽。"
+        },
+        {
+          "kind": "derivation",
+          "title": "Step 2 · Le Cam 两点凸包扰动锁定 $\\beta$-Hölder 密度点估计速率",
+          "citations": [],
+          "teacherWalkthrough": "取基准均匀密度 $f_0 \\equiv 1$ 与局部扰动密度 $f_1(x) = 1 + c h^\\beta K(x/h)$（其中 $K \\in C_c^\\infty([-1/2, 1/2])$ 满足 $\\int K = 0$、$K(0) > 0$ 且 $\\|K\\|_{\\Sigma(\\beta)} \\le L$）。两点处函数值分离为 $2\\delta = |f_1(0) - f_0(0)| = c K(0) h^\\beta$；而 $n$ 样本 KL 散度由 $\\chi^2$ 散度控为 $n D_{\\mathrm{KL}}(P_1\\|P_0) \\le n \\int c^2 h^{2\\beta} K(x/h)^2\\,\\mathrm{d}x = n c^2 \\|K\\|_{L^2}^2 h^{2\\beta + 1}$。令 KL 散度等于 $\\frac{1}{2}$ 解出临界带宽 $h \\asymp n^{-1/(2\\beta+1)}$，代入 Le Cam 下界 $\\frac{\\delta^2}{2}(1 - \\sqrt{D_{\\mathrm{KL}}/2}) = \\frac{\\delta^2}{4}$ 立即得到精确的平方风险下界 $c_{\\beta, L} n^{-2\\beta/(2\\beta+1)}$。",
+          "marginNote": "点估计是一维泛函（局部维度为 1），两点法即可精确命中；若估计整体 $L^2$ 范数或高维稀疏向量，则必须升级到 Assouad 或 Fano 多假设打包。"
+        },
+        {
+          "kind": "derivation",
+          "title": "Step 3 · Fano 不等式与稀疏 Varshamov–Gilbert 打包导出 $\\frac{s\\sigma^2}{n}\\ln(ep/s)$",
+          "citations": [],
+          "teacherWalkthrough": "设 $V \\sim \\operatorname{Unif}\\{1, \\dots, M\\}$，由条件熵链式法则与数据处理不等式得 Fano 下界 $\\mathbb{P}(\\hat{V} \\ne V) \\ge 1 - \\frac{I(V; Y) + \\ln 2}{\\ln M}$，再由 $D_{\\mathrm{KL}}(P_j\\|\\cdot)$ 的凸性把互信息控为平均成对散度 $\\frac{1}{M^2}\\sum_{j,k} D_{\\mathrm{KL}}(P_j\\|P_k)$。在 $s$-稀疏切片 $\\mathcal{H}_{p, s}$ 上，贪心极大 $s/2$-填充集 $\\Omega$ 的基数由超几何重叠概率控制满足 $\\ln|\\Omega| \\ge \\frac{1}{8} s\\ln(ep/s)$（$s \\le p/4$）。令 $\\beta^{(\\omega)} = \\tau\\omega$，每对高斯模型 KL 散度 $\\le \\frac{n\\kappa_{\\max} s\\tau^2}{\\sigma^2}$；平衡分子与分母 $\\frac{n\\kappa_{\\max}s\\tau^2}{\\sigma^2} = \\frac{1}{4}\\ln|\\Omega|$，解得 $\\tau^2 \\asymp \\frac{\\sigma^2}{n\\kappa_{\\max}}\\ln(ep/s)$，乘以最小分离平方 $\\frac{s\\tau^2}{8}$ 即得高维稀疏极小极大下界 $\\gtrsim \\frac{s\\sigma^2}{\\kappa_{\\max} n}\\ln(ep/s)$。",
+          "marginNote": "把三件套工具定位分清：Le Cam 专攻低维与单点泛函，Assouad 专攻可分离坐标和损失（如 $L^2$ 回归），Fano 专攻带强组合熵约束的高维稀疏与低秩矩阵恢复。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ps-phd-ch5-ab-1",
+          "sourceTag": "博士资格考前沿 · 极小极大下界",
+          "locationLabel": "CH5 信息论下界三件套",
+          "corpusId": "tb-0148",
+          "searchPrefix": "446 Section 8.2: Optimal Hypothesis Test",
+          "note": "从 Neyman–Pearson 检验误差出发，经由 $f$-散度、Le Cam 两点法与 Fano 多假设打包构成完整的统计复杂度下界体系。"
+        }
+      ],
+      "examReadyAnswer": "数据处理不等式由条件 Jensen 确立 $D_f(KP\\|KQ)\\le D_f(P\\|Q)$；Le Cam 两点法结合凸包带宽 $h\\asymp n^{-1/(2\\beta+1)}$ 证得 $\\beta$-Hölder 点估计极小极大速率 $n^{-2\\beta/(2\\beta+1)}$；Fano 不等式结合 Varshamov–Gilbert 稀疏填充 $\\ln M\\gtrsim s\\ln(ep/s)$ 确立 $s$-稀疏线性回归极小极大下界 $\\frac{s\\sigma^2}{\\kappa_{\\max}n}\\ln(ep/s)$。",
+      "textbookRefs": [
+        {
+          "bookTitle": "John Duchi · Stanford STATS 311《Information Theory and Statistics》",
+          "topic": "§2.2–2.3 f-Divergences, DPI & Testing Inequalities",
+          "pdfUrl": "materials/phd-monographs/duchi-info-theory-statistics.pdf",
+          "docFile": "duchi-info-theory-statistics.pdf",
+          "pageNum": 21,
+          "endPageNum": 33,
+          "totalPages": 495
+        },
+        {
+          "bookTitle": "John Duchi · Stanford STATS 311《Information Theory and Statistics》",
+          "topic": "Ch. 9 Minimax Lower Bounds: Le Cam, Fano & Assouad",
+          "pdfUrl": "materials/phd-monographs/duchi-info-theory-statistics.pdf",
+          "docFile": "duchi-info-theory-statistics.pdf",
+          "pageNum": 179,
+          "endPageNum": 204,
+          "totalPages": 495
+        },
+        {
+          "bookTitle": "Rigollet & Hütter · MIT 18.S997《High-Dimensional Statistics》",
+          "topic": "Ch. 4 Minimax Lower Bounds for Two & Many Hypotheses",
+          "pdfUrl": "materials/phd-monographs/rigollet-hutter-high-dim-stats.pdf",
+          "docFile": "rigollet-hutter-high-dim-stats.pdf",
+          "pageNum": 99,
+          "endPageNum": 119,
+          "totalPages": 168
+        }
+      ],
+      "closingRecap": {
+        "oneSentenceCore": "估计下界归约到假设检验误差，检验误差由信息散度对局部填充熵的比值决定。",
+        "keyConditions": "博士资格考与高维统计前沿核心 · 信息论与数理统计统一框架",
+        "whyTriggered": "证明非参数与高维稀疏算法的收敛速率已达信息论极限、无法再被任何估计量实质改进"
+      }
+    },
+    {
+      "id": "ps-phd-ch6",
+      "chapterId": "ch6",
+      "sourceBadge": "博士资格考前沿精讲 · CH6",
+      "type": "comprehensive",
+      "typeLabel": "LASSO 受限特征值神谕·对数 Sobolev 与 Dudley 链式法",
+      "pptRef": "cambridge-part3-modern-statistical-methods.pdf",
+      "diagramType": "ps-bayes-kalman",
+      "title": "研究前沿精讲 6：高维 LASSO 受限特征值神谕不等式、高斯对数 Sobolev 集中与 Dudley 度量熵链式法",
+      "stem": "高维统计分析的两大核心引擎分别是带结构正则化的凸优化误差几何分析，以及高维随机过程上确界的集中与链式界。(a) 在 $p \\gg n$ 的 $s$-稀疏线性回归中，利用 LASSO 基本最优性不等式与 $\\ell_1$ 范数支集可分解性，证明在高概率噪声事件 $\\frac{1}{n}\\|X^\\top\\varepsilon\\|_\\infty \\le \\lambda/2$ 下误差向量落入受限锥 $\\mathcal{C}(S; 3)$，并在受限特征值条件 $\\operatorname{RE}(S, 3; \\kappa)$ 下推导预测、$\\ell_2$ 与 $\\ell_1$ 快速神谕不等式；(b) 从高斯对数 Sobolev 不等式出发，经 Herbst 微分不等式严格证明 $1$-Lipschitz 函数的无维数高斯集中界 $\\exp(-t^2/2)$；(c) 通过多尺度二进网望远镜展开证明 Dudley 链式积分不等式，并推导出 VC 维数为 $v$ 的经验过程速率 $\\sqrt{v/n}$。",
+      "triggers": [
+        {
+          "stemClause": "LASSO basic inequality, l1 cone ||Delta_{S^c}||_1 <= 3 ||Delta_S||_1 and RE condition",
+          "knowledgePoint": "受限特征值几何替代满列秩强凸性",
+          "why": "当 $p > n$ 时 $X^\\top X/n$ 必秩亏，但 $\\ell_1$ 惩罚迫使估计误差集中在支集邻域锥 $\\mathcal{C}(S; 3)$ 内，仅需设计阵在该低维锥上正定即可恢复快速神谕率。",
+          "locator": {
+            "corpusId": "tb-0476",
+            "sourceKind": "word_textbook",
+            "docFile": "van-handel-probability-high-dimension-princeton.pdf",
+            "paraIndex": 476,
+            "chapter": "Ramon van Handel《高维概率》Princeton APC 550",
+            "section": "Ch. 3 · Subgaussian Concentration & Log-Sobolev",
+            "subHeading": "Herbst Argument & Gaussian Concentration",
+            "page": "P.52",
+            "searchPrefix": "46 3 Subgaussian concentration and log-Sobole"
+          }
+        },
+        {
+          "stemClause": "Dyadic eps_k-nets and telescoping sum X_t - X_{t_0}",
+          "knowledgePoint": "Dudley 多尺度链式积分消除多余对数损失",
+          "why": "单尺度 $\\varepsilon$-网并界因固定精细网格承受极大覆盖数对数而引入冗余 $\\sqrt{\\ln n}$；多尺度链式法把粗尺度的少网点大步长与细尺度的多网点小步长配对积分，精准命中 $\\sqrt{v/n}$。",
+          "locator": {
+            "corpusId": "tb-0499",
+            "sourceKind": "word_textbook",
+            "docFile": "van-handel-probability-high-dimension-princeton.pdf",
+            "paraIndex": 499,
+            "chapter": "Ramon van Handel《高维概率》Princeton APC 550",
+            "section": "Ch. 5 · Maxima, Approximation, and Chaining",
+            "subHeading": "Dudley's Entropy Integral Bound",
+            "page": "P.124",
+            "searchPrefix": "118 5 Maxima, approximation, and chaining d. "
+          }
+        }
+      ],
+      "steps": [
+        {
+          "kind": "derivation",
+          "title": "Step 1 · LASSO 锥约束 $\\mathcal{C}(S; 3)$ 与受限特征值快速神谕界",
+          "citations": [],
+          "teacherWalkthrough": "由 LASSO 最优性得 $\\frac{1}{2n}\\|X\\Delta\\|_2^2 + \\lambda\\|\\hat{\\beta}\\|_1 \\le \\frac{1}{n}\\varepsilon^\\top X\\Delta + \\lambda\\|\\beta^*\\|_1$。将 $\\ell_1$ 可分解下界 $\\|\\hat{\\beta}\\|_1 - \\|\\beta^*\\|_1 \\ge \\|\\Delta_{S^c}\\|_1 - \\|\\Delta_S\\|_1$ 与事件 $\\mathcal{E} = \\{\\frac{1}{n}\\|X^\\top\\varepsilon\\|_\\infty \\le \\lambda/2\\}$ 代入，整理得基本不等式 $\\frac{1}{n}\\|X\\Delta\\|_2^2 + \\lambda\\|\\Delta_{S^c}\\|_1 \\le 3\\lambda\\|\\Delta_S\\|_1$。立即推出误差锥约束 $\\|\\Delta_{S^c}\\|_1 \\le 3\\|\\Delta_S\\|_1$。再代入 $\\operatorname{RE}(S, 3; \\kappa)$ 条件 $\\kappa\\|\\Delta\\|_2^2 \\le \\frac{1}{n}\\|X\\Delta\\|_2^2 \\le 3\\lambda\\sqrt{s}\\|\\Delta\\|_2$，一步解出 $\\|\\Delta\\|_2 \\le \\frac{3\\lambda\\sqrt{s}}{\\kappa}$、预测误差 $\\frac{1}{n}\\|X\\Delta\\|_2^2 \\le \\frac{9\\lambda^2 s}{\\kappa}$ 与 $\\|\\Delta\\|_1 \\le \\frac{12\\lambda s}{\\kappa}$。取高斯极大阈值 $\\lambda = 2\\sigma\\sqrt{\\frac{2\\ln(2p/\\delta)}{n}}$ 即高概率命中 $\\frac{s\\sigma^2\\ln p}{n}$ 快速速率。",
+          "marginNote": "将此框架中的 $\\ell_1$ 范数替换为矩阵核范数，即可平移推导低秩矩阵补全与压缩感知的神谕界。"
+        },
+        {
+          "kind": "derivation",
+          "title": "Step 2 · Herbst 微分不等式把对数 Sobolev 转化为锐利高斯集中",
+          "citations": [],
+          "teacherWalkthrough": "设 $X \\sim N_d(0, I_d)$ 且 $g$ 为零均值 $1$-Lipschitz 函数，记 $M(\\lambda) = \\mathbb{E}[e^{\\lambda g(X)}]$、$\\psi(\\lambda) = \\ln M(\\lambda)$。将 $f_\\lambda = e^{\\lambda g/2}$ 代入高斯对数 Sobolev 不等式 $\\operatorname{Ent}(f_\\lambda^2) \\le 2\\mathbb{E}[\\|\\nabla f_\\lambda\\|_2^2]$：左边等于 $\\lambda M'(\\lambda) - M(\\lambda)\\ln M(\\lambda)$，右边由 $\\|\\nabla g\\|_2 \\le 1$ 控为 $\\frac{\\lambda^2}{2} M(\\lambda)$。两边同除 $\\lambda^2 M(\\lambda)$ 得核心微分不等式 $$\\frac{\\mathrm{d}}{\\mathrm{d}\\lambda}\\!\\left(\\frac{\\psi(\\lambda)}{\\lambda}\\right) \\le \\frac{1}{2}.$$ 结合 $\\lim_{\\lambda\\downarrow 0}\\frac{\\psi(\\lambda)}{\\lambda} = \\mathbb{E}[g(X)] = 0$ 在 $[0, \\lambda]$ 积分立得 $\\psi(\\lambda) \\le \\lambda^2/2$，套用 Chernoff 优化即证无维数依赖的锐利尾界 $\\mathbb{P}(g(X) - \\mathbb{E}g(X) \\ge t) \\le e^{-t^2/2}$。",
+          "marginNote": "对数 Sobolev 集中界与 Talagrand 凸集中界共同构成控制高维经验过程上确界围绕其期望波动的工具箱。"
+        },
+        {
+          "kind": "derivation",
+          "title": "Step 3 · 二进网望远镜链式展开证明 Dudley 积分与 VC 经验过程界",
+          "citations": [],
+          "teacherWalkthrough": "取递减尺度 $\\varepsilon_k = 2^{-k}\\operatorname{diam}(T)$ 及最小 $\\varepsilon_k$-网 $T_k$（$|T_k| = N(T, d, \\varepsilon_k)$），将任意点 $t \\in T$ 映射到最近网点 $\\pi_k(t) \\in T_k$，相邻链环间距 $d(\\pi_k(t), \\pi_{k-1}(t)) \\le 3\\varepsilon_k$。展开望远镜和 $X_t - X_{t_0} = \\sum_{k=1}^\\infty (X_{\\pi_k(t)} - X_{\\pi_{k-1}(t)})$，每层不同配对数至多 $|T_k|^2$，由次高斯最大值期望界得第 $k$ 层贡献 $\\le 3\\varepsilon_k\\sqrt{2\\ln(|T_k|^2)} = 6\\varepsilon_k\\sqrt{\\ln N(T, d, \\varepsilon_k)}$。利用 $\\varepsilon_k = 2(\\varepsilon_k - \\varepsilon_{k+1})$ 转化为积分上界 $\\mathbb{E}[\\sup_{t\\in T} X_t] \\le 12\\int_0^{\\operatorname{diam}(T)}\\sqrt{\\ln N(T, d, \\varepsilon)}\\,\\mathrm{d}\\varepsilon$。对 VC 维数为 $v$ 的函数类，结合 Rademacher 对称化与 Haussler 覆盖数 $N(\\mathcal{F}, d_n, \\varepsilon) \\le (C_0/\\varepsilon)^{c_1 v}$，积分收敛为 $O(\\sqrt{v})$，立即给出无多余对数的精确一致大数速率 $O(\\sqrt{v/n})$。",
+          "marginNote": "当度量熵呈 $\\varepsilon^{-\\alpha}$ 增长时，Dudley 积分的收敛阈值为 $\\alpha < 2$，恰对应现代经验过程 Donsker 类的临界分水岭。"
+        }
+      ],
+      "annotationBundle": [
+        {
+          "id": "ps-phd-ch6-ab-1",
+          "sourceTag": "博士资格考前沿 · 高维回归与链式法",
+          "locationLabel": "CH6 LASSO 锥几何与 Dudley 积分",
+          "corpusId": "tb-0499",
+          "searchPrefix": "118 5 Maxima, approximation, and chaining d. ",
+          "note": "LASSO 受限特征值锥、Herbst 集中与 Dudley 多尺度链式构成了高维统计与统计学习理论的三大基础支柱。"
+        }
+      ],
+      "examReadyAnswer": "高维 LASSO 在事件 $\\frac{1}{n}\\|X^\\top\\varepsilon\\|_\\infty\\le\\lambda/2$ 下将误差锁入锥 $\\mathcal{C}(S;3)$，配合 $\\operatorname{RE}(S,3;\\kappa)$ 得 $\\|\\Delta\\|_2\\le 3\\lambda\\sqrt{s}/\\kappa$（取 $\\lambda\\asymp\\sigma\\sqrt{(\\ln p)/n}$ 达 $\\frac{s\\sigma^2\\ln p}{n}$）；高斯对数 Sobolev 经 Herbst 论证给出 $\\exp(-t^2/2)$ 无维数集中；Dudley 链式积分 $\\int\\sqrt{\\ln N(T,d,\\varepsilon)}\\,\\mathrm{d}\\varepsilon$ 消除单尺度对数损失并给出 VC 类经验过程速率 $\\sqrt{v/n}$。",
+      "textbookRefs": [
+        {
+          "bookTitle": "Rigollet & Hütter · MIT 18.S997《High-Dimensional Statistics》",
+          "topic": "§1.4 & §2.4–3.1 Metric Entropy, LASSO & Oracle Inequalities",
+          "pdfUrl": "materials/phd-monographs/rigollet-hutter-high-dim-stats.pdf",
+          "docFile": "rigollet-hutter-high-dim-stats.pdf",
+          "pageNum": 61,
+          "endPageNum": 87,
+          "totalPages": 168
+        },
+        {
+          "bookTitle": "John Duchi · Stanford STATS 311《Information Theory and Statistics》",
+          "topic": "Ch. 6 Log-Sobolev Inequalities & Herbst Concentration",
+          "pdfUrl": "materials/phd-monographs/duchi-info-theory-statistics.pdf",
+          "docFile": "duchi-info-theory-statistics.pdf",
+          "pageNum": 129,
+          "endPageNum": 138,
+          "totalPages": 495
+        },
+        {
+          "bookTitle": "Joel A. Tropp ·《Matrix Concentration Inequalities》",
+          "topic": "Ch. 4 Matrix Rademacher & Gaussian Series",
+          "pdfUrl": "materials/phd-monographs/tropp-matrix-concentration-ps.pdf",
+          "docFile": "tropp-matrix-concentration-ps.pdf",
+          "pageNum": 47,
+          "endPageNum": 60,
+          "totalPages": 163
+        }
+      ],
+      "closingRecap": {
+        "oneSentenceCore": "低维锥局部正定性解决高维统计病态性，对数 Sobolev 与 Dudley 链式法联手驯服无穷维经验过程上确界。",
+        "keyConditions": "博士资格考与高维统计前沿核心 · 现代机器学习统计理论基础",
+        "whyTriggered": "在 $p \\gg n$ 高维回归与函数类一致收敛分析中建立精确非渐近神谕界"
       }
     }
   ]

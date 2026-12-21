@@ -68,44 +68,44 @@ const RAW = {
   },
   "examSprintTip": "冲刺建议：每套半决赛笔试严格限时 2 小时全英文独立证明与计算，总决赛阶段按「40 分钟闭卷演草 + 30 分钟英文黑板口述」演练测度条件核验、鞅停时构造、充分统计量与大样本渐近论证。",
   "eyebrowBadge": "丘成桐大学生数学竞赛 · 概率与统计方向（许宝騄奖）备考工作台",
-  "heroLead": "严格对照官方《Syllabus on Probability and Statistics》6 大模块，全本上线本地 84 份权威教材、剑桥高阶讲义与 2010–2026 历年真题（Durrett 5e / Evans–Rosenthal / Gelman BDA3 / Grinstead–Snell / Levin–Peres–Wilmer 2e / van Handel 高维概率与随机滤波 / Vershynin 2e / 剑桥 Part IB–III 8 册讲义）以及 2019–2026 半决赛笔试与 2022–2025 总决赛全套精排题库。",
-  "heroDetails": "一站汇聚本地 84 份官方真题与顶尖高校教材讲义（100.54 MB）：含 8 部概率论与数理统计权威全本教材、8 份剑桥大学 Part IB/II/III 深度讲义、27 份历年笔试真题与 2020–2022 官方标准解答、40 份清华总决赛真题与 1 份官方大纲（全部支持站内 PDF.js 高清翻页、精确起止页精读提示与全文检索），以及 26 套 LaTeX 精排试卷与 1,420 道教材原版习题。",
-  "heroUsageTip": "页面集成 7 张纯矢量思维导图、6 模块官方考纲蓝图、KaTeX 核心公式速查表与 84 份可在线阅读资料；按 Ctrl/⌘ K 可秒搜全部 1,312 条教材、剑桥讲义与真题正文。",
+  "heroLead": "严格对照官方《Syllabus on Probability and Statistics》6 大模块，全本上线 96 份权威教材、12 部博士与研究级前沿专著、剑桥高阶讲义与 2010–2026 历年真题，以及 2019–2026 全 22 套真题卷与 6 套博士资格考超纲卷。",
+  "heroDetails": "汇集 96 份官方真题、经典教材与博士研究专著，总计 114.40 MB：含 Duchi 信息论统计、Rigollet–Hütter 高维统计、Tropp 矩阵集中、Livan–Novaes–Vivo 与 Erdős 随机矩阵、Werner SLE、Touchette 统计力学大偏差、Hairer 随机偏微分方程、Ross Stein 方法、Le Gall 随机树、Rassoul-Agha–Seppäläinen 与 Chatterjee 随机图大偏差等 12 部研究级专著，以及 34 套精排试卷共 198 题和 1,420 道教材习题。",
+  "heroUsageTip": "页面集成 7 张纯矢量思维导图、6 模块官方考纲蓝图、KaTeX 核心公式速查表与 96 份站内阅读资料；按 Ctrl/⌘ K 可检索全部 1,613 条教材、博士研究专著、剑桥讲义与真题正文。",
   "printHeaderTitle": "丘成桐大学生数学竞赛 · 概率与统计 6 大模块核心公式速查纸（A4 双栏打印版）",
   "printHeaderSub": "Probability Foundations · Limit Theorems & Concentration · Martingales & BM · Point Estimation & Fisher Info · Hypothesis Testing & Linear Models · Bayesian & Filtering · 丘赛概率统计工作台",
-  "kpiQuizVal": "139",
-  "kpiQuizLabel": "题库总题（60 自动判分）",
+  "kpiQuizVal": "198",
+  "kpiQuizLabel": "题库总题 · 90 自动判分",
   "moduleBadges": {
     "knowledge": "18 卡 · 6 模块",
-    "problems": "12 道真题精讲",
-    "mockbank": "26 卷 · 139 题",
-    "reader": "1,312 单元"
+    "problems": "18 道精讲 · 含 6 博士旗舰",
+    "mockbank": "34 卷 · 198 题",
+    "reader": "1,613 单元"
   },
   "moduleDescs": {
     "knowledge": "官方 6 模块双语考纲提炼、Durrett / Vershynin / LPW / Gelman 页码锚点与旁批注",
-    "problems": "2019–2026 半决赛与总决赛经典大题分步证明 + 英文口试答辩要点",
-    "mockbank": "2019–2026 全部 20 套真题与 6 套模块速测（139 题）+ 8 部教材习题共 1,420 题",
-    "reader": "秒搜历年真题、Durrett 5e、Vershynin 2e、LPW 混合时间、van Handel、Gelman BDA3 与剑桥 8 册讲义"
+    "problems": "2019–2026 真题大题 12 道与博士资格考研究前沿旗舰精讲 6 道，配分步证明与口试要点",
+    "mockbank": "2019–2026 全 22 套真题、6 套博士研究超纲卷共 48 题，另含 8 部教材习题 1,420 题",
+    "reader": "检索历年真题、Durrett 5e、Vershynin 2e、LPW、Gelman BDA3、12 部博士研究专著与剑桥讲义"
   },
   "navTooltips": {
-    "framework": "7 张矢量导图、6 模块蓝图与 84 份权威教材/剑桥讲义/历年真题资料中心",
+    "framework": "7 张矢量导图、6 模块蓝图与 96 份教材、博士专著、剑桥讲义和历年真题资料中心",
     "knowledge": "18 张 6 大模块中英考纲精读卡与批注打卡",
-    "problems": "12 道 2019–2026 丘赛代表性真题与口试精讲",
-    "mockbank": "26 套卷共 139 题 + 8 部经典教材原版习题共 1,420 题",
-    "reader": "跨 1,312 条经典教材、剑桥高阶讲义与历年真题全文检索"
+    "problems": "18 道 2019–2026 真题与博士研究前沿旗舰大题精讲",
+    "mockbank": "34 套卷共 198 题，含 48 道博士研究级超纲题，另含 1,420 道经典教材习题",
+    "reader": "跨 1,613 条经典教材、12 部博士研究专著、剑桥讲义与历年真题全文检索"
   },
-  "problemsPageSub": "精选 2019–2026 丘赛概率与统计半决赛及清华总决赛代表性题目共 12 道（每模块 2 道），含双语审题触发器、KaTeX 严谨证明与 30 分钟英文口试答辩要点。",
-  "readerPageSub": "跨 8 部核心经典教材正文（740 节）、官方大纲与剑桥 Part IB–III 深度讲义（441 页）、历年官方真题与标准解答原件（131 页）智能检索。",
+  "problemsPageSub": "精选 18 道代表性大题，含 2019–2026 丘赛概率与统计半决赛及清华总决赛真题 12 道，以及对标博士资格考与研究前沿的旗舰精讲 6 道，每模块各 3 道，配双语审题、KaTeX 证明、博士专著页码与 30 分钟英文口试要点。",
+  "readerPageSub": "跨 8 部核心经典教材正文 740 节、官方大纲与剑桥 Part IB–III 深度讲义 441 页、历年官方真题与 12 部博士研究专著 432 页全文检索。",
   "readerUsageTip": "支持中英双语概率统计术语与常见缩写互搜（clt 对应中心极限定理/characteristic function、ost 对应可选停时/martingale、umvue 对应最小方差无偏/rao-blackwell、mle 对应极大似然/fisher information、np 对应 neyman-pearson/glrt、kalman 对应卡尔曼滤波）；按 Ctrl/⌘ K 全局直达。",
   "problemSearchPlaceholder": "搜真题（特征函数、鞅停时、混合时间、UMVUE、Neyman-Pearson、Kalman、2026）…",
   "readerSearchPlaceholder": "输入中英文概率统计概念或书名（如 Borel-Cantelli、Lindeberg、Doob、Fisher information、Durrett、Vershynin、2026）…",
-  "paletteCorpusHint": "跨 1,312 条提取正文（Durrett 5e · Vershynin 2e · LPW · van Handel · Evans-Rosenthal · Gelman BDA3 · 剑桥 8 册讲义 · 历年真题）",
+  "paletteCorpusHint": "跨 1,613 条提取正文 · Durrett 5e · Vershynin 2e · LPW · Gelman BDA3 · 12 部博士研究专著 · 剑桥讲义",
   "readerTabLabels": {
     "textbook": "8 部经典概率统计教材正文",
     "ppt": "官方大纲与剑桥 8 册深度讲义",
     "notesPdf": "官方历年真题与标准解答"
   },
-  "materialsSub": "本地全部 84 份权威教材、剑桥高阶讲义与 2010–2026 历年笔试/总决赛真题（Durrett 5e / Vershynin 2e / LPW 2e / van Handel / Evans–Rosenthal / Gelman BDA3 / Grinstead–Snell / 剑桥 Part IB–III 8 册讲义与 2020–2022 官方解答）均支持站内翻页与下载。",
+  "materialsSub": "收录 96 份资料共 114.40 MB，含 12 部博士与研究级前沿专著、8 部权威教材全本、剑桥 Part IB–III 8 册讲义与 2010–2026 历年笔试及总决赛真题，均支持站内翻页与下载。",
   "cheatSheetTitle": "丘赛概率与统计 6 大模块核心定理、公式与参考书对照表",
   "cheatSheetSub": "汇总官方大纲 6 大模块、站内全本权威教材、关键定理不等式与考场自检要点（支持 A4 双栏打印）。",
   "mindMaps": [
@@ -164,29 +164,29 @@ const RAW = {
       "paperId": 1,
       "badge": "2026 最新",
       "tone": "accent",
-      "title": "2026（第17届）半决赛笔试原卷",
+      "title": "2026 第 17 届半决赛笔试原卷",
       "meta": "6 题全英文 · 覆盖条件期望、鞅、线性模型与统计推断"
     },
     {
       "paperId": 5,
       "badge": "含官方解答",
       "tone": "success",
-      "title": "2022（第13届）半决赛 + 官方解答",
-      "meta": "6 题含官方 4 页标准证法 · 适合对标阅卷细节"
+      "title": "2022 第 13 届半决赛 + 官方解答",
+      "meta": "6 题含官方 4 页标准证法 · 核对阅卷证明细节"
     },
     {
-      "paperId": 10,
-      "badge": "清华总决赛",
-      "tone": "accent",
-      "title": "2025 总决赛 · 个人单项（Individual）",
-      "meta": "英文黑板口试压轴题 · 极限定理与数理统计深度综合"
+      "paperId": 29,
+      "badge": "博士研究超纲",
+      "tone": "warning",
+      "title": "博士资格考与研究前沿超纲卷 I",
+      "meta": "6 题多问深度证明 · 随机矩阵 / 大偏差 / 矩阵集中"
     },
     {
-      "paperId": 21,
-      "badge": "自动判分",
+      "paperId": 32,
+      "badge": "超纲自动判分",
       "tone": "success",
-      "title": "模块 1 概率空间与特征函数专项速测",
-      "meta": "10 题即时判分 · Borel–Cantelli / Lévy / 收敛反例"
+      "title": "博士资格考超纲客观精测 I",
+      "meta": "10 题即时判分 · 随机矩阵 / 大偏差 / Stein 逼近"
     }
   ],
   "quickResources": [
@@ -361,7 +361,14 @@ const RAW = {
     "Wilks",
     "Bayes",
     "Kalman",
-    "2026"
+    "2026",
+    "Wigner",
+    "Large Deviations",
+    "SPDE",
+    "SLE",
+    "Stein",
+    "Fano",
+    "LASSO"
   ],
   "synonymMap": {
     "clt": [
@@ -539,9 +546,11 @@ const RAW = {
     ]
   },
   "paperGroupOrder": [
-    "半决赛笔试原卷（2019–2026）",
-    "清华总决赛面试原卷（Individual / Overall / Team）",
-    "6 大模块概念公式速测（自动判分）"
+    "半决赛笔试原卷 · 2019–2026",
+    "清华总决赛面试原卷 · Individual / Overall / Team",
+    "博士资格考与研究前沿超纲卷",
+    "博士资格考超纲客观精测 · 自动判分",
+    "6 大模块概念公式速测 · 自动判分"
   ],
   "staticPaperShortcuts": [
     {
@@ -591,6 +600,38 @@ const RAW = {
     {
       "id": 12,
       "title": "2023 总决赛 · 概率与统计个人单项赛（Individual）"
+    },
+    {
+      "id": 27,
+      "title": "2021 年第十二届丘赛 · 概率统计总决赛个人单项赛（含官方解答精排）"
+    },
+    {
+      "id": 28,
+      "title": "2020 年第十一届丘赛 · 概率统计总决赛个人单项赛（原卷补全精解）"
+    },
+    {
+      "id": 29,
+      "title": "博士资格考与研究前沿超纲卷 I · 随机矩阵、大偏差与矩阵集中"
+    },
+    {
+      "id": 30,
+      "title": "博士资格考与研究前沿超纲卷 II · 随机分析、SPDE、SLE 与马尔可夫截断"
+    },
+    {
+      "id": 31,
+      "title": "博士资格考与研究前沿超纲卷 III · 极小极大下界、高维统计与信息论决策"
+    },
+    {
+      "id": 32,
+      "title": "博士资格考超纲客观精测 I · 随机矩阵、大偏差与 Stein 逼近"
+    },
+    {
+      "id": 33,
+      "title": "博士资格考超纲客观精测 II · 随机微积分、SPDE、SLE 与混合截断"
+    },
+    {
+      "id": 34,
+      "title": "博士资格考超纲客观精测 III · 极小极大信息论下界、高维稀疏与经验过程"
     }
   ],
   "pptPdfMap": {
@@ -1032,12 +1073,18 @@ export const SITE_CONFIG: SiteConfig = {
     status: RAW.examSchedule.status as 'projected' | 'official',
   },
   classifyPaperGroup(p: MockPaper) {
+    if (p.title.includes('超纲客观精测')) {
+      return '博士资格考超纲客观精测 · 自动判分';
+    }
+    if (p.title.includes('博士资格考与研究前沿') || p.title.includes('研究前沿超纲')) {
+      return '博士资格考与研究前沿超纲卷';
+    }
     if (p.title.includes('专项速测') || p.title.includes('自动判分')) {
-      return '6 大模块概念公式速测（自动判分）';
+      return '6 大模块概念公式速测 · 自动判分';
     }
     if (p.title.includes('总决赛')) {
-      return '清华总决赛面试原卷（Individual / Overall / Team）';
+      return '清华总决赛面试原卷 · Individual / Overall / Team';
     }
-    return '半决赛笔试原卷（2019–2026）';
+    return '半决赛笔试原卷 · 2019–2026';
   },
 };

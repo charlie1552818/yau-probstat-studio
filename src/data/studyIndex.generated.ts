@@ -350,6 +350,54 @@ export const STUDY_INDEX: StudyIndex = {
       "sourceBadge": "2023 半决赛 · Problem 1",
       "typeLabel": "贝叶斯非参·Dirichlet 过程",
       "searchText": "2023 半决赛第 1 题：Dirichlet 过程边际分布与示性映射封闭性 2023 半决赛 · Problem 1 贝叶斯非参·Dirichlet 过程"
+    },
+    {
+      "id": "ps-phd-ch1",
+      "chapterId": "ch1",
+      "title": "研究前沿精讲 1：Stein 方法可交换对耦合与显式 $O(n^{-1/2})$ Wasserstein 中心极限定理",
+      "sourceBadge": "博士资格考前沿精讲 · CH1",
+      "typeLabel": "Stein 逼近·可交换对与非渐近 Wasserstein CLT",
+      "searchText": "研究前沿精讲 1：Stein 方法可交换对耦合与显式 $O(n^{-1/2})$ Wasserstein 中心极限定理 博士资格考前沿精讲 · CH1 Stein 逼近·可交换对与非渐近 Wasserstein CLT"
+    },
+    {
+      "id": "ps-phd-ch2",
+      "chapterId": "ch2",
+      "title": "研究前沿精讲 2：Wigner 半圆律 Stieltjes 自洽方程与 Sanov–Varadhan 大偏差相变统一视角",
+      "sourceBadge": "博士资格考前沿精讲 · CH2",
+      "typeLabel": "随机矩阵 Stieltjes 变换·大偏差与相变机制",
+      "searchText": "研究前沿精讲 2：Wigner 半圆律 Stieltjes 自洽方程与 Sanov–Varadhan 大偏差相变统一视角 博士资格考前沿精讲 · CH2 随机矩阵 Stieltjes 变换·大偏差与相变机制"
+    },
+    {
+      "id": "ps-phd-ch3",
+      "chapterId": "ch3",
+      "title": "研究前沿精讲 3：一维随机热方程温和解时空正则性与 $\\mathrm{SLE}_\\kappa$ Bessel 过程相变机制",
+      "sourceBadge": "博士资格考前沿精讲 · CH3",
+      "typeLabel": "线性 SPDE 温和解·SLE 共形演化与 Bessel 相变",
+      "searchText": "研究前沿精讲 3：一维随机热方程温和解时空正则性与 $\\mathrm{SLE}_\\kappa$ Bessel 过程相变机制 博士资格考前沿精讲 · CH3 线性 SPDE 温和解·SLE 共形演化与 Bessel 相变"
+    },
+    {
+      "id": "ps-phd-ch4",
+      "chapterId": "ch4",
+      "title": "研究前沿精讲 4：高维均值 James–Stein 收缩支配（SURE 与超调和判据）及 LAN 卷积效率理论",
+      "sourceBadge": "博士资格考前沿精讲 · CH4",
+      "typeLabel": "James–Stein 收缩·SURE 超调和与 LAN 效率",
+      "searchText": "研究前沿精讲 4：高维均值 James–Stein 收缩支配（SURE 与超调和判据）及 LAN 卷积效率理论 博士资格考前沿精讲 · CH4 James–Stein 收缩·SURE 超调和与 LAN 效率"
+    },
+    {
+      "id": "ps-phd-ch5",
+      "chapterId": "ch5",
+      "title": "研究前沿精讲 5：Le Cam 两点法、Fano 多假设打包与 $f$-散度数据处理极小极大下界体系",
+      "sourceBadge": "博士资格考前沿精讲 · CH5",
+      "typeLabel": "极小极大信息论下界·Le Cam / Fano 与 f-散度",
+      "searchText": "研究前沿精讲 5：Le Cam 两点法、Fano 多假设打包与 $f$-散度数据处理极小极大下界体系 博士资格考前沿精讲 · CH5 极小极大信息论下界·Le Cam / Fano 与 f-散度"
+    },
+    {
+      "id": "ps-phd-ch6",
+      "chapterId": "ch6",
+      "title": "研究前沿精讲 6：高维 LASSO 受限特征值神谕不等式、高斯对数 Sobolev 集中与 Dudley 度量熵链式法",
+      "sourceBadge": "博士资格考前沿精讲 · CH6",
+      "typeLabel": "LASSO 受限特征值神谕·对数 Sobolev 与 Dudley 链式法",
+      "searchText": "研究前沿精讲 6：高维 LASSO 受限特征值神谕不等式、高斯对数 Sobolev 集中与 Dudley 度量熵链式法 博士资格考前沿精讲 · CH6 LASSO 受限特征值神谕·对数 Sobolev 与 Dudley 链式法"
     }
   ]
 };
