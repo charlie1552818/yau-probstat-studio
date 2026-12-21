@@ -68,44 +68,44 @@ const RAW = {
   },
   "examSprintTip": "冲刺建议：每套半决赛笔试严格限时 2 小时全英文独立证明与计算，总决赛阶段按「40 分钟闭卷演草 + 30 分钟英文黑板口述」演练测度条件核验、鞅停时构造、充分统计量与大样本渐近论证。",
   "eyebrowBadge": "丘成桐大学生数学竞赛 · 概率与统计方向（许宝騄奖）备考工作台",
-  "heroLead": "严格对照官方《Syllabus on Probability and Statistics》6 大模块，全本上线 96 份权威教材、12 部博士与研究级前沿专著、剑桥高阶讲义与 2010–2026 历年真题，以及 2019–2026 全 22 套真题卷与 6 套博士资格考超纲卷。",
-  "heroDetails": "汇集 96 份官方真题、经典教材与博士研究专著，总计 114.40 MB：含 Duchi 信息论统计、Rigollet–Hütter 高维统计、Tropp 矩阵集中、Livan–Novaes–Vivo 与 Erdős 随机矩阵、Werner SLE、Touchette 统计力学大偏差、Hairer 随机偏微分方程、Ross Stein 方法、Le Gall 随机树、Rassoul-Agha–Seppäläinen 与 Chatterjee 随机图大偏差等 12 部研究级专著，以及 34 套精排试卷共 198 题和 1,420 道教材习题。",
-  "heroUsageTip": "页面集成 7 张纯矢量思维导图、6 模块官方考纲蓝图、KaTeX 核心公式速查表与 96 份站内阅读资料；按 Ctrl/⌘ K 可检索全部 1,613 条教材、博士研究专著、剑桥讲义与真题正文。",
+  "heroLead": "严格对照官方《Syllabus on Probability and Statistics》6 大模块，全本上线 121 份权威教材、12 部博士研究专著、25 份剑桥 Part III 2023–2024、UW-Madison 统计系与 CU Boulder 博士资格考原卷，以及 2019–2026 全 22 套真题与引理拆解专卷。",
+  "heroDetails": "汇集 121 份官方真题、名校博资考原卷与博士研究专著，总计 124.14 MB：含 25 份剑桥 Part III 概率/统计/SLE/集中不等式/因果/信息论、UW-Madison 统计与 CU Boulder 博资考原卷、12 部研究级专著，以及 41 套精排试卷共 262 题（含 120 道自动判分与 40 道大题引理拆解小题）和 1,420 道教材习题。",
+  "heroUsageTip": "页面集成 7 张纯矢量思维导图、6 模块官方考纲蓝图、KaTeX 核心公式速查表与 121 份站内阅读资料；按 Ctrl/⌘ K 可检索全部 1,696 条教材、博士专著与名校博资考正文。",
   "printHeaderTitle": "丘成桐大学生数学竞赛 · 概率与统计 6 大模块核心公式速查纸（A4 双栏打印版）",
   "printHeaderSub": "Probability Foundations · Limit Theorems & Concentration · Martingales & BM · Point Estimation & Fisher Info · Hypothesis Testing & Linear Models · Bayesian & Filtering · 丘赛概率统计工作台",
-  "kpiQuizVal": "198",
-  "kpiQuizLabel": "题库总题 · 90 自动判分",
+  "kpiQuizVal": "262",
+  "kpiQuizLabel": "题库总题 · 120 自动判分",
   "moduleBadges": {
     "knowledge": "18 卡 · 6 模块",
     "problems": "18 道精讲 · 含 6 博士旗舰",
-    "mockbank": "34 卷 · 198 题",
-    "reader": "1,613 单元"
+    "mockbank": "41 卷 · 262 题",
+    "reader": "1,696 单元"
   },
   "moduleDescs": {
     "knowledge": "官方 6 模块双语考纲提炼、Durrett / Vershynin / LPW / Gelman 页码锚点与旁批注",
     "problems": "2019–2026 真题大题 12 道与博士资格考研究前沿旗舰精讲 6 道，配分步证明与口试要点",
-    "mockbank": "2019–2026 全 22 套真题、6 套博士研究超纲卷共 48 题，另含 8 部教材习题 1,420 题",
-    "reader": "检索历年真题、Durrett 5e、Vershynin 2e、LPW、Gelman BDA3、12 部博士研究专著与剑桥讲义"
+    "mockbank": "丘赛 22 套真题 · 剑桥/CU 博资考 24 题 · 引理拆解 40 题 · 教材习题 1,420 题",
+    "reader": "检索历年真题、Durrett 5e、Vershynin 2e、LPW、12 部博士专著与 25 份剑桥/UW-Madison/CU 考卷"
   },
   "navTooltips": {
-    "framework": "7 张矢量导图、6 模块蓝图与 96 份教材、博士专著、剑桥讲义和历年真题资料中心",
+    "framework": "7 张矢量导图、6 模块蓝图与 121 份教材、博士专著、名校博资考和历年真题资料中心",
     "knowledge": "18 张 6 大模块中英考纲精读卡与批注打卡",
     "problems": "18 道 2019–2026 真题与博士研究前沿旗舰大题精讲",
-    "mockbank": "34 套卷共 198 题，含 48 道博士研究级超纲题，另含 1,420 道经典教材习题",
-    "reader": "跨 1,613 条经典教材、12 部博士研究专著、剑桥讲义与历年真题全文检索"
+    "mockbank": "41 套卷共 262 题，含 24 道名校博资考真题与 40 道核心引理拆解题",
+    "reader": "跨 1,696 条经典教材、博士专著、名校博资考与历年真题全文检索"
   },
   "problemsPageSub": "精选 18 道代表性大题，含 2019–2026 丘赛概率与统计半决赛及清华总决赛真题 12 道，以及对标博士资格考与研究前沿的旗舰精讲 6 道，每模块各 3 道，配双语审题、KaTeX 证明、博士专著页码与 30 分钟英文口试要点。",
-  "readerPageSub": "跨 8 部核心经典教材正文 740 节、官方大纲与剑桥 Part IB–III 深度讲义 441 页、历年官方真题与 12 部博士研究专著 432 页全文检索。",
+  "readerPageSub": "跨 8 部核心经典教材正文 740 节、官方大纲与剑桥 Part IB–III 深度讲义 441 页、历年真题、博士专著与 25 份名校博资考原卷 515 页全文检索。",
   "readerUsageTip": "支持中英双语概率统计术语与常见缩写互搜（clt 对应中心极限定理/characteristic function、ost 对应可选停时/martingale、umvue 对应最小方差无偏/rao-blackwell、mle 对应极大似然/fisher information、np 对应 neyman-pearson/glrt、kalman 对应卡尔曼滤波）；按 Ctrl/⌘ K 全局直达。",
   "problemSearchPlaceholder": "搜真题（特征函数、鞅停时、混合时间、UMVUE、Neyman-Pearson、Kalman、2026）…",
   "readerSearchPlaceholder": "输入中英文概率统计概念或书名（如 Borel-Cantelli、Lindeberg、Doob、Fisher information、Durrett、Vershynin、2026）…",
-  "paletteCorpusHint": "跨 1,613 条提取正文 · Durrett 5e · Vershynin 2e · LPW · Gelman BDA3 · 12 部博士研究专著 · 剑桥讲义",
+  "paletteCorpusHint": "跨 1,696 条提取正文 · Durrett 5e · Vershynin 2e · LPW · Gelman BDA3 · 12 部博士专著 · 25 份剑桥/UW-Madison/CU 博资考",
   "readerTabLabels": {
     "textbook": "8 部经典概率统计教材正文",
     "ppt": "官方大纲与剑桥 8 册深度讲义",
     "notesPdf": "官方历年真题与标准解答"
   },
-  "materialsSub": "收录 96 份资料共 114.40 MB，含 12 部博士与研究级前沿专著、8 部权威教材全本、剑桥 Part IB–III 8 册讲义与 2010–2026 历年笔试及总决赛真题，均支持站内翻页与下载。",
+  "materialsSub": "收录 121 份资料共 124.14 MB，含 25 份剑桥 Part III/UW-Madison 统计/CU Boulder 博资考原卷、12 部博士与研究级前沿专著、经典教材与 2010–2026 历年真题，均支持站内翻页与下载。",
   "cheatSheetTitle": "丘赛概率与统计 6 大模块核心定理、公式与参考书对照表",
   "cheatSheetSub": "汇总官方大纲 6 大模块、站内全本权威教材、关键定理不等式与考场自检要点（支持 A4 双栏打印）。",
   "mindMaps": [
@@ -168,11 +168,18 @@ const RAW = {
       "meta": "6 题全英文 · 覆盖条件期望、鞅、线性模型与统计推断"
     },
     {
-      "paperId": 5,
-      "badge": "含官方解答",
+      "paperId": 35,
+      "badge": "名校博资考",
+      "tone": "accent",
+      "title": "剑桥 Part III 概率与随机分析真题卷 · 2024",
+      "meta": "6 题原卷精解 · 高等概率 / 随机微积分 / SLE / 集中不等式"
+    },
+    {
+      "paperId": 39,
+      "badge": "引理拆解单选",
       "tone": "success",
-      "title": "2022 第 13 届半决赛 + 官方解答",
-      "meta": "6 题含官方 4 页标准证法 · 核对阅卷证明细节"
+      "title": "大题核心引理与步骤拆解 · 客观精练 I",
+      "meta": "15 题即时判分 · 一键直达所属压轴大题"
     },
     {
       "paperId": 29,
@@ -180,13 +187,6 @@ const RAW = {
       "tone": "warning",
       "title": "博士资格考与研究前沿超纲卷 I",
       "meta": "6 题多问深度证明 · 随机矩阵 / 大偏差 / 矩阵集中"
-    },
-    {
-      "paperId": 32,
-      "badge": "超纲自动判分",
-      "tone": "success",
-      "title": "博士资格考超纲客观精测 I",
-      "meta": "10 题即时判分 · 随机矩阵 / 大偏差 / Stein 逼近"
     }
   ],
   "quickResources": [
@@ -368,7 +368,14 @@ const RAW = {
     "SLE",
     "Stein",
     "Fano",
-    "LASSO"
+    "LASSO",
+    "Cambridge Part III",
+    "UW-Madison Stat",
+    "CU Boulder Prelim",
+    "Novikov",
+    "Girsanov",
+    "Graphical Lasso",
+    "Assouad"
   ],
   "synonymMap": {
     "clt": [
@@ -548,6 +555,8 @@ const RAW = {
   "paperGroupOrder": [
     "半决赛笔试原卷 · 2019–2026",
     "清华总决赛面试原卷 · Individual / Overall / Team",
+    "名校博士资格考与 Part III 真题卷",
+    "大题核心引理与关键步骤拆解 · 客观与短证",
     "博士资格考与研究前沿超纲卷",
     "博士资格考超纲客观精测 · 自动判分",
     "6 大模块概念公式速测 · 自动判分"
@@ -632,6 +641,50 @@ const RAW = {
     {
       "id": 34,
       "title": "博士资格考超纲客观精测 III · 极小极大信息论下界、高维稀疏与经验过程"
+    },
+    {
+      "id": 23,
+      "title": "模块 3 专项速测 · 鞅、马尔可夫链、泊松过程与布朗运动（10题自动判分）"
+    },
+    {
+      "id": 24,
+      "title": "模块 4 专项速测 · 抽样分布、点估计、充分统计量与 Fisher 信息（10题自动判分）"
+    },
+    {
+      "id": 25,
+      "title": "模块 5 专项速测 · 假设检验、Neyman-Pearson 引理与线性模型（10题自动判分）"
+    },
+    {
+      "id": 26,
+      "title": "模块 6 专项速测 · 贝叶斯推断、决策论、大样本渐近与随机滤波（10题自动判分）"
+    },
+    {
+      "id": 35,
+      "title": "剑桥 Part III 概率与随机分析真题卷 · 2024（原卷精解）"
+    },
+    {
+      "id": 36,
+      "title": "剑桥 Part III 现代统计与信息论真题卷 · 2024（原卷精解）"
+    },
+    {
+      "id": 37,
+      "title": "CU Boulder 概率与统计博士初试真题卷 · 2024–2025（原卷精解）"
+    },
+    {
+      "id": 38,
+      "title": "剑桥 Part III 2023 高等概率/贝叶斯 & CU Boulder 2023 精选真题卷（原卷精解）"
+    },
+    {
+      "id": 39,
+      "title": "大题核心引理与关键步骤拆解 · 客观精练 I（15 题自动判分）"
+    },
+    {
+      "id": 40,
+      "title": "大题核心引理与关键步骤拆解 · 客观精练 II（15 题自动判分）"
+    },
+    {
+      "id": 41,
+      "title": "大题核心引理独立证明专练（10 题短证拆解）"
     }
   ],
   "pptPdfMap": {
@@ -1073,6 +1126,12 @@ export const SITE_CONFIG: SiteConfig = {
     status: RAW.examSchedule.status as 'projected' | 'official',
   },
   classifyPaperGroup(p: MockPaper) {
+    if (p.title.includes('大题核心引理') || p.title.includes('引理独立证明') || p.title.includes('步骤拆解')) {
+      return '大题核心引理与关键步骤拆解 · 客观与短证';
+    }
+    if (/(MIT|剑桥 Part III|UC 伯克利|哈佛数学系|CU Boulder|UIowa)/.test(p.title)) {
+      return '名校博士资格考与 Part III 真题卷';
+    }
     if (p.title.includes('超纲客观精测')) {
       return '博士资格考超纲客观精测 · 自动判分';
     }
