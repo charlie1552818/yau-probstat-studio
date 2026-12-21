@@ -244,7 +244,7 @@ function PsCltConvLab({ onJumpToExam }: LabWidgetProps) {
   return (
     <LabShell
       labId="ps-clt-conv"
-      title="特征函数、中心极限定理与重尾 Cauchy 反例探针"
+      title="特征函数、中心极限定理与重尾 Cauchy 反例实验台"
       subtitle="同步观察标准化和 $Z_n = (S_n - n\\mu)/(\\sigma\\sqrt{n})$ 的密度函数与特征函数模 $|\\varphi_{Z_n}(t)|$ 随样本量 $n$ 的演化"
       moduleTag="模块 1 · 概率基础与特征函数"
       prediction={{

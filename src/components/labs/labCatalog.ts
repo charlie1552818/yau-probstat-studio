@@ -16,7 +16,7 @@ export const LAB_CATALOG: LabMeta[] = [
     part: 1,
     moduleId: 'ch1',
     moduleLabel: '模块 1 · 概率基础与特征函数',
-    title: '特征函数、中心极限定理与重尾 Cauchy 反例探针',
+    title: '特征函数、中心极限定理与重尾 Cauchy 反例实验台',
     summary: '切换 Bernoulli / Exponential / Uniform / Cauchy 分布并拖动样本量 n，实时对比标准和密度与特征函数 |φ(t/√n)|ⁿ 向高斯包络 e^(−t²/2) 的收敛或崩溃。',
     misconception: '误以为任意 i.i.d. 样本均值都满足中心极限定理，忽略 Cauchy 重尾（α=1）无方差导致样本均值分布完全不收缩',
     examProblemId: 'ps-p-1',
