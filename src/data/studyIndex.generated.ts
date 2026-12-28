@@ -163,7 +163,7 @@ export const STUDY_INDEX: StudyIndex = {
       "title": "离散/连续鞅构造、可选停时定理（OST）与一致可积鞅收敛",
       "syllabusTag": "Module 3 · 鞅论与可选停时 OST",
       "anchorCount": 1,
-      "searchText": "离散/连续鞅构造、可选停时定理（OST）与一致可积鞅收敛 Module 3 · 鞅论与可选停时 OST 三大经典鞅模板：线性鞅 $S_n-n\\mu$、二次/四次多项式鞅（$B_t^2-t,\\; B_t^4-6tB_t^2+3t^2$）与指数 Wald 鞅 $e^{\\theta S_n}/M_X(\\theta)^n$ 或 $(q/p)^{S_n}$（2020 P3） 可选停时定理严密落地流程：对任意无界停时 $\\tau$ 先取有界停时 $\\tau\\wedge n$ 写 $\\mathbb{E}[M_{\\tau\\wedg"
+      "searchText": "离散/连续鞅构造、可选停时定理（OST）与一致可积鞅收敛 Module 3 · 鞅论与可选停时 OST 三大经典鞅模板：线性鞅 $S_n-n\\mu$、二次/四次多项式鞅（$B_t^2-t,\\; B_t^4-6tB_t^2+3t^2$）与指数 Wald 鞅 $e^{\\theta S_n}/M_X(\\theta)^n$ 或 $(q/p)^{S_n}$（2020 P3） 可选停时定理严密验证步骤：对任意无界停时 $\\tau$ 先取有界停时 $\\tau\\wedge n$ 写 $\\mathbb{E}[M_{\\tau\\wedg"
     },
     {
       "id": "kc-ch3-2",

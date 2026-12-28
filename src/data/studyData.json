@@ -115,7 +115,7 @@
         "ps-p-1",
         "ps-p-2"
       ],
-      "diagramType": "ps-clt-conv"
+      "diagramType": "ps-copula-tail"
     },
     {
       "id": "kc-ch1-2",
@@ -286,7 +286,7 @@
         "ps-p-3",
         "ps-p-4"
       ],
-      "diagramType": "ps-concentration"
+      "diagramType": "ps-ldp-cramer"
     },
     {
       "id": "kc-ch2-3",
@@ -347,7 +347,7 @@
         "source": "cambridge-part3-advanced-probability.pdf",
         "points": [
           "三大经典鞅模板：线性鞅 $S_n-n\\mu$、二次/四次多项式鞅（$B_t^2-t,\\; B_t^4-6tB_t^2+3t^2$）与指数 Wald 鞅 $e^{\\theta S_n}/M_X(\\theta)^n$ 或 $(q/p)^{S_n}$（2020 P3）",
-          "可选停时定理严密落地流程：对任意无界停时 $\\tau$ 先取有界停时 $\\tau\\wedge n$ 写 $\\mathbb{E}[M_{\\tau\\wedge n}]=\\mathbb{E}[M_0]$，再用有界/控制/单调收敛令 $n\\to\\infty$",
+          "可选停时定理严密验证步骤：对任意无界停时 $\\tau$ 先取有界停时 $\\tau\\wedge n$ 写 $\\mathbb{E}[M_{\\tau\\wedge n}]=\\mathbb{E}[M_0]$，再用有界/控制/单调收敛令 $n\\to\\infty$",
           "Lévy 向上定理（2024 Finals Ind P3）：任何可积 $X$ 生成的闭鞅 $M_n=\\mathbb{E}[X|\\mathcal{F}_n]$ 自动一致可积，且 $M_n\\to\\mathbb{E}[X|\\mathcal{F}_\\infty]$ 同时在 a.s. 与 $L^1$ 成立"
         ],
         "diffNote": "2026 Written P4 求 $\\mathbb{E}[\\tau_a^2]=\\frac{5}{3}a^4$ 与 2024 Written P1 多人博弈期望步数，都是利用二次/四次鞅 + OST 秒杀！"
@@ -371,7 +371,7 @@
       "linkedProblems": [
         "ps-p-5"
       ],
-      "diagramType": "ps-markov-bm"
+      "diagramType": "ps-martingale-ost"
     },
     {
       "id": "kc-ch3-2",
@@ -541,7 +541,7 @@
         "ps-p-7",
         "ps-p-8"
       ],
-      "diagramType": "ps-cr-mle"
+      "diagramType": "ps-james-stein-shrink"
     },
     {
       "id": "kc-ch4-3",
@@ -648,7 +648,7 @@
       "linkedProblems": [
         "ps-p-10"
       ],
-      "diagramType": "ps-np-power"
+      "diagramType": "ps-glrt-wilks"
     },
     {
       "id": "kc-ch5-3",
@@ -684,7 +684,7 @@
         "ps-p-9",
         "ps-phd-ch5"
       ],
-      "diagramType": "ps-np-power"
+      "diagramType": "ps-glrt-wilks"
     },
     {
       "id": "kc-ch6-1",
@@ -820,7 +820,7 @@
         "ps-p-12",
         "ps-phd-ch6"
       ],
-      "diagramType": "ps-bayes-kalman"
+      "diagramType": "ps-mcmc-metropolis"
     }
   ],
   "problems": [
@@ -944,7 +944,7 @@
       "type": "comprehensive",
       "typeLabel": "特征函数·Bernstein 正态刻画",
       "pptRef": "cambridge-part2-probability-and-measure.pdf",
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "title": "2026 半决赛第 6 题：独立变量和差独立必正态（Bernstein 定理）",
       "stem": "设 $\\xi$ 与 $\\eta$ 是相互独立的随机变量。若和 $S = \\xi + \\eta$ 与差 $D = \\xi - \\eta$ 也相互独立，证明 $\\xi$ 与 $\\eta$ 必服从正态分布（含退化情形）。",
       "triggers": [
@@ -1108,7 +1108,7 @@
           "locationLabel": "CH2 凸性割线与次高斯界",
           "corpusId": "tb-0663",
           "searchPrefix": "2 Concentration of Sums of Independent Random Va",
-          "note": "有界零均值变量在端点处凸组合放缩 $\\to \\cosh M \\le e^{M^2/2}$ 直接打通 Hoeffding 不等式！"
+          "note": "有界零均值变量在端点处凸组合放缩 $\\to \\cosh M \\le e^{M^2/2}$ 直接导出 Hoeffding 不等式！"
         }
       ],
       "examReadyAnswer": "记 $M=\\|X\\|_\\infty$。将 $x\\in[-M,M]$ 写成 $\\frac{1+x/M}{2}M + \\frac{1-x/M}{2}(-M)$，由 $e^x$ 凸性得 $e^X \\le \\cosh M + \\frac{\\sinh M}{M}X$ a.s.，两边取期望并代入 $\\mathbb{E}[X]=0$ 立得 $\\mathbb{E}[e^X]\\le\\cosh\\|X\\|_\\infty$。",
@@ -1251,7 +1251,7 @@
       "type": "calculation",
       "typeLabel": "布朗运动·鞅与首出时高阶矩",
       "pptRef": "cambridge-part3-stochastic-calc-lent.pdf",
-      "diagramType": "ps-markov-bm",
+      "diagramType": "ps-martingale-ost",
       "title": "2026 半决赛第 4 题：标准布朗运动区间 (−a, a) 首出时 τ_a 的二阶矩",
       "stem": "设 $\\{B_t, t \\ge 0\\}$ 为标准布朗运动（$B_0 = 0$）。对 $a > 0$，定义其首次离开区间 $(-a, a)$ 的停时：$$\\tau_a = \\inf\\{t \\ge 0 : |B_t| = a\\}.$$计算 $\\mathbb{E}[\\tau_a^2]$。",
       "triggers": [
@@ -1289,10 +1289,10 @@
         },
         {
           "kind": "derivation",
-          "title": "Step 3 · 方法二（Itô 四次多项式鞅 $M_t^{(4)} = B_t^4 - 6tB_t^2 + 3t^2$ 交叉核验）",
+          "title": "Step 3 · 方法二（Itô 四次多项式鞅 $M_t^{(4)} = B_t^4 - 6tB_t^2 + 3t^2$ 交叉验证）",
           "citations": [],
           "teacherWalkthrough": "由 Itô 公式验证 $(\\partial_t + \\frac{1}{2}\\partial_{xx})(x^4 - 6tx^2 + 3t^2) = (-6x^2 + 6t) + \\frac{1}{2}(12x^2 - 12t) \\equiv 0$，故 $M_t^{(4)} = B_t^4 - 6tB_t^2 + 3t^2$ 为连续鞅。对截断停时 $\\tau_a\\wedge n$ 有：$$3\\mathbb{E}[(\\tau_a\\wedge n)^2] = 6\\mathbb{E}[(\\tau_a\\wedge n)B_{\\tau_a\\wedge n}^2] - \\mathbb{E}[B_{\\tau_a\\wedge n}^4] \\le 6a^2\\mathbb{E}[\\tau_a\\wedge n] \\le 6a^4$$故由单调收敛先得 $\\mathbb{E}[\\tau_a^2] \\le 2a^4 < \\infty$!从而 $|M_{\\tau_a\\wedge n}^{(4)}| \\le a^4 + 6a^2\\tau_a + 3\\tau_a^2 \\in L^1$，应用控制收敛定理令 $n\\to\\infty$ 得：$$a^4 - 6a^2\\mathbb{E}[\\tau_a] + 3\\mathbb{E}[\\tau_a^2] = 0 \\implies 3\\mathbb{E}[\\tau_a^2] = 6a^4 - a^4 = 5a^4 \\implies \\mathbb{E}[\\tau_a^2] = \\frac{5}{3}a^4.$$",
-          "marginNote": "考场写方法二时切记先用 $3\\mathbb{E}[(\\tau_a\\wedge n)^2]\\le 6a^2\\mathbb{E}[\\tau_a\\wedge n]$ 证 $\\mathbb{E}[\\tau_a^2]<\\infty$，再套控制收敛，逻辑 100% 闭环！"
+          "marginNote": "考场写方法二时切记先用 $3\\mathbb{E}[(\\tau_a\\wedge n)^2]\\le 6a^2\\mathbb{E}[\\tau_a\\wedge n]$ 证 $\\mathbb{E}[\\tau_a^2]<\\infty$，再套控制收敛，论证严密完整！"
         }
       ],
       "annotationBundle": [
@@ -1389,7 +1389,7 @@
           "title": "Step 3 · 导出几何混合率 $2\\lambda^n$ 与唯一性",
           "citations": [],
           "teacherWalkthrough": "取 $\\nu = \\pi$，因 $\\pi P^n = \\pi$，由 (a) 迭代 $n$ 次立即得到：$$\\sum_{y\\in S}|\\mathbb{P}_\\mu(X_n=y) - \\pi(y)| = \\|\\mu P^n - \\pi P^n\\|_{\\ell^1} \\le \\lambda^n \\|\\mu - \\pi\\|_{\\ell^1} \\le 2\\lambda^n.$$若 $\\tilde\\pi$ 是另一平稳分布，取 $\\mu=\\tilde\\pi$ 则 $\\|\\tilde\\pi - \\pi\\|_{\\ell^1} = \\|\\tilde\\pi P^n - \\pi P^n\\|_{\\ell^1} \\le 2\\lambda^n \\to 0$，故 $\\tilde\\pi = \\pi$ 唯一。",
-          "marginNote": "注意 $\\|\\mu-\\pi\\|_{\\text{TV}} = \\frac{1}{2}\\|\\mu-\\pi\\|_{\\ell^1} \\le \\lambda^n$，系数 $2$ 正源于题面写成 $\\ell^1$ 和而非 TV 距离！"
+          "marginNote": "注意 $\\|\\mu-\\pi\\|_{\\text{TV}} = \\frac{1}{2}\\|\\mu-\\pi\\|_{\\ell^1} \\le \\lambda^n$，系数 $2$ 正源于题面写成 $\\ell^1$ 和而不是 TV 距离！"
         }
       ],
       "annotationBundle": [
@@ -1542,7 +1542,7 @@
       "type": "comprehensive",
       "typeLabel": "点估计·停时完备性与 UMVUE",
       "pptRef": "cambridge-part1b-statistics-lent.pdf",
-      "diagramType": "ps-cr-mle",
+      "diagramType": "ps-james-stein-shrink",
       "title": "2023 半决赛第 5 题：序贯停时博弈统计量完备性判定与 θ 的 UMVUE",
       "stem": "四位统计学家 I、II、III、IV 进行一系列独立博弈，每局胜率分别为 $(1-\\theta)/2,\\; (1-\\theta)/2,\\; \\theta/2,\\; \\theta/2$（$0<\\theta<1$），每局必有唯一胜者。固定整数 $r\\ge 2$，停止规则为以下任一事件首次发生即终止：(1) I 与 II 合计胜 $r$ 局；(2) III 与 IV 合计胜 $r+1$ 局。停时记四人胜局数为 $X_1,X_2,X_3,X_4$。(a) 证明或反驳统计量 $T=(X_1+X_2, X_3+X_4)$ 是完备的；(b) 求 $\\theta$ 的一致最小方差无偏估计（UMVUE）。",
       "triggers": [
@@ -1639,7 +1639,7 @@
       "type": "calculation",
       "typeLabel": "线性模型·FWL 投影定理",
       "pptRef": "cambridge-part1b-statistics-lent.pdf",
-      "diagramType": "ps-np-power",
+      "diagramType": "ps-glrt-wilks",
       "title": "2026 半决赛第 2 题：分块线性回归 Frisch–Waugh–Lovell（FWL）残差投影定理",
       "stem": "考虑分块线性回归模型 $Y = X_1\\beta_1 + X_2\\beta_2 + \\varepsilon$，其中 $Y\\in\\mathbb{R}^n$，$X_1\\in\\mathbb{R}^{n\\times k_1}$，$X_2\\in\\mathbb{R}^{n\\times k_2}$，且 $[X_1\\; X_2]$ 满列秩。定义零化投影矩阵 $M_1 = I_n - X_1(X_1^\\top X_1)^{-1}X_1^\\top$。证明：对全模型 $[X_1\\; X_2]$ 做普通最小二乘（OLS）得到的估计 $\\hat\\beta_2$，与先残差化再将 $M_1 Y$ 对 $M_1 X_2$ 做 OLS 得到的估计完全相同。",
       "triggers": [
@@ -1663,7 +1663,7 @@
       "steps": [
         {
           "kind": "derivation",
-          "title": "Step 1 · 核验 $M_1$ 对称幂等性质与 $M_1 X_2$ 满列秩",
+          "title": "Step 1 · 验证 $M_1$ 对称幂等性质与 $M_1 X_2$ 满列秩",
           "citations": [],
           "teacherWalkthrough": "首先确认 $M_1 = I_n - X_1(X_1^\\top X_1)^{-1}X_1^\\top$ 满足 $M_1^\\top = M_1$、$M_1^2 = M_1$ 且 $M_1 X_1 = 0$。其次必须验证 $M_1 X_2$ 满列秩（确保 $(X_2^\\top M_1 X_2)^{-1}$ 存在！）：若 $M_1 X_2 v = 0$，则 $X_2 v = X_1(X_1^\\top X_1)^{-1}X_1^\\top X_2 v = X_1 w$，即 $X_1(-w) + X_2 v = 0$；由 $[X_1\\; X_2]$ 满列秩立得 $v = 0$，故 $M_1 X_2$ 满列秩且 $X_2^\\top M_1 X_2 = (M_1 X_2)^\\top (M_1 X_2)$ 严格正定可逆！",
           "marginNote": "证明 $(X_2^\\top M_1 X_2)$ 可逆是很多同学漏掉的严谨采分点，仅需 2 行！"
@@ -2081,7 +2081,7 @@
         },
         {
           "kind": "derivation",
-          "title": "Step 3 · 单坐标重抽样耦合落地 $O(n^{-1/2})$ 非渐近速率",
+          "title": "Step 3 · 单坐标重抽样耦合确立 $O(n^{-1/2})$ 非渐近速率",
           "citations": [],
           "teacherWalkthrough": "对标准化独立和 $W = \\frac{1}{\\sqrt{n}}\\sum_{i=1}^n X_i$，独立均匀抽取坐标 $I \\in \\{1, \\dots, n\\}$ 并用独立副本 $X_I'$ 替换 $X_I$，令 $W' = W + \\frac{X_I' - X_I}{\\sqrt{n}}$。此时 $D = \\frac{X_I' - X_I}{\\sqrt{n}}$，条件于全样本 $X$ 得 $\\mathbb{E}[D \\mid X] = -\\frac{1}{n} W$，故 $\\lambda = \\frac{1}{n}$；条件平方增量为 $\\frac{1}{2\\lambda}\\mathbb{E}[D^2 \\mid X] = \\frac{1}{2} + \\frac{1}{2n}\\sum_{i=1}^n X_i^2$，其与 $1$ 之差的 $L^1$ 范数由方差根控为 $\\frac{\\sqrt{\\mathbb{E}[X_1^4] - 1}}{2\\sqrt{n}}$；三阶绝对项满足 $\\frac{1}{2\\lambda}\\mathbb{E}[|D|^3] = \\frac{\\mathbb{E}[|X_1' - X_1|^3]}{2\\sqrt{n}} \\le \\frac{4\\mathbb{E}[|X_1|^3]}{\\sqrt{n}}$。合并两项直接获得显式无渐近常数的 $O(n^{-1/2})$ Wasserstein 中心极限定理上界。",
           "marginNote": "把 $d_W$ 转为 Kolmogorov 距离 $d_K$ 只需平滑指示函数，一般损失开方；若用 Stein 指示函数正则界或零偏倚耦合则可直接保住 $O(n^{-1/2})$。"
@@ -2140,7 +2140,7 @@
       "type": "comprehensive",
       "typeLabel": "随机矩阵 Stieltjes 变换·大偏差与相变机制",
       "pptRef": "cambridge-norris-prob-measure.pdf",
-      "diagramType": "ps-concentration",
+      "diagramType": "ps-ldp-cramer",
       "title": "研究前沿精讲 2：Wigner 半圆律 Stieltjes 自洽方程与 Sanov–Varadhan 大偏差相变统一视角",
       "stem": "在高维概率与统计物理中，经验谱测度与宏观序参量的极限分布共同服从预解式自洽与大偏差变分原理。(a) 对标准对称 Wigner 矩阵 $H_N = W_N/\\sqrt{N}$，由 Schur 补公式与二次型集中推导极限 Stieltjes 变换满足 $m(z)^2 + z m(z) + 1 = 0$，并通过 Stieltjes–Perron 反演得到 Wigner 半圆律 $\\rho_{\\mathrm{sc}}(x) = \\frac{1}{2\\pi}\\sqrt{(4 - x^2)_+}$；(b) 从 GOE 联合特征值密度写出 Dyson 库仑气体能量泛函 $\\mathcal{E}[\\mu]$，说明半圆律作为唯一平衡测度的大偏差变分本质；(c) 对比 Curie–Weiss 铁磁模型在 Varadhan 积分引理下的倾斜速率函数 $I_{\\beta,0}(m) = I_0(m) - \\frac{\\beta}{2}m^2 + \\psi(\\beta,0)$，阐明临界逆温 $\\beta_c = 1$ 处从高斯 $\\sqrt{N}$ 涨落跃迁到 $N^{1/4}$ 四次非高斯涨落的机理。",
       "triggers": [
@@ -2366,7 +2366,7 @@
       "type": "comprehensive",
       "typeLabel": "James–Stein 收缩·SURE 超调和与 LAN 效率",
       "pptRef": "cambridge-nickl-principles-of-statistics.pdf",
-      "diagramType": "ps-cr-mle",
+      "diagramType": "ps-james-stein-shrink",
       "title": "研究前沿精讲 4：高维均值 James–Stein 收缩支配（SURE 与超调和判据）及 LAN 卷积效率理论",
       "stem": "经典有限样本 UMVUE 与 Cramér–Rao 理论在高维与局部渐近语境下面临两项根本重构：(a) 对 $X \\sim N_d(\\theta, I_d)$ 下的估计量 $\\hat{\\theta}_g(X) = X + g(X)$，用多维 Stein 分部积分推导无偏风险估计（SURE），证明当 $d \\ge 3$ 时 James–Stein 估计量满足精确风险 $R(\\theta, \\hat{\\theta}_{\\mathrm{JS}}) = d - (d-2)^2\\mathbb{E}_\\theta[\\|X\\|_2^{-2}] < d$，并在 $\\theta = 0$ 处将风险从 $d$ 压降至常数 $2$；(b) 对广义 Bayes 型收缩 $\\hat{\\theta}_m(X) = X + \\nabla\\ln m(X)$ 验证超调和判据 $R(\\theta, \\hat{\\theta}_m) - d = 4\\mathbb{E}_\\theta[\\Delta(\\sqrt{m(X)})/\\sqrt{m(X)}]$；(c) 在正则参数模型中由均方可微（DQM）建立局部渐近正态性（LAN），并用特征函数解析延拓证明 Hájek–Le Cam 卷积定理，解释 Hodges 超有效估计量因违背正则性而局部极大风险发散的本质。",
       "triggers": [
@@ -2592,7 +2592,7 @@
       "type": "comprehensive",
       "typeLabel": "LASSO 受限特征值神谕·对数 Sobolev 与 Dudley 链式法",
       "pptRef": "cambridge-part3-modern-statistical-methods.pdf",
-      "diagramType": "ps-bayes-kalman",
+      "diagramType": "ps-mcmc-metropolis",
       "title": "研究前沿精讲 6：高维 LASSO 受限特征值神谕不等式、高斯对数 Sobolev 集中与 Dudley 度量熵链式法",
       "stem": "高维统计分析的两大核心引擎分别是带结构正则化的凸优化误差几何分析，以及高维随机过程上确界的集中与链式界。(a) 在 $p \\gg n$ 的 $s$-稀疏线性回归中，利用 LASSO 基本最优性不等式与 $\\ell_1$ 范数支集可分解性，证明在高概率噪声事件 $\\frac{1}{n}\\|X^\\top\\varepsilon\\|_\\infty \\le \\lambda/2$ 下误差向量落入受限锥 $\\mathcal{C}(S; 3)$，并在受限特征值条件 $\\operatorname{RE}(S, 3; \\kappa)$ 下推导预测、$\\ell_2$ 与 $\\ell_1$ 快速神谕不等式；(b) 从高斯对数 Sobolev 不等式出发，经 Herbst 微分不等式严格证明 $1$-Lipschitz 函数的无维数高斯集中界 $\\exp(-t^2/2)$；(c) 通过多尺度二进网望远镜展开证明 Dudley 链式积分不等式，并推导出 VC 维数为 $v$ 的经验过程速率 $\\sqrt{v/n}$。",
       "triggers": [

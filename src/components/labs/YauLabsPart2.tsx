@@ -678,7 +678,7 @@ function PsBayesKalmanLab({ onJumpToExam }: LabWidgetProps) {
           '在共轭正态模型 $\\theta\\sim N(\\mu_0,\\tau_0^2)$、$X_i|\\theta\\sim N(\\theta,\\sigma^2)$（以及一维 Kalman 滤波中），当观测噪声方差 $\\sigma^2$（或 $R$）变得极大时，数据权重 $w_n$ 与 Kalman 增益 $K_t$ 趋向何值？',
         options: [
           '趋向 $1$，估计量完全信任含噪观测值',
-          '趋向 $0$，后验均值退守先验均值 $\\mu_0$，Kalman 滤波依赖状态动力学预测而非噪声观测',
+          '趋向 $0$，后验均值退守先验均值 $\\mu_0$，Kalman 滤波依赖状态动力学预测而不是噪声观测',
           '保持恒定 $0.5$，先验与观测永远等权平均',
           '可能变为负数，导致后验反向偏移',
         ],
@@ -914,8 +914,931 @@ function PsBayesKalmanLab({ onJumpToExam }: LabWidgetProps) {
   );
 }
 
+// ============================================================================
+// Shared special functions & deterministic PRNG for Labs 4b–6b
+// ============================================================================
+
+function logGamma2(z: number): number {
+  const cof = [
+    76.18009172947146,
+    -86.50532032941677,
+    24.01409824083091,
+    -1.231739572450155,
+    0.001208650973866179,
+    -0.000005395239384953,
+  ];
+  let x = z;
+  let y = z;
+  let tmp = x + 5.5;
+  tmp -= (x + 0.5) * Math.log(tmp);
+  let ser = 1.000000000190015;
+  for (let j = 0; j < 6; j++) {
+    y += 1;
+    ser += cof[j] / y;
+  }
+  return -tmp + Math.log((2.5066282746310005 * ser) / x);
+}
+
+function gammaP(a: number, x: number): number {
+  if (x <= 0) return 0;
+  const gln = logGamma2(a);
+  if (x < a + 1) {
+    let ap = a;
+    let sum = 1 / a;
+    let del = sum;
+    for (let n = 1; n <= 120; n++) {
+      ap += 1;
+      del *= x / ap;
+      sum += del;
+      if (Math.abs(del) < Math.abs(sum) * 1e-10) break;
+    }
+    return clamp(sum * Math.exp(-x + a * Math.log(x) - gln), 0, 1);
+  }
+  let b = x + 1 - a;
+  let c = 1 / 1e-30;
+  let d = 1 / b;
+  let h = d;
+  for (let i = 1; i <= 120; i++) {
+    const an = -i * (i - a);
+    b += 2;
+    d = an * d + b;
+    if (Math.abs(d) < 1e-30) d = 1e-30;
+    c = b + an / c;
+    if (Math.abs(c) < 1e-30) c = 1e-30;
+    d = 1 / d;
+    const del = d * c;
+    h *= del;
+    if (Math.abs(del - 1) < 1e-10) break;
+  }
+  return clamp(1 - Math.exp(-x + a * Math.log(x) - gln) * h, 0, 1);
+}
+
+function chiSqPdf(x: number, df: number): number {
+  if (x <= 0) return 0;
+  const k = df / 2;
+  const logP = (k - 1) * Math.log(x) - x / 2 - k * Math.log(2) - logGamma2(k);
+  return Math.exp(logP);
+}
+
+function chiSqCdf(x: number, df: number): number {
+  if (x <= 0) return 0;
+  return gammaP(df / 2, x / 2);
+}
+
+function chiSqInvCdf(prob: number, df: number): number {
+  const p = clamp(prob, 1e-7, 1 - 1e-7);
+  let lo = 0;
+  let hi = Math.max(df + 12 * Math.sqrt(2 * df), 40);
+  while (chiSqCdf(hi, df) < p && hi < 500) hi *= 1.6;
+  for (let i = 0; i < 46; i++) {
+    const mid = 0.5 * (lo + hi);
+    if (chiSqCdf(mid, df) < p) lo = mid;
+    else hi = mid;
+  }
+  return 0.5 * (lo + hi);
+}
+
+function noncentralChiSqPdf(x: number, df: number, lam: number): number {
+  if (x <= 0) return 0;
+  if (lam <= 1e-8) return chiSqPdf(x, df);
+  const halfLam = lam / 2;
+  let w = Math.exp(-halfLam);
+  let sum = w * chiSqPdf(x, df);
+  for (let k = 1; k <= 60; k++) {
+    w *= halfLam / k;
+    sum += w * chiSqPdf(x, df + 2 * k);
+    if (k > halfLam + 12 && w < 1e-11) break;
+  }
+  return sum;
+}
+
+function noncentralChiSqCdf(x: number, df: number, lam: number): number {
+  if (x <= 0) return 0;
+  if (lam <= 1e-8) return chiSqCdf(x, df);
+  const halfLam = lam / 2;
+  let w = Math.exp(-halfLam);
+  let sum = w * chiSqCdf(x, df);
+  for (let k = 1; k <= 60; k++) {
+    w *= halfLam / k;
+    sum += w * chiSqCdf(x, df + 2 * k);
+    if (k > halfLam + 12 && w < 1e-11) break;
+  }
+  return clamp(sum, 0, 1);
+}
+
+function betacf2(x: number, a: number, b: number): number {
+  const fpmin = 1e-30;
+  const qab = a + b;
+  const qap = a + 1;
+  const qam = a - 1;
+  let c = 1;
+  let d = 1 - (qab * x) / qap;
+  if (Math.abs(d) < fpmin) d = fpmin;
+  d = 1 / d;
+  let h = d;
+  for (let m = 1; m <= 120; m++) {
+    const m2 = 2 * m;
+    let aa = (m * (b - m) * x) / ((qam + m2) * (a + m2));
+    d = 1 + aa * d;
+    if (Math.abs(d) < fpmin) d = fpmin;
+    c = 1 + aa / c;
+    if (Math.abs(c) < fpmin) c = fpmin;
+    d = 1 / d;
+    h *= d * c;
+    aa = (-(a + m) * (qab + m) * x) / ((a + m2) * (qap + m2));
+    d = 1 + aa * d;
+    if (Math.abs(d) < fpmin) d = fpmin;
+    c = 1 + aa / c;
+    if (Math.abs(c) < fpmin) c = fpmin;
+    d = 1 / d;
+    const del = d * c;
+    h *= del;
+    if (Math.abs(del - 1) < 3e-10) break;
+  }
+  return h;
+}
+
+function betai2(x: number, a: number, b: number): number {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  const bt = Math.exp(
+    logGamma2(a + b) - logGamma2(a) - logGamma2(b) + a * Math.log(x) + b * Math.log(1 - x),
+  );
+  if (x < (a + 1) / (a + b + 2)) return (bt * betacf2(x, a, b)) / a;
+  return 1 - (bt * betacf2(1 - x, b, a)) / b;
+}
+
+function fDistCdf(x: number, d1: number, d2: number): number {
+  if (x <= 0) return 0;
+  const z = (d1 * x) / (d1 * x + d2);
+  return betai2(z, d1 / 2, d2 / 2);
+}
+
+function mulberry32Part2(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function normalPair2(rng: () => number): [number, number] {
+  const u1 = Math.max(1e-12, rng());
+  const u2 = rng();
+  const r = Math.sqrt(-2 * Math.log(u1));
+  const th = 2 * Math.PI * u2;
+  return [r * Math.cos(th), r * Math.sin(th)];
+}
+
+// ============================================================================
+// LAB 4b: ps-james-stein-shrink — James-Stein Shrinkage Dominance (p >= 3)
+// ============================================================================
+
+function PsJamesSteinShrinkLab({ onJumpToExam }: LabWidgetProps) {
+  const [dimP, setDimP] = useState<number>(8);
+  const [normTheta, setNormTheta] = useState<number>(2.0);
+  const [cRatio, setCRatio] = useState<number>(1.0);
+
+  const data = useMemo(() => {
+    const canShrink = dimP >= 3;
+    const cOpt = Math.max(0, dimP - 2);
+    const cVal = canShrink ? cRatio * cOpt : cRatio * 0.4;
+
+    // Exact E[1/||X||^2] via Poisson mixture of central chi-square (exact for p >= 3)
+    const expInvSq = (pVal: number, thetaNorm: number): number => {
+      const lam = thetaNorm * thetaNorm;
+      const halfLam = lam / 2;
+      let w = Math.exp(-halfLam);
+      let s = w / (pVal - 2);
+      for (let k = 1; k <= 85; k++) {
+        w *= halfLam / k;
+        s += w / (pVal - 2 + 2 * k);
+        if (k > halfLam + 15 && w < 1e-12) break;
+      }
+      return s;
+    };
+
+    const riskJsOpt = (thetaNorm: number): number => {
+      if (!canShrink) {
+        // Show fixed linear shrinkage (1/(1+0.35)) X crossing above p!
+        const a = 0.35;
+        return (dimP + a * a * thetaNorm * thetaNorm) / ((1 + a) * (1 + a));
+      }
+      return dimP - cOpt * cOpt * expInvSq(dimP, thetaNorm);
+    };
+
+    const riskJsCur = (thetaNorm: number): number => {
+      if (!canShrink) {
+        const a = Math.max(0, cVal);
+        return (dimP + a * a * thetaNorm * thetaNorm) / ((1 + a) * (1 + a));
+      }
+      return dimP + (cVal * cVal - 2 * cOpt * cVal) * expInvSq(dimP, thetaNorm);
+    };
+
+    const optCurve: Array<[number, number]> = [];
+    const curCurve: Array<[number, number]> = [];
+    for (let i = 0; i <= 80; i++) {
+      const nt = (i / 80) * 8;
+      optCurve.push([nt, riskJsOpt(nt)]);
+      curCurve.push([nt, riskJsCur(nt)]);
+    }
+
+    const rOptCur = riskJsOpt(normTheta);
+    const rCur = riskJsCur(normTheta);
+    const savingPct = ((dimP - rOptCur) / dimP) * 100;
+
+    // 2D radial projection of 16 seeded Gaussian observations around true theta = (normTheta, 0)
+    const rng = mulberry32Part2(40421 + dimP * 37);
+    const vectors: Array<{ x1: number; x2: number; s1: number; s2: number; clipped: boolean }> = [];
+    const extraVar = Math.max(0, dimP - 2); // orthogonal (p-2) noise squared expectation
+    for (let i = 0; i < 16; i++) {
+      const [z1, z2] = normalPair2(rng);
+      const x1 = normTheta + z1;
+      const x2 = z2;
+      const rSqFull = x1 * x1 + x2 * x2 + extraVar;
+      const factor = canShrink ? 1 - cVal / Math.max(0.25, rSqFull) : 1 / (1 + cVal);
+      const factorPos = Math.max(0, factor);
+      vectors.push({ x1, x2, s1: factorPos * x1, s2: factorPos * x2, clipped: factor < 0 });
+    }
+
+    return { canShrink, cOpt, cVal, optCurve, curCurve, rOptCur, rCur, savingPct, vectors };
+  }, [dimP, normTheta, cRatio]);
+
+  const L = { x0: 46, x1: 356, y0: 36, y1: 264 };
+  const R = { x0: 396, x1: 656, y0: 36, y1: 264 };
+  const yMax = Math.max(dimP * 1.25, 4);
+  const mapLX = (nt: number) => L.x0 + (nt / 8) * (L.x1 - L.x0);
+  const mapLY = (rv: number) => L.y1 - (clamp(rv, 0, yMax) / yMax) * (L.y1 - L.y0);
+
+  // Right panel 2D vector space centered on origin
+  const rCx = (R.x0 + R.x1) / 2 - 22;
+  const rCy = (R.y0 + R.y1) / 2;
+  const rSpan = Math.max(5.5, normTheta + 3.0);
+  const mapRX = (x: number) => rCx + (x / rSpan) * ((R.x1 - R.x0) * 0.48);
+  const mapRY = (y: number) => rCy - (y / rSpan) * ((R.y1 - R.y0) * 0.48);
+
+  return (
+    <LabShell
+      labId="ps-james-stein-shrink"
+      title="James–Stein 收缩风险支配与 Rao–Blackwell 降方差实验台"
+      subtitle="在 $X \\sim N_p(\\theta, I_p)$ 平方损失下验证 $p \\ge 3$ 时 $\\hat\\theta_{\\mathrm{JS}}$ 在全参数空间一致压低风险，以及 $p \\le 2$ 时 MLE 的容许性"
+      moduleTag="模块 4 · 点估计与 Fisher 信息"
+      prediction={{
+        question:
+          '设 $X \\sim N_p(\\theta, I_p)$，取维数 $p = 10$。在原点 $\\theta = 0$ 处，MLE $X$ 的均方风险 $R(0, X)$ 与经典 James–Stein 估计 $\\hat\\theta_{\\mathrm{JS}}(X) = (1 - \\frac{p-2}{\\|X\\|_2^2})X$ 的精确风险 $R(0, \\hat\\theta_{\\mathrm{JS}})$ 分别为多少？',
+        options: [
+          'MLE 风险为 $10$，James–Stein 风险为 $8$（仅减少 $2$）',
+          'MLE 风险为 $10$，James–Stein 风险精确降至与维数 $p$ 无关的常数 $2$（且对一切 $\\theta \\in \\mathbb{R}^{10}$ 严格小于 $10$）',
+          '两者风险都为 $10$，因为 $X$ 已经是唯一 UMVUE',
+          'James–Stein 在原点风险为 $2$，但在 $\\|\\theta\\|$ 很大时会超过 $10$',
+        ],
+        correctIndex: 1,
+        explanation:
+          '由 Stein 无偏风险估计（SURE），$R(\\theta, \\hat\\theta_{\\mathrm{JS}}) = p - (p-2)^2\\mathbb{E}_\\theta[\\|X\\|_2^{-2}] < p$ 对一切 $\\theta \\in \\mathbb{R}^p$ 严格成立；在 $\\theta=0$ 处 $\\|X\\|_2^2\\sim\\chi^2_p$ 满足 $\\mathbb{E}[(\\chi^2_p)^{-1}]=\\frac{1}{p-2}$，故 $R(0, \\hat\\theta_{\\mathrm{JS}}) = p - (p-2) = 2$！',
+      }}
+      experimentPrompt="先将维数 $p$ 从 $2$ 切到 $3$ 再拉升到 $16$，观察左图绿色 James–Stein 风险曲线如何在 $p \\ge 3$ 后全局处于红色 MLE 线下方且在原点锚定于 $R=2$；再拖动收缩倍率 $c/(p-2)$ 越过 $2.0$，观察风险立即反弹突破 $p$。"
+      equations={[
+        data.canShrink
+          ? `$R(\\theta, \\hat\\theta_c) = p + \\big(c^2 - 2(p-2)c\\big)\\mathbb{E}_\\theta\\!\\left[\\|X\\|_2^{-2}\\right] = ${fmt(data.rCur, 3)}\\quad (\\text{最优 } c^*=${data.cOpt} \\text{ 时 } R=${fmt(data.rOptCur, 3)} < p=${dimP})$`
+          : `$p = ${dimP} \\le 2 \\;\\text{（MLE 容许，} p-2 \\le 0\\text{）：固定线性收缩在 } \\|\\theta\\|=${fmt(normTheta, 1)} \\text{ 处风险 } ${fmt(data.rCur, 3)} \\;\\text{vs. MLE } ${dimP}$`,
+        data.canShrink
+          ? `$\\text{当前 } \\|\\theta\\|=${fmt(normTheta, 1)} \\text{ 处风险下降 } ${fmt(data.savingPct, 1)}\\%,\\quad \\theta=0 \\text{ 处 } R(0, \\hat\\theta_{\\mathrm{JS}}) = 2.000$`
+          : `$\\text{几何本质：} \\mathbb{E}[\\|X\\|_2^2] = \\|\\theta\\|_2^2 + p \\text{ 在高维显著外胀，} p\\ge 3 \\text{ 时存在正超调和收缩势 } \\|x\\|_2^{-(p-2)}$`,
+      ]}
+      stateSummary={
+        data.canShrink
+          ? `维数 p=${dimP}，‖θ‖=${fmt(normTheta, 1)}，c=${fmt(data.cVal, 2)}（最优 c*=${data.cOpt}）：MLE 风险=${dimP}，最优 JS 风险=${fmt(data.rOptCur, 3)}（节省 ${fmt(data.savingPct, 1)}%），当前 c 风险=${fmt(data.rCur, 3)}。`
+          : `低维 p=${dimP} ≤ 2：样本均值 X 具有容许性，不存在全局支配 X 的估计量；固定收缩在 ‖θ‖ 增大时风险超过 ${dimP}。`
+      }
+      examProblemId="ps-phd-ch4"
+      examLinkLabel="直达 James–Stein 收缩精讲"
+      onJumpToExam={onJumpToExam}
+      onReset={() => {
+        setDimP(8);
+        setNormTheta(2.0);
+        setCRatio(1.0);
+      }}
+      controls={
+        <>
+          <label className="lab-slider">
+            <div className="lab-slider__top">
+              <span>维数 p（临界点 p=3）</span>
+              <span className="lab-slider__val">{dimP}</span>
+            </div>
+            <input type="range" min={1} max={20} step={1} value={dimP} onChange={(e) => setDimP(Number(e.target.value))} />
+          </label>
+          <label className="lab-slider">
+            <div className="lab-slider__top">
+              <span>信号模长 ‖θ‖</span>
+              <span className="lab-slider__val">{fmt(normTheta, 1)}</span>
+            </div>
+            <input type="range" min={0} max={8} step={0.2} value={normTheta} onChange={(e) => setNormTheta(Number(e.target.value))} />
+          </label>
+          <label className="lab-slider">
+            <div className="lab-slider__top">
+              <span>{data.canShrink ? '收缩倍率 c / (p−2)' : '固定收缩系数 α'}</span>
+              <span className="lab-slider__val">{fmt(cRatio, 2)}</span>
+            </div>
+            <input type="range" min={0} max={2.2} step={0.05} value={cRatio} onChange={(e) => setCRatio(Number(e.target.value))} />
+          </label>
+        </>
+      }
+    >
+      <svg viewBox="0 0 680 300" width="680" height="300" role="img" aria-label="James-Stein收缩风险支配曲线与二维收缩向量图">
+        <rect x={0} y={0} width={680} height={300} fill={PALETTE.bg} rx={8} />
+        {/* Left: Risk vs ||theta|| */}
+        <rect x={12} y={12} width={356} height={276} fill={PALETTE.panel} stroke={PALETTE.border} rx={6} />
+        <text x={24} y={28} fontSize={11.2} fontWeight={700} fill={PALETTE.ink}>
+          {data.canShrink ? `平方风险 R(θ, δ) vs. ‖θ‖（p=${dimP} ≥ 3，全局严格支配）` : `平方风险 R(θ, δ) vs. ‖θ‖（p=${dimP} ≤ 2，MLE 容许）`}
+        </text>
+        {[0, 0.25, 0.5, 0.75, 1.0].map((frac) => {
+          const val = frac * yMax;
+          return (
+            <g key={`jy-${frac}`}>
+              <line x1={L.x0} y1={mapLY(val)} x2={L.x1} y2={mapLY(val)} stroke={PALETTE.grid} strokeWidth={0.7} />
+              <text x={L.x0 - 6} y={mapLY(val) + 3} textAnchor="end" fontSize={8.5} fill={PALETTE.muted} fontFamily={MONO_FONT}>
+                {fmt(val, 1)}
+              </text>
+            </g>
+          );
+        })}
+        {[0, 2, 4, 6, 8].map((nt) => (
+          <g key={`jx-${nt}`}>
+            <line x1={mapLX(nt)} y1={L.y0} x2={mapLX(nt)} y2={L.y1} stroke={PALETTE.grid} strokeWidth={0.7} />
+            <text x={mapLX(nt)} y={L.y1 + 13} textAnchor="middle" fontSize={9} fill={PALETTE.muted} fontFamily={MONO_FONT}>
+              {nt}
+            </text>
+          </g>
+        ))}
+        {/* Constant MLE risk = p */}
+        <line x1={L.x0} y1={mapLY(dimP)} x2={L.x1} y2={mapLY(dimP)} stroke={PALETTE.red} strokeWidth={2.0} strokeDasharray="5 3" />
+        <text x={L.x1 - 4} y={mapLY(dimP) - 5} textAnchor="end" fontSize={8.8} fontWeight={700} fill={PALETTE.red} fontFamily={MONO_FONT}>
+          MLE 风险 = {dimP}
+        </text>
+        <path d={pointsToPath(data.optCurve.map(([nt, rv]) => [mapLX(nt), mapLY(rv)]))} fill="none" stroke={PALETTE.green} strokeWidth={2.4} />
+        <path d={pointsToPath(data.curCurve.map(([nt, rv]) => [mapLX(nt), mapLY(rv)]))} fill="none" stroke={PALETTE.blue} strokeWidth={2.0} strokeDasharray="4 2" />
+        <line x1={mapLX(normTheta)} y1={L.y0} x2={mapLX(normTheta)} y2={L.y1} stroke={PALETTE.ink} strokeWidth={1} strokeDasharray="2 2" />
+        <circle cx={mapLX(normTheta)} cy={mapLY(data.rOptCur)} r={4.2} fill={PALETTE.green} />
+        <circle cx={mapLX(normTheta)} cy={mapLY(data.rCur)} r={3.8} fill={PALETTE.blue} />
+        {data.canShrink && (
+          <text x={L.x0 + 6} y={mapLY(2) - 6} fontSize={8.8} fontWeight={700} fill={PALETTE.green} fontFamily={MONO_FONT}>
+            R(0,JS)=2
+          </text>
+        )}
+
+        {/* Right: 2D radial shrinkage visual */}
+        <rect x={378} y={12} width={290} height={276} fill={PALETTE.panel} stroke={PALETTE.border} rx={6} />
+        <text x={390} y={28} fontSize={11.2} fontWeight={700} fill={PALETTE.ink}>
+          高维样本外胀与向心正部收缩投影
+        </text>
+        <rect x={R.x0} y={R.y0} width={R.x1 - R.x0} height={R.y1 - R.y0} fill={PALETTE.bg} stroke={PALETTE.border} rx={4} />
+        <line x1={R.x0} y1={rCy} x2={R.x1} y2={rCy} stroke={PALETTE.grid} strokeWidth={0.8} />
+        <line x1={rCx} y1={R.y0} x2={rCx} y2={R.y1} stroke={PALETTE.grid} strokeWidth={0.8} />
+        {/* True signal norm circle */}
+        {normTheta > 0.05 && (
+          <circle
+            cx={rCx}
+            cy={rCy}
+            r={(normTheta / rSpan) * ((R.x1 - R.x0) * 0.48)}
+            fill="none"
+            stroke={PALETTE.purple}
+            strokeWidth={1.3}
+            strokeDasharray="4 3"
+          />
+        )}
+        {/* True theta dot */}
+        <circle cx={mapRX(normTheta)} cy={mapRY(0)} r={5} fill={PALETTE.purple} />
+        <text x={mapRX(normTheta) + 6} y={mapRY(0) - 6} fontSize={8.8} fontWeight={700} fill={PALETTE.purple} fontFamily={MONO_FONT}>
+          θ
+        </text>
+        {/* Shrinkage arrows */}
+        {data.vectors.map((v, idx) => {
+          const x0 = clamp(mapRX(v.x1), R.x0 + 4, R.x1 - 4);
+          const y0 = clamp(mapRY(v.x2), R.y0 + 4, R.y1 - 4);
+          const x1 = clamp(mapRX(v.s1), R.x0 + 4, R.x1 - 4);
+          const y1 = clamp(mapRY(v.s2), R.y0 + 4, R.y1 - 4);
+          return (
+            <g key={idx}>
+              <line x1={x0} y1={y0} x2={x1} y2={y1} stroke={PALETTE.blue} strokeWidth={1.1} strokeOpacity={0.7} />
+              <circle cx={x0} cy={y0} r={2.5} fill={PALETTE.amber} />
+              <circle cx={x1} cy={y1} r={2.7} fill={v.clipped ? PALETTE.red : PALETTE.green} />
+            </g>
+          );
+        })}
+        <g transform="translate(402, 248)">
+          <text x={0} y={8} fontSize={8.5} fill={PALETTE.amber}>● 观测 X</text>
+          <text x={54} y={8} fontSize={8.5} fill={PALETTE.green}>● 收缩估计 δ⁺(X)</text>
+          <text x={144} y={8} fontSize={8.5} fill={PALETTE.purple}>● 真值 θ</text>
+        </g>
+      </svg>
+    </LabShell>
+  );
+}
+
+// ============================================================================
+// LAB 5b: ps-glrt-wilks — GLRT Wilks Chi-Square & CI Coverage
+// ============================================================================
+
+function PsGlrtWilksLab({ onJumpToExam }: LabWidgetProps) {
+  const [alpha, setAlpha] = useState<number>(0.05);
+  const [dfR, setDfR] = useState<number>(3);
+  const [n, setN] = useState<number>(30);
+  const [delta, setDelta] = useState<number>(0.3);
+
+  const data = useMemo(() => {
+    const crit = chiSqInvCdf(1 - alpha, dfR);
+    const lam = n * delta * delta;
+    const power = 1 - noncentralChiSqCdf(crit, dfR, lam);
+
+    // Finite-sample coverage of Wilks asymptotic CI in unknown-variance normal model:
+    // W_n = n ln(1 + (r/(n-r)) F_{r, n-r}) <= crit
+    const wilksCov = (nVal: number) => {
+      if (nVal <= dfR + 1) return 0;
+      const fCut = ((nVal - dfR) / dfR) * (Math.exp(crit / nVal) - 1);
+      return fDistCdf(fCut, dfR, nVal - dfR);
+    };
+    const bartlettCov = (nVal: number) => {
+      const denom = nVal - dfR / 2 - 1;
+      if (nVal <= dfR + 1 || denom <= 0.5) return 0;
+      const fCut = ((nVal - dfR) / dfR) * (Math.exp(crit / denom) - 1);
+      return fDistCdf(fCut, dfR, nVal - dfR);
+    };
+
+    const xMax = Math.max(crit * 1.9, dfR + lam + 3.5 * Math.sqrt(2 * (dfR + 2 * lam)), 14);
+    const nullPts: Array<[number, number]> = [];
+    const altPts: Array<[number, number]> = [];
+    const alphaArea: Array<[number, number]> = [];
+    const powerArea: Array<[number, number]> = [];
+    let yPeak = 0.05;
+
+    for (let i = 1; i <= 110; i++) {
+      const x = (i / 110) * xMax;
+      const f0 = chiSqPdf(x, dfR);
+      const f1 = noncentralChiSqPdf(x, dfR, lam);
+      nullPts.push([x, f0]);
+      altPts.push([x, f1]);
+      if (x >= crit) {
+        alphaArea.push([x, f0]);
+        powerArea.push([x, f1]);
+      }
+      yPeak = Math.max(yPeak, f0, f1);
+    }
+
+    const covWilksPts: Array<[number, number]> = [];
+    const covBartPts: Array<[number, number]> = [];
+    const nMin = Math.max(8, dfR + 4);
+    for (let nv = nMin; nv <= 120; nv += 2) {
+      covWilksPts.push([nv, wilksCov(nv)]);
+      covBartPts.push([nv, bartlettCov(nv)]);
+    }
+
+    return {
+      crit,
+      lam,
+      power,
+      xMax,
+      yPeak: Math.min(yPeak, 0.8),
+      nullPts,
+      altPts,
+      alphaArea,
+      powerArea,
+      nMin,
+      covWilksPts,
+      covBartPts,
+      curWilksCov: wilksCov(n),
+      curBartCov: bartlettCov(n),
+    };
+  }, [alpha, dfR, n, delta]);
+
+  const L = { x0: 42, x1: 356, y0: 36, y1: 264 };
+  const R = { x0: 412, x1: 656, y0: 36, y1: 264 };
+  const mapLX = (x: number) => L.x0 + (x / data.xMax) * (L.x1 - L.x0);
+  const mapLY = (y: number) => L.y1 - (clamp(y, 0, data.yPeak * 1.12) / (data.yPeak * 1.12)) * (L.y1 - L.y0);
+  const mapRX = (nv: number) => R.x0 + ((nv - data.nMin) / (120 - data.nMin)) * (R.x1 - R.x0);
+  const covLo = Math.max(0.55, 1 - alpha - 0.25);
+  const mapRY = (cv: number) => R.y1 - ((clamp(cv, covLo, 1.0) - covLo) / (1.0 - covLo)) * (R.y1 - R.y0);
+
+  const areaPath = (pts: Array<[number, number]>) => {
+    if (pts.length < 2) return '';
+    return `${pointsToPath(pts.map(([x, y]) => [mapLX(x), mapLY(y)]))} L ${mapLX(pts[pts.length - 1][0]).toFixed(2)} ${L.y1.toFixed(2)} L ${mapLX(pts[0][0]).toFixed(2)} ${L.y1.toFixed(2)} Z`;
+  };
+
+  return (
+    <LabShell
+      labId="ps-glrt-wilks"
+      title="广义似然比检验（GLRT）Wilks 卡方渐近与置信区间覆盖实验台"
+      subtitle="比较 $H_0$ 下的中心 $\\chi^2_r$、备择下的非中心 $\\chi^2_r(n\\delta^2)$ 功效，以及小样本直接套用 Wilks 临界值导致的置信域欠覆盖与 Bartlett 修正"
+      moduleTag="模块 5 · 假设检验与线性模型"
+      prediction={{
+        question:
+          '在正则嵌套模型中，全参数空间维数 $p = 7$，原假设子空间维数 $p_0 = 4$（真值位于内点）。广义似然比统计量 $W_n = -2\\ln\\Lambda_n$ 在 $H_0$ 下与局部备择 $\\theta_n = \\theta_0 + h/\\sqrt{n}$ 下的 Wilks 渐近分布分别为？',
+        options: [
+          '$H_0$ 下服从 $\\chi^2_7$，备择下服从 $\\chi^2_4$',
+          '$H_0$ 下服从自由度 $r = p - p_0 = 3$ 的中心 $\\chi^2_3$，局部备择下服从非中心 $\\chi^2_3(\\lambda)$（$\\lambda = h^\\top I_{\\text{eff}} h$）',
+          '无论 $H_0$ 还是备择，都渐近服从正态分布 $N(0, 3)$',
+          '在小样本 $n=12$ 时直接用 $\\chi^2_3$ 分位数构造置信域，实际覆盖率总高于设定水平 $1-\\alpha$',
+        ],
+        correctIndex: 1,
+        explanation:
+          '由 LAN 二次展开与 Cochran 正交投影分解，约束 MLE 与无约束 MLE 对数似然差的两倍收敛到秩为 $r=p-p_0$ 的正交投影二次型，即 $H_0$ 下为 $\\chi^2_r$、局部备择下为非中心 $\\chi^2_r(\\lambda)$；小样本下直接用渐近 $\\chi^2_r$ 临界值往往出现欠覆盖，经 Bartlett 因子校正后显著贴合目标水平 $1-\\alpha$。',
+      }}
+      experimentPrompt="先将效应偏移 $\\delta$ 从 $0$ 拖到 $0.50$ 观察左图非中心 $\\chi^2_r(n\\delta^2)$ 曲线右移与功效攀升；再把自由度 $r$ 升到 $6$ 并减小样本量 $n$ 至 $14$，观察右图未修正 Wilks 置信域的实际覆盖率如何显著跌破目标线 $1-\\alpha$，而 Bartlett 修正曲线依然紧贴目标。"
+      equations={[
+        `$W_n = -2\\ln\\Lambda_n \\xrightarrow{d} \\chi^2_{${dfR}}(\\lambda),\\quad \\lambda = n\\delta^2 = ${fmt(data.lam, 2)},\\quad \\chi^2_{${dfR},\\,1-${alpha}} = ${fmt(data.crit, 2)},\\quad \\text{功效} = ${fmt(data.power * 100, 1)}\\%$`,
+        `$\\text{目标覆盖率 } 1-\\alpha = ${fmt((1 - alpha) * 100, 1)}\\%,\\quad n=${n} \\text{ 时直接 Wilks 覆盖 } ${fmt(data.curWilksCov * 100, 1)}\\%,\\quad \\text{Bartlett 修正覆盖 } ${fmt(data.curBartCov * 100, 1)}\\%$`,
+      ]}
+      stateSummary={`df r=${dfR}, n=${n}, α=${alpha}, δ=${fmt(delta, 2)}：临界值 c=${fmt(data.crit, 2)}，非中心参数 λ=${fmt(data.lam, 2)}，检验功效 ${fmt(data.power * 100, 1)}%；有限样本 Wilks 覆盖率 ${fmt(data.curWilksCov * 100, 1)}%（Bartlett 修正 ${fmt(data.curBartCov * 100, 1)}%）。`}
+      examProblemId="ps-p-9"
+      examLinkLabel="直达 2026 线性模型 FWL 真题"
+      onJumpToExam={onJumpToExam}
+      onReset={() => {
+        setAlpha(0.05);
+        setDfR(3);
+        setN(30);
+        setDelta(0.3);
+      }}
+      controls={
+        <>
+          <div className="btn-group">
+            {[0.1, 0.05, 0.01].map((aVal) => (
+              <button
+                key={aVal}
+                type="button"
+                className={`btn btn--xs ${alpha === aVal ? 'btn--primary' : 'btn--secondary'}`}
+                onClick={() => setAlpha(aVal)}
+              >
+                α = {aVal}（目标 {Math.round((1 - aVal) * 100)}%）
+              </button>
+            ))}
+          </div>
+          <label className="lab-slider">
+            <div className="lab-slider__top">
+              <span>约束自由度 r = p − p₀</span>
+              <span className="lab-slider__val">{dfR}</span>
+            </div>
+            <input type="range" min={1} max={6} step={1} value={dfR} onChange={(e) => setDfR(Number(e.target.value))} />
+          </label>
+          <label className="lab-slider">
+            <div className="lab-slider__top">
+              <span>样本量 n</span>
+              <span className="lab-slider__val">{n}</span>
+            </div>
+            <input type="range" min={12} max={120} step={2} value={n} onChange={(e) => setN(Number(e.target.value))} />
+          </label>
+          <label className="lab-slider">
+            <div className="lab-slider__top">
+              <span>备择偏移 δ</span>
+              <span className="lab-slider__val">{fmt(delta, 2)}</span>
+            </div>
+            <input type="range" min={0} max={0.8} step={0.02} value={delta} onChange={(e) => setDelta(Number(e.target.value))} />
+          </label>
+        </>
+      }
+    >
+      <svg viewBox="0 0 680 300" width="680" height="300" role="img" aria-label="GLRT Wilks卡方分布与小样本置信区间覆盖率图">
+        <rect x={0} y={0} width={680} height={300} fill={PALETTE.bg} rx={8} />
+        {/* Left: Null chi2_r vs noncentral chi2_r(lambda) */}
+        <rect x={12} y={12} width={356} height={276} fill={PALETTE.panel} stroke={PALETTE.border} rx={6} />
+        <text x={24} y={28} fontSize={11.2} fontWeight={700} fill={PALETTE.ink}>
+          中心 χ²_{dfR}（H₀）vs. 非中心 χ²_{dfR}(λ={fmt(data.lam, 1)}) 与拒绝域
+        </text>
+        {data.powerArea.length > 1 && <path d={areaPath(data.powerArea)} fill={PALETTE.green} fillOpacity={0.22} />}
+        {data.alphaArea.length > 1 && <path d={areaPath(data.alphaArea)} fill={PALETTE.red} fillOpacity={0.34} />}
+        <path d={pointsToPath(data.nullPts.map(([x, y]) => [mapLX(x), mapLY(y)]))} fill="none" stroke={PALETTE.blue} strokeWidth={2.0} strokeDasharray="5 3" />
+        <path d={pointsToPath(data.altPts.map(([x, y]) => [mapLX(x), mapLY(y)]))} fill="none" stroke={PALETTE.green} strokeWidth={2.4} />
+        <line x1={mapLX(data.crit)} y1={L.y0} x2={mapLX(data.crit)} y2={L.y1} stroke={PALETTE.red} strokeWidth={1.8} />
+        <text x={mapLX(data.crit) + 4} y={L.y0 + 13} fontSize={8.8} fontWeight={700} fill={PALETTE.red} fontFamily={MONO_FONT}>
+          c={fmt(data.crit, 2)}
+        </text>
+        <g transform="translate(212, 46)">
+          <rect x={-4} y={-8} width={144} height={38} fill={PALETTE.bg} fillOpacity={0.9} stroke={PALETTE.border} rx={4} />
+          <text x={4} y={5} fontSize={8.8} fill={PALETTE.blue}>-- H₀: χ²_{dfR}（α={alpha}）</text>
+          <text x={4} y={20} fontSize={8.8} fill={PALETTE.green}>— H₁ 功效={fmt(data.power * 100, 1)}%</text>
+        </g>
+
+        {/* Right: Finite-sample CI coverage vs n */}
+        <rect x={378} y={12} width={290} height={276} fill={PALETTE.panel} stroke={PALETTE.border} rx={6} />
+        <text x={390} y={28} fontSize={11.2} fontWeight={700} fill={PALETTE.ink}>
+          有限样本 Wilks 置信域实际覆盖率 vs. n
+        </text>
+        {[0, 0.25, 0.5, 0.75, 1].map((frac) => {
+          const cv = covLo + frac * (1 - covLo);
+          return (
+            <g key={`cy-${frac}`}>
+              <line x1={R.x0} y1={mapRY(cv)} x2={R.x1} y2={mapRY(cv)} stroke={PALETTE.grid} strokeWidth={0.7} />
+              <text x={R.x0 - 6} y={mapRY(cv) + 3} textAnchor="end" fontSize={8.5} fill={PALETTE.muted} fontFamily={MONO_FONT}>
+                {fmt(cv * 100, 0)}%
+              </text>
+            </g>
+          );
+        })}
+        {[20, 40, 60, 80, 100, 120].map((nv) => (
+          <g key={`cx-${nv}`}>
+            <line x1={mapRX(nv)} y1={R.y0} x2={mapRX(nv)} y2={R.y1} stroke={PALETTE.grid} strokeWidth={0.7} />
+            <text x={mapRX(nv)} y={R.y1 + 13} textAnchor="middle" fontSize={8.5} fill={PALETTE.muted} fontFamily={MONO_FONT}>
+              {nv}
+            </text>
+          </g>
+        ))}
+        {/* Target 1 - alpha line */}
+        <line x1={R.x0} y1={mapRY(1 - alpha)} x2={R.x1} y2={mapRY(1 - alpha)} stroke={PALETTE.green} strokeWidth={1.6} strokeDasharray="4 3" />
+        <path d={pointsToPath(data.covBartPts.map(([nv, cv]) => [mapRX(nv), mapRY(cv)]))} fill="none" stroke={PALETTE.amber} strokeWidth={2.0} strokeDasharray="5 2" />
+        <path d={pointsToPath(data.covWilksPts.map(([nv, cv]) => [mapRX(nv), mapRY(cv)]))} fill="none" stroke={PALETTE.blue} strokeWidth={2.4} />
+        <circle cx={mapRX(n)} cy={mapRY(data.curWilksCov)} r={4.5} fill={PALETTE.red} />
+        <circle cx={mapRX(n)} cy={mapRY(data.curBartCov)} r={4} fill={PALETTE.amber} />
+        <g transform="translate(476, 206)">
+          <rect x={-4} y={-8} width={174} height={48} fill={PALETTE.bg} fillOpacity={0.92} stroke={PALETTE.border} rx={4} />
+          <text x={4} y={4} fontSize={8.5} fill={PALETTE.green}>-- 目标 1−α = {fmt((1 - alpha) * 100, 1)}%</text>
+          <text x={4} y={18} fontSize={8.5} fill={PALETTE.blue}>— 直接 Wilks: {fmt(data.curWilksCov * 100, 1)}%</text>
+          <text x={4} y={32} fontSize={8.5} fill={PALETTE.amber}>-- Bartlett 修正: {fmt(data.curBartCov * 100, 1)}%</text>
+        </g>
+      </svg>
+    </LabShell>
+  );
+}
+
+// ============================================================================
+// LAB 6b: ps-mcmc-metropolis — Random-Walk Metropolis-Hastings & ESS
+// ============================================================================
+
+function PsMcmcMetropolisLab({ onJumpToExam }: LabWidgetProps) {
+  const [propSigma, setPropSigma] = useState<number>(2.2);
+  const [modeSep, setModeSep] = useState<number>(2.2);
+
+  const data = useMemo(() => {
+    const sComp = 0.75;
+    const w1 = 0.45;
+    const w2 = 0.55;
+    const targetPdf = (x: number) =>
+      (w1 * normalPdf((x + modeSep) / sComp) + w2 * normalPdf((x - modeSep) / sComp)) / sComp;
+
+    const burnIn = 100;
+    const nKeep = 1200;
+    const totalSteps = burnIn + nKeep;
+    const rng = mulberry32Part2(6062026);
+
+    let cur = -modeSep;
+    let curP = targetPdf(cur);
+    let accepted = 0;
+    const samples: number[] = [];
+    let switches = 0;
+
+    for (let t = 0; t < totalSteps; t++) {
+      const [z] = normalPair2(rng);
+      const prop = cur + propSigma * z;
+      const propP = targetPdf(prop);
+      const accProb = curP > 0 ? Math.min(1, propP / curP) : 1;
+      if (rng() < accProb) {
+        if (t >= burnIn && cur * prop < 0) switches += 1;
+        cur = prop;
+        curP = propP;
+        if (t >= burnIn) accepted += 1;
+      }
+      if (t >= burnIn) samples.push(cur);
+    }
+
+    const accRate = accepted / nKeep;
+    const mean = samples.reduce((s, v) => s + v, 0) / nKeep;
+    const variance = Math.max(1e-8, samples.reduce((s, v) => s + (v - mean) * (v - mean), 0) / nKeep);
+
+    // Lag-k ACF (k = 1..25) & Geyer positive-sequence ESS
+    const maxLag = 25;
+    const acf: number[] = [];
+    for (let k = 1; k <= maxLag; k++) {
+      let cov = 0;
+      for (let i = 0; i < nKeep - k; i++) {
+        cov += (samples[i] - mean) * (samples[i + k] - mean);
+      }
+      acf.push(cov / ((nKeep - k) * variance));
+    }
+    let sumRho = 0;
+    for (let k = 0; k < maxLag; k++) {
+      if (acf[k] <= 0) break;
+      sumRho += acf[k];
+    }
+    const tauInt = 1 + 2 * sumRho;
+    const ess = nKeep / tauInt;
+
+    // Histogram on [-5.2, 5.2] with 26 bins
+    const xLo = -5.2;
+    const xHi = 5.2;
+    const nBins = 26;
+    const binW = (xHi - xLo) / nBins;
+    const counts = new Array<number>(nBins).fill(0);
+    for (const v of samples) {
+      const bi = Math.floor((v - xLo) / binW);
+      if (bi >= 0 && bi < nBins) counts[bi] += 1;
+    }
+    const hist = counts.map((c, idx) => ({
+      x0: xLo + idx * binW,
+      w: binW,
+      h: c / (nKeep * binW),
+    }));
+
+    const truePts: Array<[number, number]> = [];
+    let densMax = 0.25;
+    for (let i = 0; i <= 110; i++) {
+      const x = xLo + (i / 110) * (xHi - xLo);
+      const y = targetPdf(x);
+      truePts.push([x, y]);
+      densMax = Math.max(densMax, y);
+    }
+    for (const h of hist) densMax = Math.max(densMax, h.h);
+
+    const tracePts: Array<[number, number]> = samples.slice(0, 320).map((v, idx) => [idx, v]);
+    const trueMean = (w2 - w1) * modeSep;
+
+    return {
+      accRate,
+      mean,
+      trueMean,
+      acf,
+      tauInt,
+      ess,
+      switches,
+      hist,
+      truePts,
+      densMax,
+      tracePts,
+      xLo,
+      xHi,
+      nKeep,
+    };
+  }, [propSigma, modeSep]);
+
+  const LT = { x0: 40, x1: 356, y0: 34, y1: 138 };
+  const LB = { x0: 40, x1: 356, y0: 168, y1: 268 };
+  const R = { x0: 404, x1: 658, y0: 36, y1: 264 };
+
+  const mapTX = (t: number) => LT.x0 + (t / 320) * (LT.x1 - LT.x0);
+  const mapTY = (x: number) => LT.y1 - ((clamp(x, data.xLo, data.xHi) - data.xLo) / (data.xHi - data.xLo)) * (LT.y1 - LT.y0);
+  const mapHX = (x: number) => LB.x0 + ((x - data.xLo) / (data.xHi - data.xLo)) * (LB.x1 - LB.x0);
+  const mapHY = (d: number) => LB.y1 - (clamp(d, 0, data.densMax * 1.1) / (data.densMax * 1.1)) * (LB.y1 - LB.y0);
+  const mapAcfY = (r: number) => R.y1 - ((clamp(r, -0.25, 1.0) + 0.25) / 1.25) * (R.y1 - R.y0);
+
+  return (
+    <LabShell
+      labId="ps-mcmc-metropolis"
+      title="随机游走 Metropolis–Hastings 混合、步长调优与自相关 / ESS 实验台"
+      subtitle="在双峰高斯混合目标 $\\pi(x)$ 上固定种子运行随机游走 MH，直观对比过小步长、最优步长与过大步长下的轨道混合与有效样本量 $\\mathrm{ESS}$"
+      moduleTag="模块 6 · 贝叶斯推断、决策论与滤波"
+      prediction={{
+        question:
+          '在随机游走 Metropolis–Hastings 采样中，把高斯提案步长 $\\sigma$ 调得极小（使接受率高达 $95\\%$），有效样本量（ESS）与后验分布覆盖效果会如何？',
+        options: [
+          '接受率越高越好，因此 $95\\%$ 接受率必然带来最高的有效样本量 ESS',
+          '极小步长使链几乎原地踏步，滞后自相关 $\\hat\\rho(k)$ 长期接近 $1$ 且被困在单一模态，导致 ESS 极低、直方图严重漏采另一峰',
+          '接受率高会使链违背细致平衡条件，平稳分布不再是 $\\pi(x)$',
+          '步长大小只影响接受率，不影响自相关衰减速度',
+        ],
+        correctIndex: 1,
+        explanation:
+          '随机游走 MH 存在经典的步长权衡：步长过小虽然接受率极高，但每步位移极微，链高度正相关且难以跨越双峰低谷；步长过大则提案频频落入低密度尾区被拒绝，轨道长期停滞成水平直线；唯有适中步长同时维持可观跃迁距离与合理接受率，使自相关快速衰减、ESS 最大化。',
+      }}
+      experimentPrompt="依次点击「过小步长」「均衡调优」「过大步长」三个预设，同步观察左上角轨迹的跨峰穿梭次数、左下角直方图对双峰真实密度的还原度，以及右侧滞后自相关条形图与 ESS 的剧烈变化。"
+      equations={[
+        `$\\alpha(x, x') = \\min\\!\\left(1,\\, \\frac{\\pi(x')}{\\pi(x)}\\right),\\quad \\text{接受率 } \\hat a = ${fmt(data.accRate * 100, 1)}\\%,\\quad \\text{跨峰次数} = ${data.switches}$`,
+        `$\\hat\\tau_{\\text{int}} = 1 + 2\\sum_{k\\ge 1}\\hat\\rho(k) = ${fmt(data.tauInt, 2)},\\quad \\mathrm{ESS} = \\frac{N}{\\hat\\tau_{\\text{int}}} = ${fmt(data.ess, 0)} / ${data.nKeep}\\;\\left(${fmt((data.ess / data.nKeep) * 100, 1)}\\%\\right)$`,
+      ]}
+      stateSummary={`提案步长 σ=${fmt(propSigma, 2)}，峰距 ±${fmt(modeSep, 1)}：接受率 ${fmt(data.accRate * 100, 1)}%，跨峰 ${data.switches} 次，积分自相关时间 τ_int=${fmt(data.tauInt, 2)}，有效样本量 ESS=${fmt(data.ess, 0)}/${data.nKeep}，样本均值 ${fmt(data.mean, 2)}（真值 ${fmt(data.trueMean, 2)}）。`}
+      examProblemId="ps-phd-ch6"
+      examLinkLabel="直达模块 6 前沿精讲"
+      onJumpToExam={onJumpToExam}
+      onReset={() => {
+        setPropSigma(2.2);
+        setModeSep(2.2);
+      }}
+      controls={
+        <>
+          <div className="btn-group" style={{ flexWrap: 'wrap', gap: '6px' }}>
+            <button type="button" className={`btn btn--xs ${propSigma <= 0.35 ? 'btn--primary' : 'btn--secondary'}`} onClick={() => setPropSigma(0.18)}>
+              过小步长 σ=0.18
+            </button>
+            <button
+              type="button"
+              className={`btn btn--xs ${propSigma > 1.5 && propSigma < 3.2 ? 'btn--primary' : 'btn--secondary'}`}
+              onClick={() => setPropSigma(2.2)}
+            >
+              均衡调优 σ=2.20
+            </button>
+            <button type="button" className={`btn btn--xs ${propSigma >= 6.0 ? 'btn--primary' : 'btn--secondary'}`} onClick={() => setPropSigma(7.5)}>
+              过大步长 σ=7.50
+            </button>
+          </div>
+          <label className="lab-slider">
+            <div className="lab-slider__top">
+              <span>提案步长 σ</span>
+              <span className="lab-slider__val">{fmt(propSigma, 2)}</span>
+            </div>
+            <input type="range" min={0.15} max={8.0} step={0.05} value={propSigma} onChange={(e) => setPropSigma(Number(e.target.value))} />
+          </label>
+          <label className="lab-slider">
+            <div className="lab-slider__top">
+              <span>双峰半间距 d（±d）</span>
+              <span className="lab-slider__val">{fmt(modeSep, 1)}</span>
+            </div>
+            <input type="range" min={0} max={2.8} step={0.1} value={modeSep} onChange={(e) => setModeSep(Number(e.target.value))} />
+          </label>
+        </>
+      }
+    >
+      <svg viewBox="0 0 680 300" width="680" height="300" role="img" aria-label="Metropolis-Hastings采样轨迹直方图与自相关函数图">
+        <rect x={0} y={0} width={680} height={300} fill={PALETTE.bg} rx={8} />
+        {/* Left Top: Trace plot */}
+        <rect x={12} y={12} width={356} height={276} fill={PALETTE.panel} stroke={PALETTE.border} rx={6} />
+        <text x={24} y={27} fontSize={10.8} fontWeight={700} fill={PALETTE.ink}>
+          马尔可夫链轨迹 xₜ（前 320 步 · 接受率 {fmt(data.accRate * 100, 1)}%）
+        </text>
+        <rect x={LT.x0} y={LT.y0} width={LT.x1 - LT.x0} height={LT.y1 - LT.y0} fill={PALETTE.bg} stroke={PALETTE.border} rx={3} />
+        <line x1={LT.x0} y1={mapTY(modeSep)} x2={LT.x1} y2={mapTY(modeSep)} stroke={PALETTE.red} strokeWidth={0.9} strokeDasharray="3 3" />
+        <line x1={LT.x0} y1={mapTY(-modeSep)} x2={LT.x1} y2={mapTY(-modeSep)} stroke={PALETTE.red} strokeWidth={0.9} strokeDasharray="3 3" />
+        <line x1={LT.x0} y1={mapTY(0)} x2={LT.x1} y2={mapTY(0)} stroke={PALETTE.grid} strokeWidth={0.8} />
+        <path d={pointsToPath(data.tracePts.map(([t, v]) => [mapTX(t), mapTY(v)]))} fill="none" stroke={PALETTE.blue} strokeWidth={1.35} />
+
+        {/* Left Bottom: Histogram vs true density */}
+        <text x={24} y={160} fontSize={10.8} fontWeight={700} fill={PALETTE.ink}>
+          后验样本直方图（N={data.nKeep}）vs. 真实双峰目标 π(x)
+        </text>
+        <rect x={LB.x0} y={LB.y0} width={LB.x1 - LB.x0} height={LB.y1 - LB.y0} fill={PALETTE.bg} stroke={PALETTE.border} rx={3} />
+        {data.hist.map((b, idx) => {
+          const xL = mapHX(b.x0);
+          const xR = mapHX(b.x0 + b.w);
+          const top = mapHY(b.h);
+          return (
+            <rect
+              key={idx}
+              x={xL + 0.5}
+              y={top}
+              width={Math.max(1, xR - xL - 1)}
+              height={Math.max(0, LB.y1 - top)}
+              fill={PALETTE.blue}
+              fillOpacity={0.35}
+              stroke={PALETTE.blue}
+              strokeWidth={0.6}
+            />
+          );
+        })}
+        <path d={pointsToPath(data.truePts.map(([x, y]) => [mapHX(x), mapHY(y)]))} fill="none" stroke={PALETTE.red} strokeWidth={2.2} />
+
+        {/* Right: Lag-k Autocorrelation Function (ACF) */}
+        <rect x={378} y={12} width={290} height={276} fill={PALETTE.panel} stroke={PALETTE.border} rx={6} />
+        <text x={390} y={28} fontSize={11.2} fontWeight={700} fill={PALETTE.ink}>
+          滞后自相关函数 ACF ρ̂(k) 与有效样本量 ESS
+        </text>
+        {[1.0, 0.75, 0.5, 0.25, 0, -0.25].map((rv) => (
+          <g key={`ac-${rv}`}>
+            <line x1={R.x0} y1={mapAcfY(rv)} x2={R.x1} y2={mapAcfY(rv)} stroke={rv === 0 ? PALETTE.ink : PALETTE.grid} strokeWidth={rv === 0 ? 1.1 : 0.7} />
+            <text x={R.x0 - 6} y={mapAcfY(rv) + 3} textAnchor="end" fontSize={8.5} fill={PALETTE.muted} fontFamily={MONO_FONT}>
+              {fmt(rv, 2)}
+            </text>
+          </g>
+        ))}
+        {/* 95% white noise band */}
+        <line x1={R.x0} y1={mapAcfY(1.96 / Math.sqrt(data.nKeep))} x2={R.x1} y2={mapAcfY(1.96 / Math.sqrt(data.nKeep))} stroke={PALETTE.green} strokeWidth={1} strokeDasharray="3 2" />
+        <line x1={R.x0} y1={mapAcfY(-1.96 / Math.sqrt(data.nKeep))} x2={R.x1} y2={mapAcfY(-1.96 / Math.sqrt(data.nKeep))} stroke={PALETTE.green} strokeWidth={1} strokeDasharray="3 2" />
+        {data.acf.map((rhoK, idx) => {
+          const bw = (R.x1 - R.x0) / data.acf.length;
+          const bx = R.x0 + idx * bw + 1.5;
+          const y0 = mapAcfY(0);
+          const y1 = mapAcfY(rhoK);
+          return (
+            <rect
+              key={idx}
+              x={bx}
+              y={Math.min(y0, y1)}
+              width={Math.max(2, bw - 3)}
+              height={Math.abs(y1 - y0)}
+              fill={rhoK >= 0 ? PALETTE.blue : PALETTE.amber}
+              fillOpacity={0.78}
+            />
+          );
+        })}
+        {[5, 10, 15, 20, 25].map((lag) => {
+          const lx = R.x0 + ((lag - 0.5) / data.acf.length) * (R.x1 - R.x0);
+          return (
+            <text key={`lg-${lag}`} x={lx} y={R.y1 + 13} textAnchor="middle" fontSize={8.5} fill={PALETTE.muted} fontFamily={MONO_FONT}>
+              k={lag}
+            </text>
+          );
+        })}
+        <g transform="translate(492, 46)">
+          <rect x={-4} y={-8} width={160} height={46} fill={PALETTE.bg} fillOpacity={0.92} stroke={PALETTE.border} rx={4} />
+          <text x={4} y={5} fontSize={8.8} fontWeight={700} fill={PALETTE.blue}>ESS = {fmt(data.ess, 0)} / {data.nKeep}</text>
+          <text x={4} y={19} fontSize={8.5} fill={PALETTE.ink}>τ_int = {fmt(data.tauInt, 2)} · 跨峰 {data.switches}</text>
+          <text x={4} y={33} fontSize={8.5} fill={PALETTE.red}>均值 {fmt(data.mean, 2)}（真 {fmt(data.trueMean, 2)}）</text>
+        </g>
+      </svg>
+    </LabShell>
+  );
+}
+
 export const YAU_LABS_PART2: Record<string, ComponentType<LabWidgetProps>> = {
   'ps-cr-mle': PsCrMleLab,
+  'ps-james-stein-shrink': PsJamesSteinShrinkLab,
   'ps-np-power': PsNpPowerLab,
+  'ps-glrt-wilks': PsGlrtWilksLab,
   'ps-bayes-kalman': PsBayesKalmanLab,
+  'ps-mcmc-metropolis': PsMcmcMetropolisLab,
 };
