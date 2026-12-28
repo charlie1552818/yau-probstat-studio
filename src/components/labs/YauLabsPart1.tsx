@@ -245,7 +245,7 @@ function PsCltConvLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="ps-clt-conv"
       title="特征函数、中心极限定理与重尾 Cauchy 反例实验台"
-      subtitle="同步观察标准化和 $Z_n = (S_n - n\\mu)/(\\sigma\\sqrt{n})$ 的密度函数与特征函数模 $|\\varphi_{Z_n}(t)|$ 随样本量 $n$ 的演化"
+      subtitle={"同步观察标准化和 $Z_n = (S_n - n\\mu)/(\\sigma\\sqrt{n})$ 的密度函数与特征函数模 $|\\varphi_{Z_n}(t)|$ 随样本量 $n$ 的演化"}
       moduleTag="模块 1 · 概率基础与特征函数"
       prediction={{
         question:
@@ -540,7 +540,7 @@ function PsConcentrationLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="ps-concentration"
       title="Markov / Chebyshev / Chernoff / Hoeffding 尾界对比实验台"
-      subtitle="在 $S_n \\sim \\operatorname{Bin}(n, p)$ 上定量对比多项式尾界、Hoeffding 有界和与精确 KL–Chernoff 大偏差指数界"
+      subtitle={"在 $S_n \\sim \\operatorname{Bin}(n, p)$ 上定量对比多项式尾界、Hoeffding 有界和与精确 KL–Chernoff 大偏差指数界"}
       moduleTag="模块 2 · 极限定理与集中不等式"
       prediction={{
         question:
@@ -555,7 +555,7 @@ function PsConcentrationLab({ onJumpToExam }: LabWidgetProps) {
         explanation:
           'Hoeffding 引理将 $[0,1]$ 上所有随机变量按最坏情况（$p=1/2$，方差 $1/4$）放缩为次高斯参数 $\\sigma^2=1/4$；当 $p\\ll 1/2$ 时真实方差远小于 $1/4$，因此按精确 MGF 优化的 Chernoff/Bernstein 指数衰减率 $D_{\\mathrm{KL}}(p+\\varepsilon\\|p)$ 显著大于 $2\\varepsilon^2$。',
       }}
-      experimentPrompt="将 $p$ 从 $0.50$ 拖低至 $0.08$，观察左图中蓝色 Hoeffding 曲线与绿色 Chernoff 曲线如何迅速拉开数个数量级，并在右图查看 Cramér 率函数最优倾斜参数 $\\lambda^*$ 的极小值位置。"
+      experimentPrompt={"将 $p$ 从 $0.50$ 拖低至 $0.08$，观察左图中蓝色 Hoeffding 曲线与绿色 Chernoff 曲线如何迅速拉开数个数量级，并在右图查看 Cramér 率函数最优倾斜参数 $\\lambda^*$ 的极小值位置。"}
       equations={[
         `$\\mathbb{P}(\\bar X_n - p \\ge ${fmt(data.epsClamped, 2)}) = ${fmtSci(data.atEps.exact)} \\;\\le\\; \\text{Chernoff } ${fmtSci(data.atEps.chernoff)} \\;\\le\\; \\text{Hoeffding } ${fmtSci(data.atEps.hoeffding)} \\;\\le\\; \\text{Chebyshev } ${fmtSci(data.atEps.chebyshev)}$`,
         `$D_{\\mathrm{KL}}(p+\\varepsilon\\|p) = ${fmt(data.atEps.rateKL, 4)} \\;\\text{vs.}\\; 2\\varepsilon^2 = ${fmt(2 * data.epsClamped * data.epsClamped, 4)},\\quad \\lambda^* = ${fmt(data.atEps.lamStar, 3)}$`,
@@ -795,7 +795,7 @@ function PsMarkovBmLab({ onJumpToExam }: LabWidgetProps) {
         explanation:
           '由 2026 半决赛第 4 题：构造四次多项式鞅 $M_t = B_t^4 - 6t B_t^2 + 3t^2$（或将指数鞅 $\\mathbb{E}[\\cosh(\\lambda B_{\\tau_a})e^{-\\lambda^2\\tau_a/2}]=1$ 展至 $\\lambda^4$ 阶），由可选停时定理立得 $a^4 - 6a^2\\mathbb{E}[\\tau_a] + 3\\mathbb{E}[\\tau_a^2] = 0 \\implies \\mathbb{E}[\\tau_a^2] = \\frac{5}{3}a^4$，方差 $\\operatorname{Var}(\\tau_a)=\\frac{2}{3}a^4$。',
       }}
-      experimentPrompt="在「马尔可夫链混合」模式下把跨态概率 $q$ 调小至 $0.05$，观察谱隙 $\\gamma_*$ 缩小如何让混合时间 $t_{\\text{mix}}$ 急剧拉长；再切换至「布朗运动反射」，点击换轨并拖动势垒 $a$ 验证镜像反射与 $\\mathbb{E}[\\tau_a^2]=\\frac{5}{3}a^4$。"
+      experimentPrompt={"在「马尔可夫链混合」模式下把跨态概率 $q$ 调小至 $0.05$，观察谱隙 $\\gamma_*$ 缩小如何让混合时间 $t_{\\text{mix}}$ 急剧拉长；再切换至「布朗运动反射」，点击换轨并拖动势垒 $a$ 验证镜像反射与 $\\mathbb{E}[\\tau_a^2]=\\frac{5}{3}a^4$。"}
       equations={
         mode === 'markov'
           ? [
@@ -1365,7 +1365,7 @@ function PsCopulaTailLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="ps-copula-tail"
       title="Copula 联合轮廓、秩相关与尾部相依系数实验台"
-      subtitle="在完全相同的均匀边缘分布与相同 Kendall 秩相关 $\\tau$ 下，对比 Gaussian、Student-$t_\\nu$ 与 Clayton Copula 的极端尾部聚集差异"
+      subtitle={"在完全相同的均匀边缘分布与相同 Kendall 秩相关 $\\tau$ 下，对比 Gaussian、Student-$t_\\nu$ 与 Clayton Copula 的极端尾部聚集差异"}
       moduleTag="模块 1 · 概率基础与特征函数"
       prediction={{
         question:
@@ -1380,7 +1380,7 @@ function PsCopulaTailLab({ onJumpToExam }: LabWidgetProps) {
         explanation:
           '对任意 $|\\rho|<1$，二元高斯分布的极端联合尾概率衰减速度远快于边缘尾概率，故 $\\lambda_L = \\lambda_U = 0$；而 Student-$t_\\nu$ 共享随机尺度因子 $W^{-1/2}$ 使两分量同时跌入极值区，精确导出 $\\lambda_L=\\lambda_U=2t_{\\nu+1}(-\\sqrt{(\\nu+1)(1-\\rho)/(1+\\rho)})>0$。',
       }}
-      experimentPrompt="保持 Kendall $\\tau = 0.50$ 不变，在 Gaussian、Student-$t$ 与 Clayton 三种 Copula 间切换，观察左图左下角与右上角 $12\\%$ 极值方框中的散点聚集密度变化；再将自由度 $\\nu$ 从 $2$ 拖向 $30$，观察 Student-$t$ 尾部相依曲线向 Gaussian 的 $0$ 基线贴近。"
+      experimentPrompt={"保持 Kendall $\\tau = 0.50$ 不变，在 Gaussian、Student-$t$ 与 Clayton 三种 Copula 间切换，观察左图左下角与右上角 $12\\%$ 极值方框中的散点聚集密度变化；再将自由度 $\\nu$ 从 $2$ 拖向 $30$，观察 Student-$t$ 尾部相依曲线向 Gaussian 的 $0$ 基线贴近。"}
       equations={[
         family === 'clayton'
           ? `$C_\\theta(u,v) = (u^{-\\theta}+v^{-\\theta}-1)^{-1/\\theta},\\quad \\theta = \\frac{2\\tau}{1-\\tau} = ${fmt(data.theta, 2)},\\quad \\lambda_L = 2^{-1/\\theta} = ${fmt(data.lamL, 3)},\\; \\lambda_U = 0$`
@@ -1700,7 +1700,7 @@ function PsLdpCramerLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="ps-ldp-cramer"
       title="Cramér 大偏差速率函数、指数倾斜与 Sanov 相对熵实验台"
-      subtitle="动态演示累积量母函数 $\\Lambda(\\theta)$ 的 Legendre–Fenchel 对偶切线、指数倾斜测度中心化以及 Gärtner–Ellis 折点相变"
+      subtitle={"动态演示累积量母函数 $\\Lambda(\\theta)$ 的 Legendre–Fenchel 对偶切线、指数倾斜测度中心化以及 Gärtner–Ellis 折点相变"}
       moduleTag="模块 2 · 极限定理与集中不等式"
       prediction={{
         question:
@@ -1715,7 +1715,7 @@ function PsLdpCramerLab({ onJumpToExam }: LabWidgetProps) {
         explanation:
           '指数倾斜密度 $f_{\\theta^*}(y) \\propto e^{(1-1/x)y} e^{-y} = e^{-y/x}$ 正是均值为 $x$ 的 $\\operatorname{Exp}(1/x)$ 分布；Legendre–Fenchel 对偶给出 $I(x) = \\theta^* x - (-\\ln(1-\\theta^*)) = x - 1 - \\ln x$，在均值 $x=1$ 附近贴合二次型，在远右尾呈次指数线性衰减。',
       }}
-      experimentPrompt="在 Exp(1) 下把罕见阈值 $x$ 从 $1.0$ 拖到 $3.0$，观察左图斜率为 $x$ 的切线截距 $-I(x)$ 与右下方倾斜密度如何把重心移到 $x$；再切换到「双高斯混合折点」，将 $x$ 移入 $(-1, 1)$ 观察 $\\Lambda^*(x)=0$ 如何严格低估真实非凸速率 $I(x)$。"
+      experimentPrompt={"在 Exp(1) 下把罕见阈值 $x$ 从 $1.0$ 拖到 $3.0$，观察左图斜率为 $x$ 的切线截距 $-I(x)$ 与右下方倾斜密度如何把重心移到 $x$；再切换到「双高斯混合折点」，将 $x$ 移入 $(-1, 1)$ 观察 $\\Lambda^*(x)=0$ 如何严格低估真实非凸速率 $I(x)$。"}
       equations={[
         dist === 'bernoulli'
           ? `$\\Lambda(\\theta) = \\ln(0.75 + 0.25 e^\\theta),\\quad I(${fmt(cfg.x, 2)}) = D_{\\mathrm{KL}}(\\operatorname{Bern}(${fmt(cfg.x, 2)})\\|\\operatorname{Bern}(0.25)) = ${fmt(cfg.rateX, 4)}$`
@@ -1941,7 +1941,7 @@ function PsMartingaleOstLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="ps-martingale-ost"
       title="非对称随机游走赌徒破产、Wald 指数鞅与可选停时实验台"
-      subtitle="利用 Wald 指数鞅 $M_n = ((1-p)/p)^{S_n}$ 与可选停时定理，量化漂移 $p$ 如何剧烈改变达标概率与期望停时 $\\mathbb{E}_a[\\tau]$"
+      subtitle={"利用 Wald 指数鞅 $M_n = ((1-p)/p)^{S_n}$ 与可选停时定理，量化漂移 $p$ 如何剧烈改变达标概率与期望停时 $\\mathbb{E}_a[\\tau]$"}
       moduleTag="模块 3 · 鞅、马尔可夫链与布朗运动"
       prediction={{
         question:
@@ -1956,7 +1956,7 @@ function PsMartingaleOstLab({ onJumpToExam }: LabWidgetProps) {
         explanation:
           '当 $p\\neq 1/2$ 时 $M_n=(q/p)^{S_n}$ 是有界于停时区间 $[0,N]$ 的真鞅，可选停时定理立得 $u(a)=\\frac{1-(q/p)^a}{1-(q/p)^N}$。在 $a=N/2=5$ 时 $u(5)=\\frac{1}{1+(11/9)^5}\\approx 0.269$，说明微弱负漂移在长时博弈中呈指数级吞噬胜率。',
       }}
-      experimentPrompt="将胜率 $p$ 从 $0.50$ 缓慢拖动到 $0.44$ 再到 $0.56$，观察右图蓝色达标概率曲线如何从直线 $a/N$ 迅速弯曲成 S 形指数台阶，并对照紫色期望停时 $\\mathbb{E}_a[\\tau]$ 峰值的左移与右移。"
+      experimentPrompt={"将胜率 $p$ 从 $0.50$ 缓慢拖动到 $0.44$ 再到 $0.56$，观察右图蓝色达标概率曲线如何从直线 $a/N$ 迅速弯曲成 S 形指数台阶，并对照紫色期望停时 $\\mathbb{E}_a[\\tau]$ 峰值的左移与右移。"}
       equations={[
         data.isFair
           ? `$M_n = S_n\\;(\\text{公平鞅}),\\quad \\mathbb{P}_a(S_\\tau = N) = \\frac{a}{N} = ${fmt(data.uA, 4)},\\quad \\mathbb{E}_a[\\tau] = a(N-a) = ${fmt(data.tauA, 1)}$`

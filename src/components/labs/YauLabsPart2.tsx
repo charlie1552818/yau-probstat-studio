@@ -218,7 +218,7 @@ function PsCrMleLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="ps-cr-mle"
       title="Fisher 信息曲率、Cramér–Rao 方差下界与对数似然 MLE"
-      subtitle="探索对数似然函数在 MLE 处的负二阶导曲率 $I_n(\\theta)$ 如何直接决定任何无偏估计量不可突破的方差下界"
+      subtitle={"探索对数似然函数在 MLE 处的负二阶导曲率 $I_n(\\theta)$ 如何直接决定任何无偏估计量不可突破的方差下界"}
       moduleTag="模块 4 · 点估计与 Fisher 信息"
       prediction={{
         question:
@@ -233,7 +233,7 @@ function PsCrMleLab({ onJumpToExam }: LabWidgetProps) {
         explanation:
           'Poisson 属于单参数正则指数族，得分函数 $\\partial_\\lambda\\ell_n = \\frac{n}{\\lambda}(\\bar X - \\lambda)$ 与 $\\bar X - \\lambda$ 线性相关，故 $\\bar X$ 严格取到 CRLB 等号 $= \\lambda/n$；而 $S^2$ 不是充分统计量 $\\sum X_i$ 的函数，由 Rao–Blackwell 定理其方差严格大于 $\\bar X$。',
       }}
-      experimentPrompt="在 Poisson 模型中增大参数 $\\lambda$ 与样本量 $n$，观察左图对数似然凹峰曲率与二次近似 $-\\frac{1}{2}I_n(\\hat\\theta)(\\theta-\\hat\\theta)^2$ 的贴合度，并观察右图样本方差 $S^2$ 与 CRLB 下界的效率鸿沟。"
+      experimentPrompt={"在 Poisson 模型中增大参数 $\\lambda$ 与样本量 $n$，观察左图对数似然凹峰曲率与二次近似 $-\\frac{1}{2}I_n(\\hat\\theta)(\\theta-\\hat\\theta)^2$ 的贴合度，并观察右图样本方差 $S^2$ 与 CRLB 下界的效率鸿沟。"}
       equations={[
         `$I_1(${cfg.sym}) = ${fmt(cfg.i1, 3)},\\quad I_n(${cfg.sym}) = n I_1(${cfg.sym}) = ${fmt(cfg.inVal, 2)},\\quad \\mathrm{CRLB} = I_n(${cfg.sym})^{-1} = ${fmt(cfg.crlb, 4)}$`,
         `$\\operatorname{Var}(T_{\\text{alt}}) = ${fmt(cfg.altVar, 4)},\\quad \\text{相对效率 } e = \\frac{\\mathrm{CRLB}}{\\operatorname{Var}(T_{\\text{alt}})} = ${fmt(effPct, 1)}\\%$`,
@@ -435,7 +435,7 @@ function PsNpPowerLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="ps-np-power"
       title="Neyman–Pearson 最优势检验、功效曲线与 ROC 权衡"
-      subtitle="检验 $H_0:\\mu=0$ vs. $H_1:\\mu=\\delta>0$（$X_i\\sim N(\\mu,1)$），直观验证 NP 似然比拒绝域占据 ROC 帕累托最优包络"
+      subtitle={"检验 $H_0:\\mu=0$ vs. $H_1:\\mu=\\delta>0$（$X_i\\sim N(\\mu,1)$），直观验证 NP 似然比拒绝域占据 ROC 帕累托最优包络"}
       moduleTag="模块 5 · 假设检验与线性模型"
       prediction={{
         question:
@@ -450,7 +450,7 @@ function PsNpPowerLab({ onJumpToExam }: LabWidgetProps) {
         explanation:
           '样本均值标准误按 $n^{-1/2}$ 收缩，$H_0$ 与 $H_1$ 的信噪比分离度 $\\sqrt{n}\\delta$ 随样本量扩大 $4$ 倍而翻倍；因此整个 ROC 曲线向外凸出（AUC $= \\Phi(\\sqrt{n}\\delta/\\sqrt{2})$ 逼近 $1$），固定 $\\alpha$ 时的功效 $1-\\beta$ 大幅提升。',
       }}
-      experimentPrompt="先固定 $n=16, \\delta=0.55$，拖动显著性水平 $\\alpha$ 观察红区（$\\alpha$）与琥珀区（$\\beta$）此消彼长并在右图沿绿色 NP 最优 ROC 曲线滑动；再增大 $n$ 观察整条 ROC 曲线如何推向左上角。"
+      experimentPrompt={"先固定 $n=16, \\delta=0.55$，拖动显著性水平 $\\alpha$ 观察红区（$\\alpha$）与琥珀区（$\\beta$）此消彼长并在右图沿绿色 NP 最优 ROC 曲线滑动；再增大 $n$ 观察整条 ROC 曲线如何推向左上角。"}
       equations={[
         `$\\text{NP 拒绝域 } \\bar X > c_\\alpha = \\frac{z_{1-\\alpha}}{\\sqrt{n}} = ${fmt(calc.xCrit, 3)},\\quad \\alpha = ${fmt(alpha, 3)},\\; \\beta = ${fmt(calc.beta, 3)}$`,
         `$\\text{NP 功效 } 1-\\beta = 1-\\Phi(z_{1-\\alpha}-\\sqrt{n}\\delta) = ${fmt(calc.power, 3)} \\;>\\; \\text{符号检验功效 } ${fmt(calc.subPower, 3)},\\quad \\mathrm{AUC} = ${fmt(calc.auc, 3)}$`,
@@ -686,7 +686,7 @@ function PsBayesKalmanLab({ onJumpToExam }: LabWidgetProps) {
         explanation:
           '共轭后验权重 $w_n = \\frac{n/\\sigma^2}{1/\\tau_0^2 + n/\\sigma^2}$ 与 Kalman 增益 $K_t = \\frac{P_{t|t-1}}{P_{t|t-1}+R}$ 本质相同——都是观测精度占总精度的份额！观测噪声越大，精度权重越小，最优均方估计自动抑制观测噪声。',
       }}
-      experimentPrompt="在「共轭后验」模式下把样本量 $n$ 从 $1$ 拖到 $60$，观察后验如何从先验 $\\mu_0$ 平滑收缩到样本均值 $\\bar x$ 并与蓝色似然重合（Bernstein–von Mises 定理）；再切换到「Kalman 滤波」调节观测噪声 $R$ 观察增益 $K_t$ 收敛至 Riccati 不动点 $K_\\infty$。"
+      experimentPrompt={"在「共轭后验」模式下把样本量 $n$ 从 $1$ 拖到 $60$，观察后验如何从先验 $\\mu_0$ 平滑收缩到样本均值 $\\bar x$ 并与蓝色似然重合（Bernstein–von Mises 定理）；再切换到「Kalman 滤波」调节观测噪声 $R$ 观察增益 $K_t$ 收敛至 Riccati 不动点 $K_\\infty$。"}
       equations={
         mode === 'bayes'
           ? [
@@ -1183,7 +1183,7 @@ function PsJamesSteinShrinkLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="ps-james-stein-shrink"
       title="James–Stein 收缩风险支配与 Rao–Blackwell 降方差实验台"
-      subtitle="在 $X \\sim N_p(\\theta, I_p)$ 平方损失下验证 $p \\ge 3$ 时 $\\hat\\theta_{\\mathrm{JS}}$ 在全参数空间一致压低风险，以及 $p \\le 2$ 时 MLE 的容许性"
+      subtitle={"在 $X \\sim N_p(\\theta, I_p)$ 平方损失下验证 $p \\ge 3$ 时 $\\hat\\theta_{\\mathrm{JS}}$ 在全参数空间一致压低风险，以及 $p \\le 2$ 时 MLE 的容许性"}
       moduleTag="模块 4 · 点估计与 Fisher 信息"
       prediction={{
         question:
@@ -1198,7 +1198,7 @@ function PsJamesSteinShrinkLab({ onJumpToExam }: LabWidgetProps) {
         explanation:
           '由 Stein 无偏风险估计（SURE），$R(\\theta, \\hat\\theta_{\\mathrm{JS}}) = p - (p-2)^2\\mathbb{E}_\\theta[\\|X\\|_2^{-2}] < p$ 对一切 $\\theta \\in \\mathbb{R}^p$ 严格成立；在 $\\theta=0$ 处 $\\|X\\|_2^2\\sim\\chi^2_p$ 满足 $\\mathbb{E}[(\\chi^2_p)^{-1}]=\\frac{1}{p-2}$，故 $R(0, \\hat\\theta_{\\mathrm{JS}}) = p - (p-2) = 2$！',
       }}
-      experimentPrompt="先将维数 $p$ 从 $2$ 切到 $3$ 再拉升到 $16$，观察左图绿色 James–Stein 风险曲线如何在 $p \\ge 3$ 后全局处于红色 MLE 线下方且在原点锚定于 $R=2$；再拖动收缩倍率 $c/(p-2)$ 越过 $2.0$，观察风险立即反弹突破 $p$。"
+      experimentPrompt={"先将维数 $p$ 从 $2$ 切到 $3$ 再拉升到 $16$，观察左图绿色 James–Stein 风险曲线如何在 $p \\ge 3$ 后全局处于红色 MLE 线下方且在原点锚定于 $R=2$；再拖动收缩倍率 $c/(p-2)$ 越过 $2.0$，观察风险立即反弹突破 $p$。"}
       equations={[
         data.canShrink
           ? `$R(\\theta, \\hat\\theta_c) = p + \\big(c^2 - 2(p-2)c\\big)\\mathbb{E}_\\theta\\!\\left[\\|X\\|_2^{-2}\\right] = ${fmt(data.rCur, 3)}\\quad (\\text{最优 } c^*=${data.cOpt} \\text{ 时 } R=${fmt(data.rOptCur, 3)} < p=${dimP})$`
@@ -1429,7 +1429,7 @@ function PsGlrtWilksLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="ps-glrt-wilks"
       title="广义似然比检验（GLRT）Wilks 卡方渐近与置信区间覆盖实验台"
-      subtitle="比较 $H_0$ 下的中心 $\\chi^2_r$、备择下的非中心 $\\chi^2_r(n\\delta^2)$ 功效，以及小样本直接套用 Wilks 临界值导致的置信域欠覆盖与 Bartlett 修正"
+      subtitle={"比较 $H_0$ 下的中心 $\\chi^2_r$、备择下的非中心 $\\chi^2_r(n\\delta^2)$ 功效，以及小样本直接套用 Wilks 临界值导致的置信域欠覆盖与 Bartlett 修正"}
       moduleTag="模块 5 · 假设检验与线性模型"
       prediction={{
         question:
@@ -1444,7 +1444,7 @@ function PsGlrtWilksLab({ onJumpToExam }: LabWidgetProps) {
         explanation:
           '由 LAN 二次展开与 Cochran 正交投影分解，约束 MLE 与无约束 MLE 对数似然差的两倍收敛到秩为 $r=p-p_0$ 的正交投影二次型，即 $H_0$ 下为 $\\chi^2_r$、局部备择下为非中心 $\\chi^2_r(\\lambda)$；小样本下直接用渐近 $\\chi^2_r$ 临界值往往出现欠覆盖，经 Bartlett 因子校正后显著贴合目标水平 $1-\\alpha$。',
       }}
-      experimentPrompt="先将效应偏移 $\\delta$ 从 $0$ 拖到 $0.50$ 观察左图非中心 $\\chi^2_r(n\\delta^2)$ 曲线右移与功效攀升；再把自由度 $r$ 升到 $6$ 并减小样本量 $n$ 至 $14$，观察右图未修正 Wilks 置信域的实际覆盖率如何显著跌破目标线 $1-\\alpha$，而 Bartlett 修正曲线依然紧贴目标。"
+      experimentPrompt={"先将效应偏移 $\\delta$ 从 $0$ 拖到 $0.50$ 观察左图非中心 $\\chi^2_r(n\\delta^2)$ 曲线右移与功效攀升；再把自由度 $r$ 升到 $6$ 并减小样本量 $n$ 至 $14$，观察右图未修正 Wilks 置信域的实际覆盖率如何显著跌破目标线 $1-\\alpha$，而 Bartlett 修正曲线依然紧贴目标。"}
       equations={[
         `$W_n = -2\\ln\\Lambda_n \\xrightarrow{d} \\chi^2_{${dfR}}(\\lambda),\\quad \\lambda = n\\delta^2 = ${fmt(data.lam, 2)},\\quad \\chi^2_{${dfR},\\,1-${alpha}} = ${fmt(data.crit, 2)},\\quad \\text{功效} = ${fmt(data.power * 100, 1)}\\%$`,
         `$\\text{目标覆盖率 } 1-\\alpha = ${fmt((1 - alpha) * 100, 1)}\\%,\\quad n=${n} \\text{ 时直接 Wilks 覆盖 } ${fmt(data.curWilksCov * 100, 1)}\\%,\\quad \\text{Bartlett 修正覆盖 } ${fmt(data.curBartCov * 100, 1)}\\%$`,
@@ -1682,7 +1682,7 @@ function PsMcmcMetropolisLab({ onJumpToExam }: LabWidgetProps) {
     <LabShell
       labId="ps-mcmc-metropolis"
       title="随机游走 Metropolis–Hastings 混合、步长调优与自相关 / ESS 实验台"
-      subtitle="在双峰高斯混合目标 $\\pi(x)$ 上固定种子运行随机游走 MH，直观对比过小步长、最优步长与过大步长下的轨道混合与有效样本量 $\\mathrm{ESS}$"
+      subtitle={"在双峰高斯混合目标 $\\pi(x)$ 上固定种子运行随机游走 MH，直观对比过小步长、最优步长与过大步长下的轨道混合与有效样本量 $\\mathrm{ESS}$"}
       moduleTag="模块 6 · 贝叶斯推断、决策论与滤波"
       prediction={{
         question:
