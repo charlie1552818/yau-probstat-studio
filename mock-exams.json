@@ -10,7 +10,7 @@
     "gradableCount": 120,
     "errataCount": 0,
     "warnErrataCount": 0,
-    "diagramQuestions": 0,
+    "diagramQuestions": 1,
     "mermaidCount": 0,
     "tableCount": 0,
     "mathCount": 262,
@@ -171,7 +171,7 @@
       "questionCount": 4,
       "totalScore": 100,
       "typeSummary": "清华英文口试 4 题 · 40+30 分钟",
-      "diagramCount": 0,
+      "diagramCount": 1,
       "questionIds": [
         "ps-fin-ind-2025-q1",
         "ps-fin-ind-2025-q2",
@@ -751,7 +751,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2026-q1-0",
@@ -821,7 +821,7 @@
           "totalPages": 132
         }
       ],
-      "diagramType": "ps-np-power",
+      "diagramType": "ps-glrt-wilks",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2026-q2-0",
@@ -892,7 +892,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2026-q3-0",
@@ -962,7 +962,7 @@
           "totalPages": 461
         }
       ],
-      "diagramType": "ps-markov-bm",
+      "diagramType": "ps-martingale-ost",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2026-q4-0",
@@ -1104,7 +1104,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2026-q6-0",
@@ -1175,7 +1175,7 @@
           "totalPages": 132
         }
       ],
-      "diagramType": "ps-np-power",
+      "diagramType": "ps-glrt-wilks",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2025-q1-0",
@@ -1274,7 +1274,7 @@
       "score": "25分",
       "stemMarkdown": "### Problem 3 · Non-Transitive Independent Random Variables & Cyclic Win Probability\n\nLet $n \\ge 2$ be a natural number. Prove that there exist independent random variables $X_1, X_2, \\dots, X_n$ (with the cyclic convention $X_0 = X_n$) such that\n$$\\mathbb{P}(X_{k-1} < X_k) = 1 - \\frac{1}{4\\cos^2\\!\\left(\\frac{\\pi}{n+2}\\right)}, \\qquad \\forall\\, 1 \\le k \\le n.$$",
       "options": [],
-      "answerMarkdown": "**经典构造（Trybuła 1961 / Usiskin 循环非传递随机变量极值定理）：**\n\n记目标概率 $p_n = 1 - \\frac{1}{4\\cos^2(\\pi/(n+2))}$。先对 $n=3$ 检验：$\\cos(\\pi/5)=\\frac{1+\\sqrt{5}}{4}$，得 $4\\cos^2(\\pi/5) = \\frac{3+\\sqrt{5}}{2}$，故 $p_3 = 1 - \\frac{2}{3+\\sqrt{5}} = \\frac{\\sqrt{5}-1}{2} \\approx 0.618$（黄金分割！）。\n\n**一般 $n\\ge 2$ 的显式离散构造（阶梯支撑点 + Chebyshev 多项式递推）：**\n\n构造 $n$ 个相互独立的离散随机变量 $X_1, \\dots, X_n$，取互异实数值按递增链排列：\n- $X_1$ 在单个中点取常值 $a_1$（或两点）；更系统地，取支撑点集合满足 $X_k$ 仅取两个值 $u_k < v_k$（其中 $X_1 \\equiv c_1$ 退化为单点，$X_2$ 取两值夹住 $X_1$，$X_3$ 取两值夹住 $X_2$，以此类推，最后 $X_n$ 的上值大于 $X_1$ 且下值小于 $X_{n-1}$）：\n具体排序：$v_1 < u_2 < v_2 < \\dots$ 排布为交错支撑：\n令 $X_1$ 以概率 $1$ 取值 $1$；对 $k=2,\\dots,n-1$，令 $X_k$ 以概率 $q_k$ 取小值 $a_k$、以概率 $1-q_k$ 取大值 $b_k$，满足严格顺序：\n$$a_n < a_{n-1} < \\cdots < a_2 < 1 < b_2 < b_3 < \\cdots < b_n$$\n（等价地把 $X_k$ 放在实轴上满足：对每个 $2\\le k\\le n-1$，若 $X_{k-1}$ 取小值或 $X_k$ 取大值则 $X_{k-1} < X_k$，仅当 $X_{k-1}$ 取大值且 $X_k$ 取小值时 $X_{k-1} > X_k$!为使循环闭合，把 $X_n$ 的支撑设为 $\\{a_n, b_n\\}$ 且满足 $a_n < 1 < b_n$，同时让 $a_2 < \\dots < a_n$ 改为交错排布：$b_n > 1 > a_2$ 与 $a_k < b_{k-1}$。）\n\n用更清晰的链式递推（对所有 $k=1,\\dots,n$ 设 $\\mathbb{P}(X_{k-1} > X_k) = r := 1 - p_n = \\frac{1}{4\\cos^2(\\pi/(n+2))}$）：\n令 $X_1 \\equiv 0$；对 $2\\le k\\le n$，令 $X_k$ 取两值 $L_k < R_k$，取概率 $\\mathbb{P}(X_k = L_k) = q_k$、$\\mathbb{P}(X_k = R_k) = 1 - q_k$，安排严格全序\n$$L_2 < L_3 < \\cdots < L_n < 0 < R_2 < R_3 < \\cdots < R_n$$\n直接检验各相邻对的逆序概率 $\\mathbb{P}(X_{k-1} > X_k)$：\n- $k=2$：$\\mathbb{P}(X_1 > X_2) = \\mathbb{P}(0 > X_2) = q_2$；\n- $3\\le k\\le n$：由于 $L_{k-1} < L_k < R_{k-1} < R_k$，唯一使 $X_{k-1} > X_k$ 的情形是 $X_{k-1}=R_{k-1}$ 且 $X_k = L_k$，故\n  $$\\mathbb{P}(X_{k-1} > X_k) = (1 - q_{k-1}) q_k$$\n- $k=1$（循环闭合 $X_n > X_1 = 0$）：$\\mathbb{P}(X_n > 0) = 1 - q_n$!\n\n令所有 $n$ 个逆序概率同时等于 $r$，得到优美的连分式递推：\n$$q_2 = r, \\qquad (1 - q_{k-1})q_k = r \\;(3\\le k\\le n), \\qquad 1 - q_n = r$$\n引入变量代换 $q_k = \\frac{U_{k-2}(x)}{2x U_{k-1}(x)}$（其中 $x = \\frac{1}{2\\sqrt{r}}$，$U_m(\\cos\\theta) = \\frac{\\sin((m+1)\\theta)}{\\sin\\theta}$ 为第二类 Chebyshev 多项式）：\n取 $\\theta = \\frac{\\pi}{n+2}$，即 $x = \\cos\\!\\left(\\frac{\\pi}{n+2}\\right)$、$r = \\frac{1}{4\\cos^2(\\pi/(n+2))}$!\n检验递推式：$q_k = \\frac{\\sin((k-1)\\theta)}{2\\cos\\theta\\sin(k\\theta)}$，则\n- $q_2 = \\frac{\\sin\\theta}{2\\cos\\theta\\sin(2\\theta)} = \\frac{1}{4\\cos^2\\theta} = r \\in (0,1)$；\n- $1 - q_{k-1} = \\frac{2\\cos\\theta\\sin((k-1)\\theta) - \\sin((k-2)\\theta)}{2\\cos\\theta\\sin((k-1)\\theta)} = \\frac{\\sin(k\\theta)}{2\\cos\\theta\\sin((k-1)\\theta)}$（由和差化积 $2\\cos\\theta\\sin((k-1)\\theta) = \\sin(k\\theta)+\\sin((k-2)\\theta)$!）；\n- 从而 $(1-q_{k-1})q_k = \\frac{\\sin(k\\theta)}{2\\cos\\theta\\sin((k-1)\\theta)}\\cdot\\frac{\\sin((k-1)\\theta)}{2\\cos\\theta\\sin(k\\theta)} = \\frac{1}{4\\cos^2\\theta} = r$ 精确恒成立!\n- 最后检验 $1 - q_n = \\frac{\\sin((n+1)\\theta)}{2\\cos\\theta\\sin(n\\theta)}$：因为 $(n+2)\\theta = \\pi$，有 $\\sin((n+1)\\theta) = \\sin\\theta$、$\\sin(n\\theta) = \\sin(2\\theta) = 2\\sin\\theta\\cos\\theta$，立得 $1 - q_n = \\frac{1}{4\\cos^2\\theta} = r$!且所有 $q_k\\in(0,1)$ 严格合法！证毕！",
+      "answerMarkdown": "**经典构造（Trybuła 1961 / Usiskin 循环非传递随机变量极值定理）：**\n\n记目标概率 $p_n = 1 - \\frac{1}{4\\cos^2(\\pi/(n+2))}$。先对 $n=3$ 检验：$\\cos(\\pi/5)=\\frac{1+\\sqrt{5}}{4}$，得 $4\\cos^2(\\pi/5) = \\frac{3+\\sqrt{5}}{2}$，故 $p_3 = 1 - \\frac{2}{3+\\sqrt{5}} = \\frac{\\sqrt{5}-1}{2} \\approx 0.618$（黄金分割！）。\n\n**一般 $n\\ge 2$ 的显式离散构造（阶梯支撑点 + 第二类 Chebyshev 多项式递推）：**\n\n记逆序目标概率 $r := 1 - p_n = \\frac{1}{4\\cos^2(\\pi/(n+2))}$，使所有 $k = 1, \\dots, n$ 满足 $\\mathbb{P}(X_{k-1} > X_k) = r$：\n令 $X_1 \\equiv 0$；对 $2\\le k\\le n$，令 $X_k$ 取两值 $L_k < R_k$，取概率 $\\mathbb{P}(X_k = L_k) = q_k$、$\\mathbb{P}(X_k = R_k) = 1 - q_k$，安排严格全序\n$$L_2 < L_3 < \\cdots < L_n < 0 < R_2 < R_3 < \\cdots < R_n$$\n直接检验各相邻对的逆序概率 $\\mathbb{P}(X_{k-1} > X_k)$：\n- $k=2$：$\\mathbb{P}(X_1 > X_2) = \\mathbb{P}(0 > X_2) = q_2$；\n- $3\\le k\\le n$：由于 $L_{k-1} < L_k < R_{k-1} < R_k$，唯一使 $X_{k-1} > X_k$ 的情形是 $X_{k-1}=R_{k-1}$ 且 $X_k = L_k$，故\n  $$\\mathbb{P}(X_{k-1} > X_k) = (1 - q_{k-1}) q_k$$\n- $k=1$（循环闭合 $X_n > X_1 = 0$）：$\\mathbb{P}(X_n > 0) = 1 - q_n$!\n\n令所有 $n$ 个逆序概率同时等于 $r$，得到优美的连分式递推：\n$$q_2 = r, \\qquad (1 - q_{k-1})q_k = r \\;(3\\le k\\le n), \\qquad 1 - q_n = r$$\n引入变量代换 $q_k = \\frac{U_{k-2}(x)}{2x U_{k-1}(x)}$（其中 $x = \\frac{1}{2\\sqrt{r}}$，$U_m(\\cos\\theta) = \\frac{\\sin((m+1)\\theta)}{\\sin\\theta}$ 为第二类 Chebyshev 多项式）：\n取 $\\theta = \\frac{\\pi}{n+2}$，即 $x = \\cos\\!\\left(\\frac{\\pi}{n+2}\\right)$、$r = \\frac{1}{4\\cos^2(\\pi/(n+2))}$!\n检验递推式：$q_k = \\frac{\\sin((k-1)\\theta)}{2\\cos\\theta\\sin(k\\theta)}$，则\n- $q_2 = \\frac{\\sin\\theta}{2\\cos\\theta\\sin(2\\theta)} = \\frac{1}{4\\cos^2\\theta} = r \\in (0,1)$；\n- $1 - q_{k-1} = \\frac{2\\cos\\theta\\sin((k-1)\\theta) - \\sin((k-2)\\theta)}{2\\cos\\theta\\sin((k-1)\\theta)} = \\frac{\\sin(k\\theta)}{2\\cos\\theta\\sin((k-1)\\theta)}$（由和差化积 $2\\cos\\theta\\sin((k-1)\\theta) = \\sin(k\\theta)+\\sin((k-2)\\theta)$!）；\n- 从而 $(1-q_{k-1})q_k = \\frac{\\sin(k\\theta)}{2\\cos\\theta\\sin((k-1)\\theta)}\\cdot\\frac{\\sin((k-1)\\theta)}{2\\cos\\theta\\sin(k\\theta)} = \\frac{1}{4\\cos^2\\theta} = r$ 精确恒成立!\n- 最后检验 $1 - q_n = \\frac{\\sin((n+1)\\theta)}{2\\cos\\theta\\sin(n\\theta)}$：因为 $(n+2)\\theta = \\pi$，有 $\\sin((n+1)\\theta) = \\sin\\theta$、$\\sin(n\\theta) = \\sin(2\\theta) = 2\\sin\\theta\\cos\\theta$，立得 $1 - q_n = \\frac{1}{4\\cos^2\\theta} = r$!且所有 $q_k\\in(0,1)$ 严格合法！证毕！",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -1315,7 +1315,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2025-q3-0",
@@ -1385,7 +1385,7 @@
           "totalPages": 265
         }
       ],
-      "diagramType": "ps-bayes-kalman",
+      "diagramType": "ps-mcmc-metropolis",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2025-q4-0",
@@ -1455,7 +1455,7 @@
           "totalPages": 461
         }
       ],
-      "diagramType": "ps-markov-bm",
+      "diagramType": "ps-martingale-ost",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2024-q1-0",
@@ -1484,7 +1484,7 @@
       "score": "20分",
       "stemMarkdown": "### Problem 2 · Supremum of Empirical Means $M = \\sup_{n\\ge 1}(S_n/n)$\n\nLet $X_1, X_2, \\dots$ be i.i.d. random variables with $\\mathbb{P}(X_i = 1) = p$ and $\\mathbb{P}(X_i = -1) = q = 1 - p$ for some $p \\in (0, 1)$. Let $S_n = X_1 + \\cdots + X_n$ and $M = \\sup_{n\\ge 1} (S_n / n)$.\n\n(a) Calculate $\\mathbb{P}(M = 0)$.\n\n(b) Show that $\\mathbb{P}(p - q < M \\le 1) = 1$. For any rational number $x \\in (p - q, 1]$, is $\\mathbb{P}(M = x) > 0$? If so, prove it; if not, find a point with zero probability.",
       "options": [],
-      "answerMarkdown": "**严格解析（随机游走最大值、大数定律与有理点原子结构）：**\n\n**(a) 计算 $\\mathbb{P}(M = 0)$：**\n\n- 当 $p \\ge 1/2$ 时：由强大数定律（$p>1/2$ 时 $S_n/n\\to p-q>0$）或对称游走常返性（$p=1/2$ 时 $\\limsup S_n = +\\infty$ a.s.），必存在 $n$ 使 $S_n > 0$，故 $\\mathbb{P}(M > 0) = 1$，从而 $\\mathbb{P}(M = 0) = 0$。\n- 当 $p < 1/2$ 时：事件 $\\{M = 0\\}$ 即 $\\{\\forall n\\ge 1,\\, S_n \\le 0\\} \\cap \\{\\exists n\\ge 1,\\, S_n = 0\\}$。先求不触及正半轴概率：记 $h = \\mathbb{P}(\\forall n\\ge 1, S_n\\le 0)$，按第一步分解：$X_1=-1$ 后从 $-1$ 出发永不击中 $+1$ 的概率为 $1 - \\mathbb{P}_{-1}(\\tau_1 < \\infty)$。由 2020 P3 赌徒破产公式，对 $p<q$ 有 $\\mathbb{P}_0(\\tau_1 < \\infty) = p/q$，由强马尔可夫性 $\\mathbb{P}_{-1}(\\tau_1 < \\infty) = (p/q)^2$，故\n  $$\\mathbb{P}(M \\le 0) = q\\left(1 - \\frac{p^2}{q^2}\\right) = \\frac{q^2 - p^2}{q} = \\frac{q - p}{q}$$\n  另一方面 $\\{M < 0\\} = \\{\\forall n\\ge 1, S_n < 0\\}$（注意由 $S_n/n\\to p-q<0$ 知 $M<0 \\iff \\sup S_n \\le -1$）：第一步 $X_1=-1$ 且永不击中 $0$，概率为 $q(1 - p/q) = q - p$。两者相减立得：\n  $$\\mathbb{P}(M = 0) = \\mathbb{P}(M \\le 0) - \\mathbb{P}(M < 0) = \\frac{q-p}{q} - (q-p) = \\frac{p(q-p)}{q} = \\frac{p(1-2p)}{1-p}, \\quad (0<p<1/2)$$\n  综上：$\\mathbb{P}(M=0) = \\frac{p(1-2p)}{1-p}\\mathbf{1}_{\\{p < 1/2\\}}$。\n\n**(b) 证明 $\\mathbb{P}(p-q < M \\le 1) = 1$ 及有理点原子判定：**\n\n1. 显然 $S_n\\le n \\implies M\\le 1$；由 SLLN，$S_n/n\\to p-q$ a.s.，故 $M \\ge p-q$ a.s.。又由中心极限定理（或重对数律 LIL），$\\limsup_{n\\to\\infty} \\frac{S_n - n(p-q)}{\\sqrt{n}} = +\\infty$ a.s.，故几乎必然存在 $n$ 使 $S_n/n > p-q$，从而 $\\mathbb{P}(M > p-q) = 1$。\n\n2. **并非所有有理数 $x\\in(p-q, 1]$ 均有 $\\mathbb{P}(M = x) > 0$!**\n   首先注意 $S_n$ 与 $n$ 必同奇偶（$S_n \\equiv n \\pmod 2$），因此任意比值 $S_n/n$ 化为最简分数 $a/b$（$b\\ge 1$）时，若 $S_n = k a,\\; n = k b$，则 $k(b-a)$ 必为偶数!特别地，当且仅当 $(a+b)$ 为偶数，或存在偶数倍 $k=2m$（即任意有理数都能写成 $S_{2b}/(2b) = 2a/(2b)$!等等：$2a$ 与 $2b$ 都是偶数，所以任意有理数都能作为 $S_n/n$ 的取值!）。\n   那为何某些有理数 $x$ 的概率仍可为零？检查 $x = a/b$ 若能达到 $M = x$，则前 $n$ 步必须满足 $S_k/k \\le x$ 对所有 $1\\le k\\le n$ 且 $S_n/n = x$!\n   **反例锁定（如 $x = 1/2$ 或任意满足不存在合法路径前缀保持 $\\le x$ 的有理数？检验 $x=1/2$：需要 $n=2m, S_{2m}=m$，例如 $m=1$ 时 $n=2, S_2=1$ 不可能因 $S_2\\in\\{-2,0,2\\}$；$m=2$ 时 $n=4, S_4=2$：路径 $(-1,+1,+1,+1)$ 对应 $S_1/1=-1, S_2/2=0, S_3/3=1/3, S_4/4=1/2$，后续保持 $S_k/k\\le 1/2$，所以 $\\mathbb{P}(M=1/2)>0$!）**\n   那到底有没有 $\\mathbb{P}(M=x)=0$ 的有理点？检验**任意**有理数 $x = r/s \\in (p-q, 1]$（其中 $s\\ge 1, |r|\\le s$）：\n   取 $n = 2s$，令前 $s-r$ 步全取 $-1$，后 $s+r$ 步全取 $+1$!则：\n   - 对 $1\\le k\\le s-r$：$S_k/k = -1 < x$；\n   - 对 $s-r < k \\le 2s$：$S_k = 2k - 2s + (r-s)\\dots$ 准确算：$S_k = -(s-r) + (k - (s-r)) = k - 2(s-r)$，故 $S_k/k = 1 - \\frac{2(s-r)}{k}$ 关于 $k$ **严格单调递增**，在 $k = 2s$ 处达到 $1 - \\frac{2(s-r)}{2s} = \\frac{r}{s} = x$!\n   - 在 $k > 2s$ 之后，只需验证随机游走 $Y_m = S_{2s+m} - S_{2s} = \\sum_{i=2s+1}^{2s+m} X_i$ 满足 $S_{2s+m} \\le x(2s+m) \\iff Y_m \\le x m$ 对一切 $m\\ge 1$ 成立的概率严格为正!因为 $\\mathbb{E}[X_i] = p - q < x$，由强大数定律 $\\sup_{m\\ge 1}(Y_m - x m) < \\infty$ a.s.，只需在 $2s$ 之后再补有限步 $-1$ 压低起点（或在 $n=2Ns$ 处把前 $N(s-r)$ 步全取 $-1$、后 $N(s+r)$ 步全取 $+1$？不对，从 $2s$ 之后若 $Y_m - xm$ 漂移为负，事件 $\\{\\forall m\\ge 1, Y_m \\le xm\\}$ 的概率本就严格为正!证明：由 SLLN 存在 $m_0$ 使 $\\mathbb{P}(\\forall m>m_0, Y_m - xm \\le -m_0) > 0$，而前 $m_0$ 步全走 $-1$ 的概率 $q^{m_0} > 0$ 与后半独立!——等等，前 $m_0$ 步全走 $-1$ 使 $Y_{m_0}=-m_0$，则 $Y_{m_0+j} - x(m_0+j) = -m_0(1+x) + (Y'_{j} - x j)$，故只需 $\\mathbb{P}(\\forall j\\ge 1, Y'_j - xj \\le m_0(1+x)) > 0$，由 SLLN $Y'_j - xj \\to -\\infty$ a.s. 必存在 $m_0$ 使该概率严格 $>0$!）。\n\n**因此对所有有理数 $x \\in (p-q, 1]$ 均有 $\\mathbb{P}(M = x) > 0$!**\n（完整证明结构极度优雅：前 $s-r$ 步全 $-1$、接着 $s+r$ 步全 $+1$ 使 $S_k/k$ 单调升至 $S_{2s}/(2s)=x$，随后借负漂移 $p-q < x$ 构造前 $m_0$ 步全 $-1$ 配合 SLLN 保证后续永远 $\\le x$，独立事件概率乘积严格 $>0$！）",
+      "answerMarkdown": "**严格解析（随机游走最大值、大数定律与有理点原子结构）：**\n\n**(a) 计算 $\\mathbb{P}(M = 0)$：**\n\n- 当 $p \\ge 1/2$ 时：由强大数定律（$p>1/2$ 时 $S_n/n\\to p-q>0$）或对称游走常返性（$p=1/2$ 时 $\\limsup S_n = +\\infty$ a.s.），必存在 $n$ 使 $S_n > 0$，故 $\\mathbb{P}(M > 0) = 1$，从而 $\\mathbb{P}(M = 0) = 0$。\n- 当 $p < 1/2$ 时：事件 $\\{M = 0\\}$ 即 $\\{\\forall n\\ge 1,\\, S_n \\le 0\\} \\cap \\{\\exists n\\ge 1,\\, S_n = 0\\}$。先求不触及正半轴概率：记 $h = \\mathbb{P}(\\forall n\\ge 1, S_n\\le 0)$，按第一步分解：$X_1=-1$ 后从 $-1$ 出发永不击中 $+1$ 的概率为 $1 - \\mathbb{P}_{-1}(\\tau_1 < \\infty)$。由 2020 P3 赌徒破产公式，对 $p<q$ 有 $\\mathbb{P}_0(\\tau_1 < \\infty) = p/q$，由强马尔可夫性 $\\mathbb{P}_{-1}(\\tau_1 < \\infty) = (p/q)^2$，故\n  $$\\mathbb{P}(M \\le 0) = q\\left(1 - \\frac{p^2}{q^2}\\right) = \\frac{q^2 - p^2}{q} = \\frac{q - p}{q}$$\n  另一方面 $\\{M < 0\\} = \\{\\forall n\\ge 1, S_n < 0\\}$（注意由 $S_n/n\\to p-q<0$ 知 $M<0 \\iff \\sup S_n \\le -1$）：第一步 $X_1=-1$ 且永不击中 $0$，概率为 $q(1 - p/q) = q - p$。两者相减立得：\n  $$\\mathbb{P}(M = 0) = \\mathbb{P}(M \\le 0) - \\mathbb{P}(M < 0) = \\frac{q-p}{q} - (q-p) = \\frac{p(q-p)}{q} = \\frac{p(1-2p)}{1-p}, \\quad (0<p<1/2)$$\n  综上：$\\mathbb{P}(M=0) = \\frac{p(1-2p)}{1-p}\\mathbf{1}_{\\{p < 1/2\\}}$。\n\n**(b) 证明 $\\mathbb{P}(p-q < M \\le 1) = 1$ 及有理点原子判定：**\n\n1. 显然 $S_n\\le n \\implies M\\le 1$；由 SLLN，$S_n/n\\to p-q$ a.s.，故 $M \\ge p-q$ a.s.。又由中心极限定理（或重对数律 LIL），$\\limsup_{n\\to\\infty} \\frac{S_n - n(p-q)}{\\sqrt{n}} = +\\infty$ a.s.，故几乎必然存在 $n$ 使 $S_n/n > p-q$，从而 $\\mathbb{P}(M > p-q) = 1$。\n\n2. **结论：对所有有理数 $x \\in (p - q, 1]$，均有 $\\mathbb{P}(M = x) > 0$！**\n\n**严格构造证明：** 任取有理数 $x = r/s \\in (p - q, 1]$，其中整数 $s \\ge 1$ 且 $-s < r \\le s$（因 $p > 0$ 故 $p - q > -1$）。考虑长度为 $2s$ 的确定前缀路径：前 $s - r$ 步全取 $-1$，接下来的 $s + r$ 步全取 $+1$（该前缀事件 $A_1$ 的概率为 $q^{s-r} p^{s+r} > 0$）：\n- 对 $1 \\le k \\le s - r$：$S_k / k = -1 < x$；\n- 对 $s - r < k \\le 2s$：$S_k = -(s - r) + (k - (s - r)) = k - 2(s - r)$，故\n$$\\frac{S_k}{k} = 1 - \\frac{2(s - r)}{k} \\le 1 - \\frac{2(s - r)}{2s} = \\frac{r}{s} = x,$$\n且恰好在 $k = 2s$ 处达到等号 $S_{2s} / (2s) = x$。\n\n在时刻 $2s$ 之后，记独立后续部分和为 $Y_m = S_{2s + m} - S_{2s} = \\sum_{i = 2s + 1}^{2s + m} X_i$（$m \\ge 1$）。保持此后所有均值不超过 $x$ 等价于事件 $A_2 = \\{\\forall\\, m \\ge 1,\\; Y_m - x m \\le 0\\}$。由于 $\\mathbb{E}[X_i - x] = (p - q) - x < 0$，由强大数定律知 $Y_m - x m \\to -\\infty$ a.s.，从而随机上确界 $U := \\sup_{j \\ge 1}(Y'_j - x j) < \\infty$ a.s.。于是存在有限常数 $K > 0$ 使 $\\mathbb{P}(U \\le K) > 0$。取足够大的正整数 $m_0$ 使 $m_0(1 + x) \\ge K$（因 $x > p - q > -1$ 故 $1 + x > 0$），让紧接 $2s$ 后的 $m_0$ 步全取 $-1$（概率 $q^{m_0} > 0$，期间 $Y_m - xm = -m(1+x) \\le 0$），并要求再之后的独立增量 $Y'_j = Y_{m_0 + j} - Y_{m_0}$ 满足 $\\sup_{j \\ge 1}(Y'_j - x j) \\le m_0(1 + x)$（概率 $\\mathbb{P}(U \\le m_0(1+x)) \\ge \\mathbb{P}(U \\le K) > 0$）。在这三个互不重叠时间段事件的交集上必有 $M = x$，由独立性立得\n$$\\mathbb{P}(M = x) \\ge q^{s-r} p^{s+r} \\cdot q^{m_0} \\cdot \\mathbb{P}\\big(U \\le m_0(1+x)\\big) > 0.$$",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -1525,7 +1525,7 @@
           "totalPages": 341
         }
       ],
-      "diagramType": "ps-concentration",
+      "diagramType": "ps-ldp-cramer",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2024-q2-0",
@@ -1595,7 +1595,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2024-q3-0",
@@ -1665,7 +1665,7 @@
           "totalPages": 265
         }
       ],
-      "diagramType": "ps-bayes-kalman",
+      "diagramType": "ps-mcmc-metropolis",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2024-q4-0",
@@ -1876,7 +1876,7 @@
           "totalPages": 461
         }
       ],
-      "diagramType": "ps-markov-bm",
+      "diagramType": "ps-martingale-ost",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2023-q2-0",
@@ -2086,7 +2086,7 @@
           "totalPages": 53
         }
       ],
-      "diagramType": "ps-cr-mle",
+      "diagramType": "ps-james-stein-shrink",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2023-q5-0",
@@ -2368,7 +2368,7 @@
           "totalPages": 461
         }
       ],
-      "diagramType": "ps-markov-bm",
+      "diagramType": "ps-martingale-ost",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2022-q3-0",
@@ -2509,7 +2509,7 @@
           "totalPages": 53
         }
       ],
-      "diagramType": "ps-cr-mle",
+      "diagramType": "ps-james-stein-shrink",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2022-q5-0",
@@ -2751,7 +2751,7 @@
       "score": "20分",
       "stemMarkdown": "### Problem 3 · Almost Sure Convergence Rate $S_n / n^\\alpha \\to 0$ ($\\alpha > 1/2$)\n\nLet $\\{X_n\\}$ be i.i.d. symmetric Rademacher variables with $\\mathbb{P}(X_i = 1) = \\mathbb{P}(X_i = -1) = 1/2$, and $S_n = \\sum_{i=1}^n X_i$. Show that for all $\\alpha > 1/2$,\n$$\\mathbb{P}\\!\\left(\\lim_{n\\to\\infty} \\frac{S_n}{n^\\alpha} = 0\\right) = 1.$$",
       "options": [],
-      "answerMarkdown": "**官方标准解答（$2k$ 阶矩 + Borel–Cantelli 引理）：**\n\n取正整数 $k$，由 Markov 不等式：\n$$\\mathbb{P}\\!\\left(\\left|\\frac{S_n}{n^\\alpha}\\right| \\ge \\frac{1}{n}\\right) = \\mathbb{P}\\!\\left(\\left|\\frac{S_n}{n^\\alpha}\\right|^{2k} \\ge n^{-2k}\\right) \\le \\dots$$\n（或更直接对任意 $\\varepsilon > 0$：$\\mathbb{P}(|S_n|/n^\\alpha \\ge \\varepsilon) \\le \\varepsilon^{-2k} n^{-2k\\alpha}\\mathbb{E}[S_n^{2k}]$；官方解取阈值 $n^{-1/(2k)}$ 使 $\\mathbb{P}(|S_n/n^\\alpha|^{2k}\\ge 1/n)\\le n^{-(2k\\alpha-1)}\\mathbb{E}[S_n^{2k}]$）。\n展开 $\\mathbb{E}[S_n^{2k}] = \\sum_{1\\le i_1,\\dots,i_{2k}\\le n}\\mathbb{E}[X_{i_1}\\cdots X_{i_{2k}}]$：因独立且对称零均值，仅当所有下标均出现偶数次时期望为 $1$（否则为 $0$），故非零项至多有 $(2k)!\\, n^k$ 个，即 $\\mathbb{E}[S_n^{2k}] \\le C_k n^k$。\n代入得 $\\mathbb{P}(|S_n/n^\\alpha|^{2k} \\ge 1/n) \\le C_k n^{-(2k\\alpha - k - 1)}$。选取整数 $k > \\frac{2}{2\\alpha - 1}$ 使得 $2k\\alpha - k - 1 > 1$，级数收敛!由第一 Borel–Cantelli 引理，几乎必然对充分大的 $n$ 有 $|S_n|/n^\\alpha < n^{-1/(2k)} \\to 0$，证毕。（注：用 Hoeffding 不等式 $\\mathbb{P}(|S_n|>\\varepsilon n^\\alpha)\\le 2e^{-\\varepsilon^2 n^{2\\alpha-1}/2}$ 同样一步可求和！）",
+      "answerMarkdown": "**官方标准解答（$2k$ 阶矩 + 第一 Borel–Cantelli 引理）：**\n\n对任意正整数 $k$，选取衰减阈值 $n^{-1/(2k)}$ 并套用 $2k$ 阶 Markov 不等式：\n$$\\mathbb{P}\\!\\left(\\left|\\frac{S_n}{n^\\alpha}\\right| \\ge n^{-\\frac{1}{2k}}\\right) = \\mathbb{P}\\!\\left(\\left|\\frac{S_n}{n^\\alpha}\\right|^{2k} \\ge \\frac{1}{n}\\right) \\le n^{1 - 2k\\alpha}\\,\\mathbb{E}[S_n^{2k}].$$\n展开 $\\mathbb{E}[S_n^{2k}] = \\sum_{1\\le i_1,\\dots,i_{2k}\\le n}\\mathbb{E}[X_{i_1}\\cdots X_{i_{2k}}]$：因 $X_i$ 独立且对称零均值，仅当每个出现的下标都出现偶数次时期望为 $1$（否则为 $0$），从而至多有 $k$ 个互异下标，故存在仅依赖 $k$ 的常数 $C_k \\le (2k)!$ 满足 $\\mathbb{E}[S_n^{2k}] \\le C_k n^k$。代入得：\n$$\\mathbb{P}\\!\\left(\\left|\\frac{S_n}{n^\\alpha}\\right| \\ge n^{-\\frac{1}{2k}}\\right) \\le C_k\\, n^{-(2k\\alpha - k - 1)}.$$\n因为 $\\alpha > \\frac{1}{2}$，只需选取正整数 $k > \\frac{2}{2\\alpha - 1}$ 使得指数 $2k\\alpha - k - 1 > 1$，则右端级数关于 $n$ 收敛。由第一 Borel–Cantelli 引理，几乎必然对一切充分大的 $n$ 均有 $|S_n| / n^\\alpha < n^{-1/(2k)} \\to 0$，证毕。（注：直接用 Hoeffding 不等式 $\\mathbb{P}(|S_n| \\ge \\varepsilon n^\\alpha) \\le 2\\exp(-\\frac{1}{2}\\varepsilon^2 n^{2\\alpha - 1})$ 亦立得级数收敛。）",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -2792,7 +2792,7 @@
           "totalPages": 341
         }
       ],
-      "diagramType": "ps-concentration",
+      "diagramType": "ps-ldp-cramer",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2021-q3-0",
@@ -2862,7 +2862,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2021-q4-0",
@@ -3213,7 +3213,7 @@
           "totalPages": 461
         }
       ],
-      "diagramType": "ps-markov-bm",
+      "diagramType": "ps-martingale-ost",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2020-q3-0",
@@ -3493,7 +3493,7 @@
           "totalPages": 341
         }
       ],
-      "diagramType": "ps-concentration",
+      "diagramType": "ps-ldp-cramer",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2019-ind-q1-0",
@@ -3773,7 +3773,7 @@
           "totalPages": 341
         }
       ],
-      "diagramType": "ps-concentration",
+      "diagramType": "ps-ldp-cramer",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2019-team-q1-0",
@@ -3843,7 +3843,7 @@
           "totalPages": 341
         }
       ],
-      "diagramType": "ps-concentration",
+      "diagramType": "ps-ldp-cramer",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2019-team-q2-0",
@@ -3913,7 +3913,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-wr-2019-team-q3-0",
@@ -4010,9 +4010,9 @@
       "num": 1,
       "type": "问答题",
       "score": "25分",
-      "stemMarkdown": "### Problem 1 · Optimal Sequential Quote Inquiry Decision Rule\n\nThree nearby stores independently quote prices $X_i \\stackrel{\\text{i.i.d.}}{\\sim} \\operatorname{Unif}(100, 150)$ ($i=1,2,3$), and you buy from the lowest-priced store.\n\n(a) Asking the first two stores is free, while asking the third costs \\$3. Show that the expected net saving from always asking the third quote is strictly positive.\n\n(b) Let $Y = \\min\\{X_1, X_2\\}$. Derive the optimal stepwise decision rule: ask the third quote if and only if $Y \\ge c$, and find the exact threshold $c$.\n\n(c) Under this optimal rule (or when asking the third quote), find the probability of ending up saving no money at all.",
+      "stemMarkdown": "### Problem 1 · Optimal Sequential Quote Inquiry Decision Rule\n\nThree nearby stores independently quote prices $X_i \\stackrel{\\text{i.i.d.}}{\\sim} \\operatorname{Unif}(100, 150)$ ($i=1,2,3$), and you buy from the lowest-priced store.\n\n(a) Asking the first two stores is free, while asking the third costs 3 USD. Show that the expected net saving from always asking the third quote is strictly positive.\n\n(b) Let $Y = \\min\\{X_1, X_2\\}$. Derive the optimal stepwise decision rule: ask the third quote if and only if $Y \\ge c$, and find the exact threshold $c$.\n\n(c) Under this optimal rule (or when asking the third quote), find the probability of ending up saving no money at all.",
       "options": [],
-      "answerMarkdown": "**严格解答（顺序统计量 + 最优停时阈值决策）：**\n\n平移记 $U_i = X_i - 100 \\stackrel{\\text{i.i.d.}}{\\sim} \\operatorname{Unif}(0, 50)$。\n\n**(a) 总是询问第 3 家的期望净节省：** $\\mathbb{E}[\\min(U_1,U_2)] = \\frac{50}{3}$，而 $\\mathbb{E}[\\min(U_1,U_2,U_3)] = \\frac{50}{4} = 12.5$。期望价格降幅为 $\\frac{50}{3} - \\frac{50}{4} = \\frac{50}{12} \\approx 4.167 > 3$，扣除询问费 3 美元后净期望收益为 $+\\frac{7}{6} \\approx 1.17 > 0$ 美元。\n\n**(b) 条件最优决策阈值 $c$：** 给定 $Y = \\min(X_1, X_2) = 100 + y$（$y\\in[0,50]$），询问第 3 家的条件期望节省为：\n$$g(y) = \\mathbb{E}[(y - U_3)_+] = \\int_0^y \\frac{y - u}{50}\\,\\mathrm{d}u = \\frac{y^2}{100}$$\n令 $g(y) \\ge 3 \\iff \\frac{y^2}{100} \\ge 3 \\iff y \\ge \\sqrt{300} = 10\\sqrt{3} \\approx 17.32$。故最优阈值：\n$$c = 100 + 10\\sqrt{3} \\approx 117.32$$\n\n**(c) 询问第 3 家后完全未省钱（即 $X_3 \\ge Y - 3$，净支出不降反升或持平；若指价格未降低即 $X_3 \\ge Y$ 则同理）：**\n- 若总去问第 3 家且“价格未降”（$X_3 \\ge \\min(X_1,X_2)$）：由对称性概率为 $\\frac{2}{3}$；若指“净省钱 $\\le 0$”（$X_3 \\ge Y - 3$），则 $\\mathbb{P}(U_3 \\ge Y_0 - 3) = 1 - \\int_3^{50} \\frac{y-3}{50}\\cdot\\frac{2(50-y)}{2500}\\,\\mathrm{d}y = 1 - \\frac{47^3}{3\\cdot 50^3} \\approx 0.723$。\n- 在最优条件规则（仅在 $Y \\ge c$ 时询问）下，给定 $Y \\ge c$ 时 $Y_0 = Y-100$ 的条件密度为 $\\frac{2(50-y)}{(50-y_0)^2}$（$y_0 = 10\\sqrt{3}$）：\n  - 价格完全未低于 $Y$（$X_3\\ge Y$）的条件概率为 $\\mathbb{E}[1 - Y_0/50 \\mid Y_0\\ge y_0] = \\frac{2}{3}\\left(1 - \\frac{y_0}{50}\\right) = \\frac{2}{3}\\left(1 - \\frac{\\sqrt{3}}{5}\\right) \\approx 0.436$；\n  - 净节省 $\\le 0$（$X_3 \\ge Y - 3$）的条件概率为 $\\frac{2}{3}\\left(1 - \\frac{y_0}{50}\\right) + \\frac{3}{50} \\approx 0.496$（口试中把两种口径同时写清最稳妥！）。",
+      "answerMarkdown": "**严格解答（顺序统计量 + 最优停时阈值决策）：**\n\n平移记 $U_i = X_i - 100 \\stackrel{\\text{i.i.d.}}{\\sim} \\operatorname{Unif}(0, 50)$。\n\n**(a) 总是询问第 3 家的期望净节省：** $\\mathbb{E}[\\min(U_1,U_2)] = \\frac{50}{3}$，而 $\\mathbb{E}[\\min(U_1,U_2,U_3)] = \\frac{50}{4} = 12.5$。期望价格降幅为 $\\frac{50}{3} - \\frac{50}{4} = \\frac{50}{12} \\approx 4.167 > 3$，扣除询问费 3 美元后净期望收益为 $+\\frac{7}{6} \\approx 1.17 > 0$ 美元。\n\n**(b) 条件最优决策阈值 $c$：** 给定 $Y = \\min(X_1, X_2) = 100 + y$（$y\\in[0,50]$），询问第 3 家的条件期望节省为：\n$$g(y) = \\mathbb{E}[(y - U_3)_+] = \\int_0^y \\frac{y - u}{50}\\,\\mathrm{d}u = \\frac{y^2}{100}$$\n令 $g(y) \\ge 3 \\iff \\frac{y^2}{100} \\ge 3 \\iff y \\ge \\sqrt{300} = 10\\sqrt{3} \\approx 17.32$。故最优阈值：\n$$c = 100 + 10\\sqrt{3} \\approx 117.32$$\n\n**(c) 询问第 3 家后完全未省钱的概率（同时列出总询问、条件询问与无条件三种情形）：**\n- **若总是询问第 3 家：** “价格未降低”（$X_3 \\ge \\min(X_1,X_2)$）由对称性概率为 $\\frac{2}{3} \\approx 0.667$；“扣除 3 美元询问费后净节省 $\\le 0$”（$X_3 \\ge Y - 3$）的概率为\n$$\\mathbb{P}(U_3 \\ge Y_0 - 3) = 1 - \\int_3^{50} \\frac{y-3}{50}\\cdot\\frac{2(50-y)}{2500}\\,\\mathrm{d}y = 1 - \\frac{47^3}{3\\cdot 50^3} = \\frac{271177}{375000} \\approx 0.723.$$\n- **在最优阈值规则下、条件于确实去询问第 3 家（$Y \\ge c$，即 $Y_0 = Y - 100 \\ge y_0 := 10\\sqrt{3}$）：** 此时 $Y_0$ 的条件密度为 $\\frac{2(50-y)}{(50-y_0)^2}$（$y\\in[y_0, 50]$），故：\n  - 价格未低于 $Y$（$X_3 \\ge Y$）的条件概率为 $\\mathbb{E}[1 - Y_0/50 \\mid Y_0 \\ge y_0] = \\frac{2}{3}\\left(1 - \\frac{y_0}{50}\\right) = \\frac{2}{3}\\left(1 - \\frac{\\sqrt{3}}{5}\\right) \\approx 0.436$；\n  - 净节省 $\\le 0$（$X_3 \\ge Y - 3$，因 $y_0 > 3$ 故 $Y_0 - 3 > 0$ 恒成立）的条件概率为 $\\frac{2}{3}\\left(1 - \\frac{\\sqrt{3}}{5}\\right) + \\frac{3}{50} \\approx 0.496$。\n- **在最优阈值规则下的无条件总概率：** 若 $Y < c$（概率 $1 - (1 - \\frac{\\sqrt{3}}{5})^2 \\approx 0.573$）则不去询问第 3 家、净节省为 $0$；合并两种事件，最终净节省 $\\le 0$ 的无条件概率为 $1 - \\left(1 - \\frac{\\sqrt{3}}{5}\\right)^2\\!\\left(\\frac{1}{3} + \\frac{2\\sqrt{3}}{15} - \\frac{3}{50}\\right) \\approx 0.785$（口试中把上述条件与无条件计算标准分别写清最稳妥）。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -4080,11 +4080,11 @@
       "num": 2,
       "type": "问答题",
       "score": "25分",
-      "stemMarkdown": "### Problem 2 · Lander–Waterman Genome Assembly & Contig Size\n\n$N$ random fragments of length $L$ have left endpoints drawn i.i.d. $\\operatorname{Unif}(0, G)$ ($G \\gg L$), with sequencing coverage $a = \\frac{NL}{G}$. Overlapping fragments merge into maximal contiguous stretches called **contigs**.\n\n(a) To achieve mean covered fraction $0.99$, what approximate minimum coverage $a$ is required?\n\n(b) What is the mean number of contigs?\n\n(c) Prove that the mean contig length is $\\frac{L(e^a - 1)}{a}$.",
+      "stemMarkdown": "### Problem 2 · Lander–Waterman Genome Assembly & Contig Size\n\n$N$ random fragments of length $L$ have left endpoints drawn i.i.d. $\\operatorname{Unif}(0, G)$ ($G \\gg L$), with sequencing coverage $a = \\frac{NL}{G}$. Overlapping fragments merge into maximal contiguous stretches called **contigs**.\n\n![2025 概率统计总决赛第 2 题原卷基因组 Contig 拼接示意图](figures/orig-ps-2025-ind-q2.png)\n\n(a) To achieve mean covered fraction $0.99$, what approximate minimum coverage $a$ is required?\n\n(b) What is the mean number of contigs?\n\n(c) Prove that the mean contig length is $\\frac{L(e^a - 1)}{a}$.",
       "options": [],
       "answerMarkdown": "**严格解答（Lander–Waterman 经典基因组泊松过程模型）：**\n\n当 $G\\gg L$ 时，片段左端点在 $(0,G)$ 上近似构成强度为 $\\lambda = N/G = a/L$ 的齐次泊松过程。\n\n**(a) 99\\% 覆盖率所需最小测序深度 $a$：** 任一碱基位点 $x$ 未被任何片段覆盖，当且仅当区间 $(x-L, x]$ 内无左端点落入，概率为 $(1 - L/G)^N \\approx e^{-NL/G} = e^{-a}$。令 $1 - e^{-a} = 0.99 \\implies e^{-a} = 0.01 \\implies a = \\ln 100 \\approx 4.605$。\n\n**(b) Contig 平均数量：** 每个 contig 唯一对应其最右端片段（即该片段左端点向右长度 $L$ 的区间内没有任何其他片段左端点落入，否则会继续向右合并！）。单个片段成为最右端片段的概率为 $(1-L/G)^{N-1} \\approx e^{-a}$，由期望线性性，contig 平均数量为：\n$$\\mathbb{E}[\\text{Contigs}] = N e^{-a}$$\n\n**(c) 平均 Contig 长度：** 总被覆盖碱基长度的期望为 $G(1 - e^{-a})$；一个 contig 内所有片段的间距近似与总覆盖长度比值一致（更严格地，由更新过程：一个 contig 含 $K\\sim\\operatorname{Geom}(e^{-a})$ 个片段，前 $K-1$ 个条件间距均服从截断在 $[0, L]$ 上的 $\\operatorname{Exp}(\\lambda)$，单个条件间距均值为 $\\frac{\\int_0^L x\\lambda e^{-\\lambda x}\\,\\mathrm{d}x}{1-e^{-\\lambda L}} = \\frac{1}{\\lambda} - \\frac{L e^{-a}}{1-e^{-a}}$，加上最末片段自身长度 $L$）：\n$$\\mathbb{E}[\\text{Contig Length}] = (\\mathbb{E}[K]-1)\\left(\\frac{L}{a} - \\frac{L e^{-a}}{1-e^{-a}}\\right) + L = (e^a - 1)\\left(\\frac{L}{a} - \\frac{L}{e^a - 1}\\right) + L = \\frac{L(e^a - 1)}{a}$$\n（且恰好等于 $\\frac{\\text{总覆盖长度期望 } G(1-e^{-a})}{\\text{Contig 数量期望 } N e^{-a}} = \\frac{G(e^a-1)}{N} = \\frac{L(e^a-1)}{a}$，两法完全吻合！）",
       "hasMermaid": false,
-      "hasDiagram": false,
+      "hasDiagram": true,
       "hasTable": false,
       "hasMath": true,
       "dedupeKey": "2c6bd984e89d",
@@ -4123,7 +4123,7 @@
           "totalPages": 461
         }
       ],
-      "diagramType": "ps-markov-bm",
+      "diagramType": "ps-martingale-ost",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-ind-2025-q2-0",
@@ -4193,7 +4193,7 @@
           "totalPages": 461
         }
       ],
-      "diagramType": "ps-markov-bm",
+      "diagramType": "ps-martingale-ost",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-ind-2025-q3-0",
@@ -4263,7 +4263,7 @@
           "totalPages": 53
         }
       ],
-      "diagramType": "ps-cr-mle",
+      "diagramType": "ps-james-stein-shrink",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-ind-2025-q4-0",
@@ -4292,7 +4292,7 @@
       "score": "25分",
       "stemMarkdown": "### Problem 1 · First Record Exceedance $X_N$ Distribution & Integrability Counterexample\n\nLet $\\{X_i\\}_{i\\ge 0}$ be i.i.d. with continuous density $f$ and CDF $F$. Define $N = \\min\\{n \\ge 1 : X_n > X_0\\}$.\n\n(1) Find the distribution function of $X_N$.\n\n(2) If $\\mathbb{E}|X_0| < \\infty$, is it always true that $\\mathbb{E}|X_N| < \\infty$? Prove it or give a counterexample.",
       "options": [],
-      "answerMarkdown": "**严格解答（条件密度积分 + 帕累托反例）：**\n\n**(1) $X_N$ 的分布函数与密度：** 给定 $X_0 = t$，$X_N$ 恰服从 $X_1$ 在 $(t, \\infty)$ 上的条件分布，密度为 $\\frac{f(x)}{1-F(t)}\\mathbf{1}_{\\{x>t\\}}$。对 $X_0$ 积分得 $X_N$ 的边际密度：\n$$f_{X_N}(x) = \\int_{-\\infty}^{x} \\frac{f(x)}{1-F(t)} f(t)\\,\\mathrm{d}t = f(x)\\big[-\\ln(1 - F(x))\\big]$$\n积分即得 CDF（记 $u=F(x)$）：\n$$F_{X_N}(x) = \\int_0^{F(x)} (-\\ln(1-u))\\,\\mathrm{d}u = F(x) + (1 - F(x))\\ln(1 - F(x))$$\n\n**(2) 不一定!反例：** 因 $f_{X_N}(x) = f(x)(-\\ln(1-F(x)))$ 多了一个对数重尾放大因子 $-\\ln(1-F(x))$，构造密度使 $\\int x f(x)\\,\\mathrm{d}x < \\infty$ 但 $\\int x f(x)(-\\ln(1-F(x)))\\,\\mathrm{d}x = \\infty$!\n取支撑 $[e, \\infty)$ 上生存函数 $1 - F(x) = \\frac{e}{x (\\ln x)^2}$（$x\\ge e$，容易核验其导数对应的密度 $f(x) \\sim \\frac{e}{x^2(\\ln x)^2}$ 满足 $\\mathbb{E}[X_0] = \\int_e^\\infty (1-F(x))\\,\\mathrm{d}x + e < \\infty$!）。\n此时 $-\\ln(1-F(x)) = \\ln x + 2\\ln\\ln x - 1 \\sim \\ln x$，故：\n$$x f_{X_N}(x) \\sim \\frac{e}{x (\\ln x)^2}\\cdot \\ln x = \\frac{e}{x \\ln x}$$\n在 $[e, \\infty)$ 上不可积!因此 $\\mathbb{E}|X_0| < \\infty$ 而 $\\mathbb{E}|X_N| = +\\infty$！",
+      "answerMarkdown": "**严格解答（条件密度积分 + 帕累托反例）：**\n\n**(1) $X_N$ 的分布函数与密度：** 给定 $X_0 = t$，$X_N$ 恰服从 $X_1$ 在 $(t, \\infty)$ 上的条件分布，密度为 $\\frac{f(x)}{1-F(t)}\\mathbf{1}_{\\{x>t\\}}$。对 $X_0$ 积分得 $X_N$ 的边际密度：\n$$f_{X_N}(x) = \\int_{-\\infty}^{x} \\frac{f(x)}{1-F(t)} f(t)\\,\\mathrm{d}t = f(x)\\big[-\\ln(1 - F(x))\\big]$$\n积分即得 CDF（记 $u=F(x)$）：\n$$F_{X_N}(x) = \\int_0^{F(x)} (-\\ln(1-u))\\,\\mathrm{d}u = F(x) + (1 - F(x))\\ln(1 - F(x))$$\n\n**(2) 不一定!反例：** 因 $f_{X_N}(x) = f(x)(-\\ln(1-F(x)))$ 多了一个对数重尾放大因子 $-\\ln(1-F(x))$，构造密度使 $\\int x f(x)\\,\\mathrm{d}x < \\infty$ 但 $\\int x f(x)(-\\ln(1-F(x)))\\,\\mathrm{d}x = \\infty$!\n取支撑 $[e, \\infty)$ 上生存函数 $1 - F(x) = \\frac{e}{x (\\ln x)^2}$（$x\\ge e$，容易验证其导数对应的密度 $f(x) \\sim \\frac{e}{x^2(\\ln x)^2}$ 满足 $\\mathbb{E}[X_0] = \\int_e^\\infty (1-F(x))\\,\\mathrm{d}x + e < \\infty$!）。\n此时 $-\\ln(1-F(x)) = \\ln x + 2\\ln\\ln x - 1 \\sim \\ln x$，故：\n$$x f_{X_N}(x) \\sim \\frac{e}{x (\\ln x)^2}\\cdot \\ln x = \\frac{e}{x \\ln x}$$\n在 $[e, \\infty)$ 上不可积!因此 $\\mathbb{E}|X_0| < \\infty$ 而 $\\mathbb{E}|X_N| = +\\infty$！",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -4333,7 +4333,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-ind-2024-q1-0",
@@ -4403,7 +4403,7 @@
           "totalPages": 461
         }
       ],
-      "diagramType": "ps-markov-bm",
+      "diagramType": "ps-martingale-ost",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-ind-2024-q2-0",
@@ -4473,7 +4473,7 @@
           "totalPages": 461
         }
       ],
-      "diagramType": "ps-markov-bm",
+      "diagramType": "ps-martingale-ost",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-ind-2024-q3-0",
@@ -4543,7 +4543,7 @@
           "totalPages": 132
         }
       ],
-      "diagramType": "ps-np-power",
+      "diagramType": "ps-glrt-wilks",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-ind-2024-q4-0",
@@ -4683,7 +4683,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-ind-2023-q2-0",
@@ -4712,7 +4712,7 @@
       "score": "25分",
       "stemMarkdown": "### Problem 3 · Limiting Law of $\\gcd$ of $k$ Uniform Integers & Coprime Probability\n\nFix $k \\ge 2$ and let $X_{n,1},\\dots,X_{n,k}$ be i.i.d. uniform on $\\{1,\\dots,n\\}$, $Z_n = \\gcd(X_{n,1},\\dots,X_{n,k})$.\n(1) Prove that $Z_n \\xrightarrow{d} Z$ where $\\mathbb{P}(Z = r) \\propto r^{-k}$ for all $r\\in\\mathbb{N}^*$.\n(2) Find $\\lim_{n\\to\\infty} P_n(k) = \\lim_{n\\to\\infty} \\mathbb{P}(Z_n = 1)$.",
       "options": [],
-      "answerMarkdown": "**严格解答（结合上题整除概率极限 + Riemann $\\zeta(k)$）：**\n\n对任意固定正整数 $d\\ge 1$，事件 $\\{d \\mid Z_n\\}$ 等价于 $k$ 个独立变量均被 $d$ 整除，故\n$$\\mathbb{P}(d \\mid Z_n) = \\left(\\frac{\\lfloor n/d \\rfloor}{n}\\right)^k \\xrightarrow{n\\to\\infty} d^{-k}$$\n考察事件 $\\{Z_n = r\\} = \\{r\\mid Z_n\\} \\cap \\bigcap_{p\\text{ 素数}} \\{rp\\nmid Z_n\\}$。对前 $M$ 个素数作有限容斥：\n$$\\mathbb{P}\\!\\left(r\\mid Z_n, \\forall i\\le M, rp_i\\nmid Z_n\\right) = \\sum_{S\\subseteq\\{1,\\dots,M\\}} (-1)^{|S|}\\left(\\frac{\\lfloor n/(r\\prod_{i\\in S} p_i)\\rfloor}{n}\\right)^k \\xrightarrow{n\\to\\infty} r^{-k}\\prod_{i=1}^M (1 - p_i^{-k})$$\n且截断尾误差一致有界（$k\\ge 2$ 时）：\n$$0 \\le \\mathbb{P}(r\\mid Z_n, \\forall i\\le M, rp_i\\nmid Z_n) - \\mathbb{P}(Z_n=r) \\le \\sum_{p > p_M} \\mathbb{P}(rp\\mid Z_n) \\le \\sum_{p>p_M} (rp)^{-k} \\xrightarrow{M\\to\\infty} 0$$\n先令 $n\\to\\infty$ 再令 $M\\to\\infty$，应用 Euler 乘积公式 $\\prod_p (1-p^{-k}) = \\frac{1}{\\zeta(k)}$ 立得：\n$$\\lim_{n\\to\\infty}\\mathbb{P}(Z_n = r) = \\frac{1}{\\zeta(k) r^k} \\quad (r\\in\\mathbb{N}^*), \\qquad \\lim_{n\\to\\infty} P_n(k) = \\frac{1}{\\zeta(k)}.$$",
+      "answerMarkdown": "**严格解答（整除概率极限、有限素数筛与 Riemann $\\zeta(k)$）：**\n\n**(1) 证明 $Z_n \\xrightarrow{d} Z$ 且 $\\mathbb{P}(Z = r) \\propto r^{-k}$（$\\forall r \\in \\mathbb{N}^*$）：**\n\n对任意固定正整数 $d\\ge 1$，事件 $\\{d \\mid Z_n\\}$ 等价于 $k$ 个独立变量均被 $d$ 整除，故\n$$\\mathbb{P}(d \\mid Z_n) = \\left(\\frac{\\lfloor n/d \\rfloor}{n}\\right)^k \\xrightarrow{n\\to\\infty} d^{-k}.$$\n对固定正整数 $r \\in \\mathbb{N}^*$，事件 $\\{Z_n = r\\} = \\{r\\mid Z_n\\} \\cap \\bigcap_{p\\text{ 素数}} \\{rp\\nmid Z_n\\}$。记前 $M$ 个素数为 $p_1, \\dots, p_M$，做有限容斥展开：\n$$\\mathbb{P}\\!\\left(r\\mid Z_n,\\; \\forall i\\le M,\\; rp_i\\nmid Z_n\\right) = \\sum_{S\\subseteq\\{1,\\dots,M\\}} (-1)^{|S|}\\left(\\frac{\\lfloor n/(r\\prod_{i\\in S} p_i)\\rfloor}{n}\\right)^k \\xrightarrow{n\\to\\infty} r^{-k}\\prod_{i=1}^M (1 - p_i^{-k}).$$\n当 $k \\ge 2$ 时，截断尾误差关于 $n$ 一致受收敛级数控制：\n$$0 \\le \\mathbb{P}(r\\mid Z_n,\\; \\forall i\\le M,\\; rp_i\\nmid Z_n) - \\mathbb{P}(Z_n=r) \\le \\sum_{p > p_M} \\mathbb{P}(rp\\mid Z_n) \\le \\sum_{p>p_M} (rp)^{-k} \\xrightarrow{M\\to\\infty} 0.$$\n先令 $n\\to\\infty$ 再令 $M\\to\\infty$，并代入 Euler 乘积恒等式 $\\prod_p (1 - p^{-k}) = \\frac{1}{\\zeta(k)}$，得对每个 $r \\in \\mathbb{N}^*$：\n$$\\lim_{n\\to\\infty}\\mathbb{P}(Z_n = r) = \\frac{1}{\\zeta(k)\\,r^k}.$$\n最后验证总质量归一（紧性，无概率质量逃逸至 $+\\infty$）：\n$$\\sum_{r=1}^{\\infty} \\frac{1}{\\zeta(k)\\,r^k} = \\frac{\\zeta(k)}{\\zeta(k)} = 1.$$\n因此极限点质量构成 $\\mathbb{N}^*$ 上的合法概率分布 $Z$，由 Scheffé 定理（离散分布逐点收敛到合法概率质量函数蕴含全变差收敛与依分布收敛），严格证得 $Z_n \\xrightarrow{d} Z$ 且 $\\mathbb{P}(Z = r) = \\frac{1}{\\zeta(k)} r^{-k} \\propto r^{-k}$。\n\n**(2) 求互素概率极限 $\\lim_{n\\to\\infty} P_n(k)$：**\n\n由第 (1) 问直接取 $r = 1$，因为 $P_n(k) = \\mathbb{P}(Z_n = 1)$，立即得到\n$$\\lim_{n\\to\\infty} P_n(k) = \\lim_{n\\to\\infty} \\mathbb{P}(Z_n = 1) = \\frac{1}{\\zeta(k)}.$$\n（例如 $k = 2$ 时 $\\lim_{n\\to\\infty} P_n(2) = \\frac{1}{\\zeta(2)} = \\frac{6}{\\pi^2} \\approx 0.6079$。）",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -4753,7 +4753,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-ind-2023-q3-0",
@@ -4782,7 +4782,7 @@
       "score": "25分",
       "stemMarkdown": "### Problem 4 · UMVUE & Asymptotic Normality for Independent $X_i \\sim \\operatorname{Poisson}(i\\lambda)$\n\nLet $X_1,\\dots,X_n$ be independent with $X_i \\sim \\operatorname{Poisson}(i\\lambda)$ ($\\lambda > 0$ unknown).\n(1) Find an unbiased estimator of $\\lambda$ and determine whether it is the UMVUE (minimizing MSE among unbiased estimators).\n(2) Is this estimator asymptotically normal?",
       "options": [],
-      "answerMarkdown": "**严格解答（充分完备统计量 + Cramér–Rao 达界 + Lyapunov CLT）：**\n\n**(1) 唯一 UMVUE：** 联合概率分布为\n$$\\mathbb{P}_\\lambda(\\mathbf{X}=\\mathbf{x}) = \\left(\\prod_{i=1}^n \\frac{i^{x_i}}{x_i!}\\right) \\exp\\!\\left(-\\frac{n(n+1)}{2}\\lambda\\right)\\lambda^{\\sum_{i=1}^n x_i}$$\n属于单参数正则指数族，充分完备统计量为 $T = \\sum_{i=1}^n X_i \\sim \\operatorname{Poisson}\\!\\left(\\frac{n(n+1)}{2}\\lambda\\right)$!\n由此直接构造唯一 UMVUE（同时也是 MLE 且严格达到 Cramér–Rao 方差下界 $\\frac{2\\lambda}{n(n+1)}$!）：\n$$\\hat\\lambda_n = \\frac{2}{n(n+1)}\\sum_{i=1}^n X_i$$\n\n**(2) 渐近正态性：** 记 $N_n = \\frac{n(n+1)}{2}\\to\\infty$，因为 $T \\sim \\operatorname{Poisson}(N_n\\lambda)$ 等价于 $N_n$ 个 i.i.d. $\\operatorname{Poisson}(\\lambda)$ 之和，由经典 CLT：\n$$\\sqrt{\\frac{n(n+1)}{2}}(\\hat\\lambda_n - \\lambda) \\xrightarrow{d} N(0, \\lambda) \\qquad \\left(\\text{即 } n(\\hat\\lambda_n - \\lambda) \\xrightarrow{d} N(0, 2\\lambda)\\right)$$\n收敛速率为超常规的 $O(n^{-1})$（而非 $O(n^{-1/2})$），源于信息量 $I_n(\\lambda) = \\frac{n(n+1)}{2\\lambda} \\asymp n^2$！",
+      "answerMarkdown": "**严格解答（充分完备统计量 + Cramér–Rao 达界 + Lyapunov CLT）：**\n\n**(1) 唯一 UMVUE：** 联合概率分布为\n$$\\mathbb{P}_\\lambda(\\mathbf{X}=\\mathbf{x}) = \\left(\\prod_{i=1}^n \\frac{i^{x_i}}{x_i!}\\right) \\exp\\!\\left(-\\frac{n(n+1)}{2}\\lambda\\right)\\lambda^{\\sum_{i=1}^n x_i}$$\n属于单参数正则指数族，充分完备统计量为 $T = \\sum_{i=1}^n X_i \\sim \\operatorname{Poisson}\\!\\left(\\frac{n(n+1)}{2}\\lambda\\right)$!\n由此直接构造唯一 UMVUE（同时也是 MLE 且严格达到 Cramér–Rao 方差下界 $\\frac{2\\lambda}{n(n+1)}$!）：\n$$\\hat\\lambda_n = \\frac{2}{n(n+1)}\\sum_{i=1}^n X_i$$\n\n**(2) 渐近正态性：** 记 $N_n = \\frac{n(n+1)}{2}\\to\\infty$，因为 $T \\sim \\operatorname{Poisson}(N_n\\lambda)$ 等价于 $N_n$ 个 i.i.d. $\\operatorname{Poisson}(\\lambda)$ 之和，由经典 CLT：\n$$\\sqrt{\\frac{n(n+1)}{2}}(\\hat\\lambda_n - \\lambda) \\xrightarrow{d} N(0, \\lambda) \\qquad \\left(\\text{即 } n(\\hat\\lambda_n - \\lambda) \\xrightarrow{d} N(0, 2\\lambda)\\right)$$\n收敛速率为超常规的 $O(n^{-1})$（而不是 $O(n^{-1/2})$），源于信息量 $I_n(\\lambda) = \\frac{n(n+1)}{2\\lambda} \\asymp n^2$！",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -4823,7 +4823,7 @@
           "totalPages": 53
         }
       ],
-      "diagramType": "ps-cr-mle",
+      "diagramType": "ps-james-stein-shrink",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-ind-2023-q4-0",
@@ -4893,7 +4893,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-ind-2022-q1-0",
@@ -5173,7 +5173,7 @@
           "totalPages": 461
         }
       ],
-      "diagramType": "ps-markov-bm",
+      "diagramType": "ps-martingale-ost",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-ov-2025-q2-0",
@@ -5243,7 +5243,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-ov-2024-q1-0",
@@ -5313,7 +5313,7 @@
           "totalPages": 132
         }
       ],
-      "diagramType": "ps-np-power",
+      "diagramType": "ps-glrt-wilks",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-ov-2024-q2-0",
@@ -5342,7 +5342,7 @@
       "score": "50分",
       "stemMarkdown": "### Problem 1 · Bernoulli Convolutions $\\xi = \\sum_{k=1}^\\infty a^k X_k$\n\nLet $X_1, X_2, \\dots$ be i.i.d. symmetric Rademacher ($\\pm 1$ with prob. $1/2$), and $a \\in (0, 1)$. Consider $\\xi = \\sum_{k=1}^\\infty a^k X_k$.\n(1) Prove or disprove that the CDF of $\\xi$ is continuous for all $a\\in(0,1)$.\n(2) Find the distribution of $\\xi$ when $a = 1/2$.\n(3) Identify the distribution of $\\xi$ when $a = 1/3$.",
       "options": [],
-      "answerMarkdown": "**严格解答（Lévy 反集中 / 特征函数积公式 + Cantor 奇异连续律）：**\n\n**(1) 对一切 $a\\in(0,1)$ 分布函数均连续（无原子）！**\n证明：对任意固定 $x\\in\\mathbb{R}$，定义最大原子质量 $M = \\sup_{x\\in\\mathbb{R}} \\mathbb{P}(\\xi = x)$。利用自相似分解 $\\xi = a X_1 + a \\xi'$（$\\xi'\\stackrel{d}{=}\\xi$ 且独立于 $X_1$），得 $\\mathbb{P}(\\xi = x) = \\frac{1}{2}\\mathbb{P}(\\xi' = x/a - 1) + \\frac{1}{2}\\mathbb{P}(\\xi' = x/a + 1)$。若 $M > 0$，由于总质量为 $1$，仅有限个点能取到极大值 $M$；取其中最右端的最大原子点 $x_{\\max}$，则上式迫使 $x_{\\max}/a + 1$ 亦取到原子质量 $M$！但若 $x_{\\max}\\ge 0$ 则 $x_{\\max}/a + 1 > x_{\\max}$ 矛盾；若 $x_{\\max} < 0$ 则对最左端最小原子点 $x_{\\min}$ 得 $x_{\\min}/a - 1 < x_{\\min}$ 亦矛盾！故 $M = 0$，分布函数处处连续！\n\n**(2) $a = 1/2$ 时 $\\xi \\sim \\operatorname{Unif}[-1, 1]$：** 因 $\\frac{1+X_k}{2} \\stackrel{\\text{i.i.d.}}{\\sim} \\operatorname{Bern}(1/2)$ 是 $[0,1]$ 上均匀变量的二进制展开位，故 $\\frac{\\xi + 1}{2} = \\sum_{k=1}^\\infty 2^{-k}\\frac{1+X_k}{2} \\sim \\operatorname{Unif}[0,1] \\implies \\xi \\sim \\operatorname{Unif}[-1,1]$（或用特征函数 $\\prod_{k=1}^\\infty \\cos(t/2^k) = \\frac{\\sin t}{t}$）。\n\n**(3) $a = 1/3$ 时为平移放缩后的 Cantor 奇异连续分布：** $\\frac{\\xi + 1/2}{1} = \\sum_{k=1}^\\infty \\frac{X_k+1}{2\\cdot 3^k} \\dots$ 准确线性变换：$U = \\xi + \\frac{1}{2} = \\sum_{k=1}^\\infty \\frac{1+X_k}{3^k}$ 的三进制展开只含数字 $0$ 与 $2$，即经典的 $[0,1]$ **Cantor 集上的均匀（奇异连续）分布**，故 $\\xi$ 为 $[-\\frac{1}{2}, \\frac{1}{2}]$ 上的 Cantor 分布（连续但无 Lebesgue 密度）。",
+      "answerMarkdown": "**严格解答（Lévy 反集中 / 特征函数积公式 + Cantor 奇异连续律）：**\n\n**(1) 对一切 $a\\in(0,1)$ 分布函数均连续（无原子）！**\n证明：对任意固定 $x\\in\\mathbb{R}$，定义最大原子质量 $M = \\sup_{x\\in\\mathbb{R}} \\mathbb{P}(\\xi = x)$。利用自相似分解 $\\xi = a X_1 + a \\xi'$（$\\xi'\\stackrel{d}{=}\\xi$ 且独立于 $X_1$），得 $\\mathbb{P}(\\xi = x) = \\frac{1}{2}\\mathbb{P}(\\xi' = x/a - 1) + \\frac{1}{2}\\mathbb{P}(\\xi' = x/a + 1)$。若 $M > 0$，由于总质量为 $1$，仅有限个点能取到极大值 $M$；取其中最右端的最大原子点 $x_{\\max}$，则上式迫使 $x_{\\max}/a + 1$ 亦取到原子质量 $M$！但若 $x_{\\max}\\ge 0$ 则 $x_{\\max}/a + 1 > x_{\\max}$ 矛盾；若 $x_{\\max} < 0$ 则对最左端最小原子点 $x_{\\min}$ 得 $x_{\\min}/a - 1 < x_{\\min}$ 亦矛盾！故 $M = 0$，分布函数处处连续！\n\n**(2) $a = 1/2$ 时 $\\xi \\sim \\operatorname{Unif}[-1, 1]$：** 因 $\\frac{1+X_k}{2} \\stackrel{\\text{i.i.d.}}{\\sim} \\operatorname{Bern}(1/2)$ 是 $[0,1]$ 上均匀变量的二进制展开位，故 $\\frac{\\xi + 1}{2} = \\sum_{k=1}^\\infty 2^{-k}\\frac{1+X_k}{2} \\sim \\operatorname{Unif}[0,1] \\implies \\xi \\sim \\operatorname{Unif}[-1,1]$（或用特征函数 $\\prod_{k=1}^\\infty \\cos(t/2^k) = \\frac{\\sin t}{t}$）。\n\n**(3) $a = 1/3$ 时为平移放缩后的 Cantor 奇异连续分布：** 利用 $\\sum_{k=1}^\\infty 3^{-k} = \\frac{1}{2}$，平移构造 $U = \\xi + \\frac{1}{2} = \\sum_{k=1}^\\infty \\frac{1+X_k}{3^k}$ 的三进制展开只含数字 $0$ 与 $2$，即经典的 $[0,1]$ **Cantor 集上的均匀（奇异连续）分布**，故 $\\xi$ 为 $[-\\frac{1}{2}, \\frac{1}{2}]$ 上的 Cantor 分布（连续但无 Lebesgue 密度）。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -5453,7 +5453,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-ov-2023-q2-0",
@@ -5523,7 +5523,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-ov-2022-q1-0",
@@ -5593,7 +5593,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-ov-2022-q2-0",
@@ -5663,7 +5663,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-tm-2025-q1-0",
@@ -5733,7 +5733,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-tm-2025-q2-0",
@@ -5873,7 +5873,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-tm-2024-q1-0",
@@ -6083,7 +6083,7 @@
           "totalPages": 341
         }
       ],
-      "diagramType": "ps-concentration",
+      "diagramType": "ps-ldp-cramer",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-tm-2023-q1-0",
@@ -6153,7 +6153,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-tm-2023-q2-0",
@@ -6182,7 +6182,7 @@
       "score": "33分",
       "stemMarkdown": "### Problem 3 · Estimation & Asymptotics for $X_k \\sim \\operatorname{Unif}[0, e^{k\\theta}]$\n\nLet $X_1, X_2, \\dots$ be independent with $X_k \\sim \\operatorname{Unif}[0, e^{k\\theta}]$ ($\\theta \\in \\mathbb{R}$ unknown).\n(1) Find an unbiased estimator of $\\theta$.\n(2) Derive its asymptotic distribution as $n\\to\\infty$.",
       "options": [],
-      "answerMarkdown": "**严格解答（对数变换化为位移指数分布 + 非正态极值/线性无偏估计对比）：**\n\n令 $Y_k = \\ln X_k$，因为 $X_k / e^{k\\theta} \\stackrel{\\text{i.i.d.}}{\\sim} \\operatorname{Unif}(0,1)$，有\n$$Y_k = k\\theta - E_k, \\qquad E_k \\stackrel{\\text{i.i.d.}}{\\sim} \\operatorname{Exp}(1)$$\n因此 $\\mathbb{E}[Y_k] = k\\theta - 1$，$\\operatorname{Var}(Y_k) = 1$。\n\n**方案 A（基于最小充分统计量 $M_n = \\max_{1\\le k\\le n} \\frac{\\ln X_k}{k}$ 的超高速极值估计，收敛速度 $O(n^{-2})$!）：**\n联合支撑条件 $X_k \\le e^{k\\theta}\\;(\\forall k\\le n) \\iff \\theta \\ge M_n := \\max_{1\\le k\\le n}\\frac{Y_k}{k} = \\theta - \\min_{1\\le k\\le n}\\frac{E_k}{k}$!\n因为 $E_k/k \\sim \\operatorname{Exp}(k)$ 相互独立，其最小值精确服从指数分布：\n$$\\min_{1\\le k\\le n} \\frac{E_k}{k} \\sim \\operatorname{Exp}\\!\\left(\\sum_{k=1}^n k\\right) = \\operatorname{Exp}\\!\\left(\\frac{n(n+1)}{2}\\right)$$\n于是立即构造出**基于最小充分统计量的无偏估计量**（实为 UMVUE!）：\n$$\\hat\\theta_n = \\max_{1\\le k\\le n}\\frac{\\ln X_k}{k} + \\frac{2}{n(n+1)}$$\n检验无偏性：$\\mathbb{E}[\\hat\\theta_n] = \\theta - \\frac{2}{n(n+1)} + \\frac{2}{n(n+1)} = \\theta$!\n**精确分布与渐近分布：** 对任意 $n\\ge 1$，\n$$\\frac{n(n+1)}{2}(\\hat\\theta_n - \\theta) \\stackrel{d}{=} 1 - E, \\qquad E\\sim\\operatorname{Exp}(1)$$\n（负指数平移分布，密度 $e^{x-1}\\mathbf{1}_{\\{x\\le 1\\}}$，且方差为 $O(n^{-4})$，远优于任何线性估计的 $O(n^{-3})$ 方差!）。\n\n**方案 B（备选：线性回归无偏估计）：** 令 $\\tilde\\theta_n = \\frac{\\sum_{k=1}^n k(Y_k + 1)}{\\sum_{k=1}^n k^2}$，无偏且由 Lyapunov CLT 得 $n^{3/2}(\\tilde\\theta_n - \\theta) \\xrightarrow{d} N(0, 3)$。口试同时亮出方案 A（$O(n^{-2})$ 非正则极值超速率 UMVUE）与方案 B（$O(n^{-3/2})$ 渐近正态），必获评委满分盛赞！",
+      "answerMarkdown": "**严格解答（对数变换化为位移指数分布 + 非正则极值 UMVUE 与线性无偏估计对比）：**\n\n令 $Y_k = \\ln X_k$。因为 $X_k / e^{k\\theta} \\stackrel{\\text{i.i.d.}}{\\sim} \\operatorname{Unif}(0,1)$，所以 $E_k := -\\ln(X_k / e^{k\\theta}) \\stackrel{\\text{i.i.d.}}{\\sim} \\operatorname{Exp}(1)$，从而\n$$Y_k = k\\theta - E_k, \\qquad \\mathbb{E}[Y_k] = k\\theta - 1, \\qquad \\operatorname{Var}(Y_k) = 1.$$\n\n**(1) 构造 $\\theta$ 的无偏估计量：**\n\n- **最优方案（基于最小充分完备统计量的 UMVUE，方差阶 $O(n^{-4})$）：** 联合支撑条件 $X_k \\le e^{k\\theta}\\;(\\forall k\\le n)$ 等价于 $\\theta \\ge M_n := \\max_{1\\le k\\le n}\\frac{Y_k}{k} = \\theta - \\min_{1\\le k\\le n}\\frac{E_k}{k}$。由于 $E_k/k \\sim \\operatorname{Exp}(k)$ 相互独立，其最小值精确服从指数分布：\n$$\\theta - M_n = \\min_{1\\le k\\le n} \\frac{E_k}{k} \\sim \\operatorname{Exp}\\!\\left(\\sum_{k=1}^n k\\right) = \\operatorname{Exp}\\!\\left(\\frac{n(n+1)}{2}\\right).$$\n因此 $\\mathbb{E}[\\theta - M_n] = \\frac{2}{n(n+1)}$，修正偏倚后立得基于最小充分完备统计量 $M_n$ 的无偏估计量（唯一 UMVUE）：\n$$\\hat\\theta_n = \\max_{1\\le k\\le n}\\frac{\\ln X_k}{k} + \\frac{2}{n(n+1)}, \\qquad \\mathbb{E}[\\hat\\theta_n] = \\theta.$$\n- **备选方案（加权线性无偏估计量，方差阶 $O(n^{-3})$）：** 由 $\\mathbb{E}[Y_k + 1] = k\\theta$，构造最小二乘线性无偏估计量：\n$$\\tilde\\theta_n = \\frac{\\sum_{k=1}^n k(Y_k + 1)}{\\sum_{k=1}^n k^2} = \\frac{6}{n(n+1)(2n+1)}\\sum_{k=1}^n k(\\ln X_k + 1), \\qquad \\mathbb{E}[\\tilde\\theta_n] = \\theta.$$\n\n**(2) 推导渐近分布（$n \\to \\infty$）：**\n\n- **对于最优 UMVUE $\\hat\\theta_n$（超速率 $O(n^{-2})$ 非正态极值分布）：** 由第 (1) 问中 $\\frac{n(n+1)}{2}(\\theta - M_n) \\sim \\operatorname{Exp}(1)$ 对一切有限样本 $n \\ge 1$ 精确成立，立得精确与渐近分布均为平移负指数分布：\n$$\\frac{n(n+1)}{2}(\\hat\\theta_n - \\theta) \\stackrel{d}{=} 1 - E \\xrightarrow{d} 1 - E, \\qquad E \\sim \\operatorname{Exp}(1),$$\n其极限密度为 $f(x) = e^{x - 1}\\mathbf{1}_{(-\\infty, 1]}(x)$，且 $\\operatorname{Var}(\\hat\\theta_n) = \\frac{4}{n^2(n+1)^2} = O(n^{-4})$。\n- **对于线性无偏估计量 $\\tilde\\theta_n$（$O(n^{-3/2})$ 渐近正态分布）：** 记 $S_n = \\sum_{k=1}^n k^2 = \\frac{n(n+1)(2n+1)}{6} \\sim \\frac{n^3}{3}$，有 $\\tilde\\theta_n - \\theta = \\frac{1}{S_n}\\sum_{k=1}^n k(1 - E_k)$。检验三阶 Lyapunov 条件：$\\frac{\\sum_{k=1}^n k^3 \\mathbb{E}|1-E_k|^3}{S_n^{3/2}} = O\\!\\left(\\frac{n^4}{n^{9/2}}\\right) = O(n^{-1/2}) \\to 0$，故由 Lyapunov 中心极限定理得：\n$$n^{3/2}(\\tilde\\theta_n - \\theta) \\xrightarrow{d} N(0, 3).$$",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -6223,7 +6223,7 @@
           "totalPages": 53
         }
       ],
-      "diagramType": "ps-cr-mle",
+      "diagramType": "ps-james-stein-shrink",
       "verbatimFolios": [
         {
           "id": "vf-ps-fin-tm-2023-q3-0",
@@ -6317,7 +6317,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch1-q1-0",
@@ -6693,7 +6693,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch1-q5-0",
@@ -6787,7 +6787,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch1-q6-0",
@@ -6881,7 +6881,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch1-q7-0",
@@ -6975,7 +6975,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch1-q8-0",
@@ -7069,7 +7069,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch1-q9-0",
@@ -7163,7 +7163,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-clt-conv",
+      "diagramType": "ps-copula-tail",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch1-q10-0",
@@ -7303,7 +7303,7 @@
           "text": "$\\sinh(\\lambda M) / (\\lambda M)$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n**严格凸性证明（2020 半决赛第 1 题完整链路）：**\n1. **割线凸性导出精确 $\\cosh(\\lambda M)$ 上界：** 固定任意 $\\lambda \\in \\mathbb{R}$，函数 $g(x) = e^{\\lambda x}$ 是严格凸函数。对于任意 $x \\in [-M, M]$，可将其写成两端点的凸组合：\n$$x = \\frac{M + x}{2M}\\cdot M + \\frac{M - x}{2M}\\cdot (-M).$$\n由凸性不等式直接得到逐点割线上界：\n$$e^{\\lambda x} \\le \\frac{M + x}{2M} e^{\\lambda M} + \\frac{M - x}{2M} e^{-\\lambda M} = \\cosh(\\lambda M) + \\frac{x}{M}\\sinh(\\lambda M).$$\n代入随机变量 $X \\in [-M, M]$ 并两边取期望，利用零均值条件 $\\mathbb{E}[X] = 0$ 精确消去线性项，立得最紧对称区间上界\n$$\\mathbb{E}\\big[e^{\\lambda X}\\big] \\le \\cosh(\\lambda M),$$\n且当 $X$ 服从对称两点 Rademacher 分布 $\\mathbb{P}(X = \\pm M) = \\frac{1}{2}$ 时严格取等号！\n2. **幂级数比较导出次高斯界 $e^{\\lambda^2 M^2 / 2}$：** 展开双曲余弦与高斯指数的 Taylor 级数，对所有 $k \\ge 0$ 检验阶乘不等式 $(2k)! \\ge 2^k k!$（因为 $(2k)! = (2k)(2k-1)\\cdots 1 \\ge (2k)(2k-2)\\cdots 2 = 2^k k!$）：\n$$\\cosh(u) = \\sum_{k=0}^{\\infty} \\frac{u^{2k}}{(2k)!} \\le \\sum_{k=0}^{\\infty} \\frac{u^{2k}}{2^k k!} = \\exp\\!\\left(\\frac{u^2}{2}\\right), \\qquad \\forall\\, u \\in \\mathbb{R}.$$\n代入 $u = \\lambda M$ 即证 $\\mathbb{E}[e^{\\lambda X}] \\le \\cosh(\\lambda M) \\le e^{\\lambda^2 M^2 / 2}$。\n\n**干扰项排除：** A 在大 $|\\lambda|$ 时多项式增长小于指数增长，在 $X = \\pm M$ 上失效；C 在 $\\lambda \\to 0$ 时一次项为 $\\lambda M \\ne 0$，严重松弛且丢失次高斯二次项；D 是 $\\operatorname{Unif}[-M, M]$ 的精确 MGF，小于两点 Rademacher 分布的 $\\cosh(\\lambda M)$，不能控制一般有界变量。",
+      "answerMarkdown": "**正确答案：B**\n\n**严格凸性证明（2020 半决赛第 1 题完整推导）：**\n1. **割线凸性导出精确 $\\cosh(\\lambda M)$ 上界：** 固定任意 $\\lambda \\in \\mathbb{R}$，函数 $g(x) = e^{\\lambda x}$ 是严格凸函数。对于任意 $x \\in [-M, M]$，可将其写成两端点的凸组合：\n$$x = \\frac{M + x}{2M}\\cdot M + \\frac{M - x}{2M}\\cdot (-M).$$\n由凸性不等式直接得到逐点割线上界：\n$$e^{\\lambda x} \\le \\frac{M + x}{2M} e^{\\lambda M} + \\frac{M - x}{2M} e^{-\\lambda M} = \\cosh(\\lambda M) + \\frac{x}{M}\\sinh(\\lambda M).$$\n代入随机变量 $X \\in [-M, M]$ 并两边取期望，利用零均值条件 $\\mathbb{E}[X] = 0$ 精确消去线性项，立得最紧对称区间上界\n$$\\mathbb{E}\\big[e^{\\lambda X}\\big] \\le \\cosh(\\lambda M),$$\n且当 $X$ 服从对称两点 Rademacher 分布 $\\mathbb{P}(X = \\pm M) = \\frac{1}{2}$ 时严格取等号！\n2. **幂级数比较导出次高斯界 $e^{\\lambda^2 M^2 / 2}$：** 展开双曲余弦与高斯指数的 Taylor 级数，对所有 $k \\ge 0$ 检验阶乘不等式 $(2k)! \\ge 2^k k!$（因为 $(2k)! = (2k)(2k-1)\\cdots 1 \\ge (2k)(2k-2)\\cdots 2 = 2^k k!$）：\n$$\\cosh(u) = \\sum_{k=0}^{\\infty} \\frac{u^{2k}}{(2k)!} \\le \\sum_{k=0}^{\\infty} \\frac{u^{2k}}{2^k k!} = \\exp\\!\\left(\\frac{u^2}{2}\\right), \\qquad \\forall\\, u \\in \\mathbb{R}.$$\n代入 $u = \\lambda M$ 即证 $\\mathbb{E}[e^{\\lambda X}] \\le \\cosh(\\lambda M) \\le e^{\\lambda^2 M^2 / 2}$。\n\n**干扰项排除：** A 在大 $|\\lambda|$ 时多项式增长小于指数增长，在 $X = \\pm M$ 上失效；C 在 $\\lambda \\to 0$ 时一次项为 $\\lambda M \\ne 0$，严重松弛且丢失次高斯二次项；D 是 $\\operatorname{Unif}[-M, M]$ 的精确 MGF，小于两点 Rademacher 分布的 $\\cosh(\\lambda M)$，不能控制一般有界变量。",
       "answerKeys": [
         "B"
       ],
@@ -7539,7 +7539,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-concentration",
+      "diagramType": "ps-ldp-cramer",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch2-q4-0",
@@ -7633,7 +7633,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-concentration",
+      "diagramType": "ps-ldp-cramer",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch2-q5-0",
@@ -7821,7 +7821,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-concentration",
+      "diagramType": "ps-ldp-cramer",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch2-q7-0",
@@ -8009,7 +8009,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-concentration",
+      "diagramType": "ps-ldp-cramer",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch2-q9-0",
@@ -8197,7 +8197,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-markov-bm",
+      "diagramType": "ps-martingale-ost",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch3-q1-0",
@@ -8291,7 +8291,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-markov-bm",
+      "diagramType": "ps-martingale-ost",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch3-q2-0",
@@ -8385,7 +8385,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-markov-bm",
+      "diagramType": "ps-martingale-ost",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch3-q3-0",
@@ -8573,7 +8573,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-markov-bm",
+      "diagramType": "ps-martingale-ost",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch3-q5-0",
@@ -8761,7 +8761,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-markov-bm",
+      "diagramType": "ps-martingale-ost",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch3-q7-0",
@@ -9231,7 +9231,7 @@
           "totalPages": 774
         }
       ],
-      "diagramType": "ps-cr-mle",
+      "diagramType": "ps-james-stein-shrink",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch4-q2-0",
@@ -9419,7 +9419,7 @@
           "totalPages": 774
         }
       ],
-      "diagramType": "ps-cr-mle",
+      "diagramType": "ps-james-stein-shrink",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch4-q4-0",
@@ -9513,7 +9513,7 @@
           "totalPages": 774
         }
       ],
-      "diagramType": "ps-cr-mle",
+      "diagramType": "ps-james-stein-shrink",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch4-q5-0",
@@ -9701,7 +9701,7 @@
           "totalPages": 774
         }
       ],
-      "diagramType": "ps-cr-mle",
+      "diagramType": "ps-james-stein-shrink",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch4-q7-0",
@@ -9983,7 +9983,7 @@
           "totalPages": 774
         }
       ],
-      "diagramType": "ps-cr-mle",
+      "diagramType": "ps-james-stein-shrink",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch4-q10-0",
@@ -10171,7 +10171,7 @@
           "totalPages": 774
         }
       ],
-      "diagramType": "ps-np-power",
+      "diagramType": "ps-glrt-wilks",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch5-q2-0",
@@ -10265,7 +10265,7 @@
           "totalPages": 774
         }
       ],
-      "diagramType": "ps-np-power",
+      "diagramType": "ps-glrt-wilks",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch5-q3-0",
@@ -10453,7 +10453,7 @@
           "totalPages": 774
         }
       ],
-      "diagramType": "ps-np-power",
+      "diagramType": "ps-glrt-wilks",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch5-q5-0",
@@ -10735,7 +10735,7 @@
           "totalPages": 774
         }
       ],
-      "diagramType": "ps-np-power",
+      "diagramType": "ps-glrt-wilks",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch5-q8-0",
@@ -11205,7 +11205,7 @@
           "totalPages": 677
         }
       ],
-      "diagramType": "ps-bayes-kalman",
+      "diagramType": "ps-james-stein-shrink",
       "verbatimFolios": [
         {
           "id": "vf-ps-drill-ch6-q3-0",
@@ -11942,7 +11942,7 @@
           "totalPages": 495
         }
       ],
-      "diagramType": "ps-concentration"
+      "diagramType": "ps-ldp-cramer"
     },
     {
       "id": "ps-fin-ind-2021-q2",
@@ -12012,7 +12012,7 @@
       "score": "20分",
       "stemMarkdown": "### Problem 3 · Black-Node Paths on a Binary Tree, Cramér Threshold and Second-Moment Method (2021 Individual)\n\nA binary tree is a tree in which each node has exactly two descendants. Suppose that each node of the tree is coloured black with probability $p \\in (0, 1)$, and white otherwise, independently of all other nodes. For any path $\\pi$ containing $n$ nodes beginning at the root of the tree, let $B(\\pi)$ be the number of black nodes in $\\pi$, and let $X_n(k)$ be the number of such paths $\\pi$ for which $B(\\pi) \\ge k$.\n\n(1) Show that there exists a critical threshold $\\beta_c \\in [p, 1]$ such that\n$$\\lim_{n \\to \\infty} \\mathbb{E}\\big[X_n(\\beta n)\\big] = \\begin{cases} 0, & \\text{if } \\beta > \\beta_c, \\\\ \\infty, & \\text{if } \\beta < \\beta_c. \\end{cases}$$\nHow is the value of $\\beta_c$ determined?\n\n(2) For $\\beta \\ne \\beta_c$, find the limit $\\lim_{n \\to \\infty} \\mathbb{P}\\big(X_n(\\beta n) \\ge 1\\big)$.",
       "options": [],
-      "answerMarkdown": "**解析与严格证明：**\n\n**(1) 期望相变阈值 $\\beta_c$ 的存在性与 Cramér 速率函数刻画：**\n\n从根节点出发且包含 $n$ 个节点的路径共经过 $n-1$ 次二选一分叉，因此路径总数为 $2^{n-1}$。对任意固定路径 $\\pi$，其上黑节点总数 $B(\\pi)$ 与 $S_n = \\sum_{i=1}^n Y_i$ 同分布，其中 $Y_1, \\dots, Y_n \\stackrel{\\text{i.i.d.}}{\\sim} \\operatorname{Bernoulli}(p)$。由期望线性性，\n$$\\mathbb{E}\\big[X_n(\\beta n)\\big] = 2^{n-1}\\,\\mathbb{P}(S_n \\ge \\beta n).$$\n若 $\\beta \\le p$，由中心极限定理知 $\\liminf_{n\\to\\infty}\\mathbb{P}(S_n \\ge \\beta n) \\ge \\frac{1}{2}$，立得 $\\mathbb{E}[X_n(\\beta n)] \\to \\infty$。若 $\\beta \\in [p, 1)$，单步对数矩母函数为 $\\Lambda(t) = \\ln(1 - p + p e^t)$，其 Legendre–Fenchel 变换即二元相对熵\n$$I_p(\\beta) = \\sup_{t > 0}\\big\\{t\\beta - \\Lambda(t)\\big\\} = \\beta \\ln\\frac{\\beta}{p} + (1 - \\beta)\\ln\\frac{1 - \\beta}{1 - p}.$$\n由 Cramér 大偏差定理，对 $\\beta \\in [p, 1)$ 成立精确指数速率：\n$$\\lim_{n\\to\\infty} \\mathbb{P}(S_n \\ge \\beta n)^{1/n} = \\exp\\!\\big(-I_p(\\beta)\\big) = \\left(\\frac{p}{\\beta}\\right)^{\\beta}\\left(\\frac{1-p}{1-\\beta}\\right)^{1-\\beta}.$$\n定义增长因子\n$$\\gamma(\\beta) = 2 e^{-I_p(\\beta)} = 2 \\left(\\frac{p}{\\beta}\\right)^{\\beta}\\left(\\frac{1-p}{1-\\beta}\\right)^{1-\\beta}, \\qquad \\beta \\in [p, 1],$$\n其中在端点取极限 $\\gamma(1) = 2p$。计算导数 $\\frac{\\mathrm{d}}{\\mathrm{d}\\beta}\\ln \\gamma(\\beta) = -\\ln\\frac{\\beta(1-p)}{(1-\\beta)p} < 0$ 对一切 $\\beta \\in (p, 1)$ 成立，故 $\\gamma(\\beta)$ 在 $[p, 1]$ 上严格单调递减，且 $\\gamma(p) = 2 > 1$。\n- 若 $p < \\frac{1}{2}$，则 $\\gamma(1) = 2p < 1 < 2 = \\gamma(p)$，由介值定理与严格单调性存在唯一 $\\beta_c \\in (p, 1)$ 使 $\\gamma(\\beta_c) = 1$，等价于方程 $I_p(\\beta_c) = \\ln 2$。\n- 若 $p \\ge \\frac{1}{2}$，则对一切 $\\beta \\in [p, 1)$ 均有 $\\gamma(\\beta) > 2p \\ge 1$，取 $\\beta_c = 1$（此时 $\\beta > 1$ 时 $X_n(\\beta n) \\equiv 0$）。\n因为 $\\mathbb{E}[X_n(\\beta n)] = \\frac{1}{2}\\big(\\gamma(\\beta) + o(1)\\big)^n$，所以当 $\\beta > \\beta_c$ 时 $\\gamma(\\beta) < 1$ 导出 $\\mathbb{E}[X_n(\\beta n)] \\to 0$；当 $\\beta < \\beta_c$ 时 $\\gamma(\\beta) > 1$ 导出 $\\mathbb{E}[X_n(\\beta n)] \\to \\infty$。\n\n**(2) 存在高密度黑路径的 0–1 极限与 Paley–Zygmund 二阶矩放大：**\n\n情形一：$\\beta > \\beta_c$。由 Markov 不等式直接得\n$$\\mathbb{P}\\big(X_n(\\beta n) \\ge 1\\big) \\le \\mathbb{E}\\big[X_n(\\beta n)\\big] \\xrightarrow{n\\to\\infty} 0.$$\n\n情形二：$\\beta < \\beta_c$。令 $N = X_n(\\beta n) = \\sum_{\\pi} I_\\pi$，其中 $I_\\pi = \\mathbf{1}_{\\{B(\\pi) \\ge \\beta n\\}}$。按路径对称性固定最左路径 $L$，并将与 $L$ 恰好共享前 $m$ 个节点（$1 \\le m \\le n-1$）的路径归为一组，每组恰有 $2^{n-m-1}$ 条路径，于是\n$$\\mathbb{E}[N^2] = \\mathbb{E}[N] + 2^{n-1} \\sum_{m=1}^{n-1} 2^{n-m-1}\\,\\mathbb{E}[I_L I_{M_m}],$$\n其中 $M_m$ 是与 $L$ 恰好共享 $m$ 个公共节点的固定路径。令 $T_{n-m} \\sim \\operatorname{Bin}(n-m, p)$ 表示 $M_m \\setminus L$ 上的黑节点数。由于公共段最多贡献 $m$ 个黑节点，且与 $M_m \\setminus L$ 独立，故\n$$\\mathbb{E}[I_{M_m} \\mid I_L = 1] \\le \\mathbb{P}(T_{n-m} \\ge \\beta n - m).$$\n另一方面，令 $m$ 个公共节点全为黑色这一特定事件发生，立刻给出下界\n$$\\mathbb{E}[I_{M_m}] = \\mathbb{P}(T_n \\ge \\beta n) \\ge p^m \\mathbb{P}(T_{n-m} \\ge \\beta n - m).$$\n联立两式即得关键相关性上界 $\\mathbb{E}[I_L I_{M_m}] \\le p^{-m}\\mathbb{E}[I_L]\\mathbb{E}[I_{M_m}]$。代入二阶矩展式并套用 Paley–Zygmund 不等式：\n$$\\mathbb{E}[N^2] \\le \\mathbb{E}[N] + \\frac{1}{2}\\big(\\mathbb{E}[N]\\big)^2 \\sum_{m=1}^{n-1} (2p)^{-m}, \\qquad \\mathbb{P}(N \\ge 1) \\ge \\frac{1}{\\mathbb{E}[N]^{-1} + \\frac{1}{2}\\sum_{m=1}^{n-1}(2p)^{-m}}.$$\n注意当 $p > \\frac{1}{2}$ 时，几何级数 $\\sum_{m=1}^{\\infty}(2p)^{-m} = \\frac{1}{2p-1} < \\infty$，结合 $\\mathbb{E}[N] \\to \\infty$ 立即得到一致正下界 $\\mathbb{P}(X_n(\\beta n) \\ge 1) \\ge c(\\beta) > 0$。当 $p \\le \\frac{1}{2}$ 时，$2p \\le 1$ 会使上述粗放上界中的级数发散，须改用更精细的条件分解：对共享前 $m$ 个节点恰有 $j$ 个黑节点求和，记 $q_n(k) = \\mathbb{P}(S_n \\ge k)$，利用对数凹性与最优指数倾斜 $t^*$（满足 $\\Lambda'(t^*) = \\beta$），有 $\\mathbb{P}(S_{n-m} \\ge \\beta n - j) \\le e^{-t^*(\\beta n - j) + (n-m)\\Lambda(t^*)}$，从而\n$$\\frac{\\mathbb{E}[I_L I_{M_m}]}{\\mathbb{E}[I_L]^2} \\le \\frac{\\sum_{j=0}^m \\binom{m}{j} p^j (1-p)^{m-j} e^{2 t^* j} e^{-2 t^* \\beta n + 2(n-m)\\Lambda(t^*)}}{e^{-2 n I_p(\\beta) + o(n)}} = \\left(e^{I_p(\\beta)} \\frac{1 - p + p e^{2t^*}}{e^{2\\Lambda(t^*)}}\\right)^m \\cdot e^{o(n)}.$$\n更简洁的统一放大技巧适用于所有 $p \\in (0, 1)$ 与 $\\beta < \\beta_c$：对任意足够小的 $\\varepsilon > 0$ 满足 $\\beta + \\varepsilon < \\beta_c$，固定深度 $m$，树中深度为 $m$ 的 $2^m$ 个子树彼此完全独立。每棵子树内长度为 $n-m$ 的路径一旦满足黑节点数不少于 $(\\beta + \\varepsilon)(n-m)$，只要 $n \\ge \\frac{\\beta+\\varepsilon}{\\varepsilon}m$ 就有 $(\\beta+\\varepsilon)(n-m) > \\beta n$，从而原路径必满足 $B(\\pi) \\ge \\beta n$。只要对每棵子树验证了一致正概率下界 $c(\\beta+\\varepsilon) > 0$（对 $p > 1/2$ 已由上方给出；对 $p \\le 1/2$ 则由倾斜二阶矩中比值严格小于 $2$ 在 $m$ 处几何收敛给出），即有\n$$\\mathbb{P}\\big(X_n(\\beta n) = 0\\big) \\le \\big(1 - c(\\beta + \\varepsilon)\\big)^{2^m}.$$\n依次令 $n \\to \\infty$ 与 $m \\to \\infty$，得 $\\lim_{n\\to\\infty}\\mathbb{P}(X_n(\\beta n) = 0) = 0$。综上，\n$$\\lim_{n\\to\\infty} \\mathbb{P}\\big(X_n(\\beta n) \\ge 1\\big) = \\begin{cases} 0, & \\text{if } \\beta > \\beta_c, \\\\ 1, & \\text{if } \\beta < \\beta_c. \\end{cases}$$",
+      "answerMarkdown": "**解析与严格证明：**\n\n**(1) 期望相变阈值 $\\beta_c$ 的存在性与 Cramér 速率函数刻画：**\n\n从根节点出发且包含 $n$ 个节点的路径共经过 $n-1$ 次二选一分叉，因此路径总数为 $2^{n-1}$。对任意固定路径 $\\pi$，其上黑节点总数 $B(\\pi)$ 与 $S_n = \\sum_{i=1}^n Y_i$ 同分布，其中 $Y_1, \\dots, Y_n \\stackrel{\\text{i.i.d.}}{\\sim} \\operatorname{Bernoulli}(p)$。由期望线性性，\n$$\\mathbb{E}\\big[X_n(\\beta n)\\big] = 2^{n-1}\\,\\mathbb{P}(S_n \\ge \\beta n).$$\n若 $\\beta \\le p$，由中心极限定理知 $\\liminf_{n\\to\\infty}\\mathbb{P}(S_n \\ge \\beta n) \\ge \\frac{1}{2}$，立得 $\\mathbb{E}[X_n(\\beta n)] \\to \\infty$。若 $\\beta \\in [p, 1)$，单步对数矩母函数为 $\\Lambda(t) = \\ln(1 - p + p e^t)$，其 Legendre–Fenchel 变换即二元相对熵\n$$I_p(\\beta) = \\sup_{t > 0}\\big\\{t\\beta - \\Lambda(t)\\big\\} = \\beta \\ln\\frac{\\beta}{p} + (1 - \\beta)\\ln\\frac{1 - \\beta}{1 - p}.$$\n由 Cramér 大偏差定理，对 $\\beta \\in [p, 1)$ 成立精确指数速率：\n$$\\lim_{n\\to\\infty} \\mathbb{P}(S_n \\ge \\beta n)^{1/n} = \\exp\\!\\big(-I_p(\\beta)\\big) = \\left(\\frac{p}{\\beta}\\right)^{\\beta}\\left(\\frac{1-p}{1-\\beta}\\right)^{1-\\beta}.$$\n定义增长因子\n$$\\gamma(\\beta) = 2 e^{-I_p(\\beta)} = 2 \\left(\\frac{p}{\\beta}\\right)^{\\beta}\\left(\\frac{1-p}{1-\\beta}\\right)^{1-\\beta}, \\qquad \\beta \\in [p, 1],$$\n其中在端点取极限 $\\gamma(1) = 2p$。计算导数 $\\frac{\\mathrm{d}}{\\mathrm{d}\\beta}\\ln \\gamma(\\beta) = -\\ln\\frac{\\beta(1-p)}{(1-\\beta)p} < 0$ 对一切 $\\beta \\in (p, 1)$ 成立，故 $\\gamma(\\beta)$ 在 $[p, 1]$ 上严格单调递减，且 $\\gamma(p) = 2 > 1$。\n- 若 $p < \\frac{1}{2}$，则 $\\gamma(1) = 2p < 1 < 2 = \\gamma(p)$，由介值定理与严格单调性存在唯一 $\\beta_c \\in (p, 1)$ 使 $\\gamma(\\beta_c) = 1$，等价于方程 $I_p(\\beta_c) = \\ln 2$。\n- 若 $p \\ge \\frac{1}{2}$，则对一切 $\\beta \\in [p, 1)$ 均有 $\\gamma(\\beta) > 2p \\ge 1$，取 $\\beta_c = 1$（此时 $\\beta > 1$ 时 $X_n(\\beta n) \\equiv 0$）。\n因为 $\\mathbb{E}[X_n(\\beta n)] = \\frac{1}{2}\\big(\\gamma(\\beta) + o(1)\\big)^n$，所以当 $\\beta > \\beta_c$ 时 $\\gamma(\\beta) < 1$ 导出 $\\mathbb{E}[X_n(\\beta n)] \\to 0$；当 $\\beta < \\beta_c$ 时 $\\gamma(\\beta) > 1$ 导出 $\\mathbb{E}[X_n(\\beta n)] \\to \\infty$。\n\n**(2) 存在高密度黑路径的 0–1 极限与 Paley–Zygmund 二阶矩放大：**\n\n情形一：$\\beta > \\beta_c$。由 Markov 不等式直接得\n$$\\mathbb{P}\\big(X_n(\\beta n) \\ge 1\\big) \\le \\mathbb{E}\\big[X_n(\\beta n)\\big] \\xrightarrow{n\\to\\infty} 0.$$\n\n情形二：$\\beta < \\beta_c$。\n\n需要注意：当 $p > \\frac{1}{2}$ 时可直接对 $N = X_n(\\beta n)$ 应用常规二阶矩法（因为公共前缀长为 $m$ 的路径相关性由 $p^{-m}$ 控制，几何级数 $\\sum_{m\\ge 1}(2p)^{-m} < \\infty$ 收敛）；但当 $p \\le \\frac{1}{2}$ 且 $\\beta$ 接近 $\\beta_c$ 时，未经截断的二阶矩比值 $\\mathbb{E}[N^2]/(\\mathbb{E}[N])^2$ 会因共享高黑密度前缀的成对路径主导而发散（此时 $\\frac{1}{2}(1 + \\chi^2(\\beta \\| p)) > 1$），因此不能直接套用无截断 Paley–Zygmund 不等式！\n\n**适用于全部 $p \\in (0, 1)$ 与任意 $\\beta < \\beta_c$ 的严密统一证明（超临界 Galton–Watson 分块存活 + 独立子树放大）：**\n\n1. **抽取超临界分支过程确保一致正存活概率：** 任取严格介于 $\\beta$ 与 $\\beta_c$ 之间的中间阈值 $\\beta' \\in (\\beta, \\beta_c)$。由第 (1) 问知 $\\gamma(\\beta') = 2 e^{-I_p(\\beta')} > 1$，故存在有限固定块高 $L \\in \\mathbb{N}^*$，使得从任意固定节点 $v$ 向下走 $L$ 步（不含起点 $v$ 本身，恰好包含 $L$ 个后代节点，共 $2^L$ 条长度为 $L$ 的向下路径）中，黑节点个数不少于 $\\lceil \\beta' L \\rceil$ 的路径数 $\\xi_L(v)$ 满足期望严格大于 $1$：\n$$\\mathbb{E}[\\xi_L] = 2^L\\,\\mathbb{P}\\big(\\operatorname{Bin}(L, p) \\ge \\lceil \\beta' L \\rceil\\big) > 1.$$\n从任意子树根 $r$ 出发，递归构造深度步长为 $L$ 的随机树：第 $0$ 代仅含 $r$；每个第 $k$ 代存活节点 $v$ 独立地将其下方高度为 $L$ 的子块中全部黑节点数 $\\ge \\lceil \\beta' L \\rceil$ 的终点作为第 $k+1$ 代后代。由于不同节点下方的子树互不相交，各代存活节点总数 $\\{Z_k\\}_{k \\ge 0}$ 构成一个后代期望 $\\mathbb{E}[\\xi_L] > 1$ 的**超临界 Galton–Watson 分支过程**！由分支过程基本定理，其永久存活概率严格为正：\n$$q_L := \\mathbb{P}(\\forall\\, k \\ge 1,\\; Z_k \\ge 1) > 0.$$\n于是对任意整数 $k \\ge 1$，以 $r$ 为根的子树中以至少 $q_L > 0$ 的一致正概率存在一条长度为 $kL$ 的路径，包含至少 $k \\lceil \\beta' L \\rceil \\ge \\beta' k L$ 个黑节点。\n\n2. **利用深度 $m$ 处的 $2^m$ 棵独立子树将概率放大至 $1$：** 固定任意深度 $m \\in \\mathbb{N}^*$，二叉树的第 $m$ 层共有 $2^m$ 个节点，以它们为根的 $2^m$ 棵子树彼此完全独立。当总路径节点数 $n$ 充分大时，令 $k_n = \\lfloor (n - m - 1)/L \\rfloor$，则在每棵第 $m$ 层子树内分别独立存在一条含至少 $\\beta' k_n L$ 个黑节点的长度为 $k_n L$ 路径的概率均不低于 $q_L$。注意到\n$$\\frac{\\beta' k_n L}{n} \\xrightarrow{n\\to\\infty} \\beta' > \\beta,$$\n故只要 $n$ 充分大，必然有 $\\beta' k_n L \\ge \\beta n$，从而只要这 $2^m$ 棵独立子树中**至少有一棵**出现上述存活路径，整棵树中就必然满足 $X_n(\\beta n) \\ge 1$！由 $2^m$ 棵子树的独立性得：\n$$\\mathbb{P}\\big(X_n(\\beta n) = 0\\big) \\le (1 - q_L)^{2^m} \\qquad (n \\ge N(m)).$$\n先令 $n \\to \\infty$ 得 $\\limsup_{n\\to\\infty}\\mathbb{P}(X_n(\\beta n) = 0) \\le (1 - q_L)^{2^m}$，再令 $m \\to \\infty$ 即证 $\\lim_{n\\to\\infty}\\mathbb{P}(X_n(\\beta n) \\ge 1) = 1$。\n\n综上，对一切 $p \\in (0, 1)$ 与 $\\beta \\ne \\beta_c$：\n$$\\lim_{n\\to\\infty} \\mathbb{P}\\big(X_n(\\beta n) \\ge 1\\big) = \\begin{cases} 0, & \\text{if } \\beta > \\beta_c, \\\\ 1, & \\text{if } \\beta < \\beta_c. \\end{cases}$$",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -12062,7 +12062,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-concentration"
+      "diagramType": "ps-ldp-cramer"
     },
     {
       "id": "ps-fin-ind-2021-q4",
@@ -12122,7 +12122,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-clt-conv"
+      "diagramType": "ps-copula-tail"
     },
     {
       "id": "ps-fin-ind-2021-q5",
@@ -12182,7 +12182,7 @@
           "totalPages": 86
         }
       ],
-      "diagramType": "ps-markov-bm"
+      "diagramType": "ps-martingale-ost"
     },
     {
       "id": "ps-fin-ind-2020-q1",
@@ -12302,7 +12302,7 @@
           "totalPages": 495
         }
       ],
-      "diagramType": "ps-concentration"
+      "diagramType": "ps-ldp-cramer"
     },
     {
       "id": "ps-fin-ind-2020-q3",
@@ -12422,7 +12422,7 @@
           "totalPages": 92
         }
       ],
-      "diagramType": "ps-markov-bm"
+      "diagramType": "ps-martingale-ost"
     },
     {
       "id": "ps-fin-ind-2020-q5",
@@ -12432,7 +12432,7 @@
       "score": "20分",
       "stemMarkdown": "### Problem 5 · Erdős–Rényi Law for Consecutive Head Runs (2020 Individual Set 2, P2)\n\nWe flip a fair coin repeatedly and independently. Let $N_n$ be the number of consecutive heads beginning from the $n$-th flip (for example, $N_n = 0$ if the $n$-th flip is a tail, and $N_n = 2$ if the $n$-th and $(n+1)$-th flips are heads while the $(n+2)$-th flip is a tail). Show that\n$$\\limsup_{n \\to \\infty} \\frac{N_n}{\\ln n} = \\frac{1}{\\ln 2} \\qquad \\text{almost surely.}$$",
       "options": [],
-      "answerMarkdown": "**解析与严格证明：**\n\n记第 $k$ 次抛掷结果为独立同分布随机变量 $\\xi_k \\in \\{H, T\\}$，$\\mathbb{P}(\\xi_k = H) = \\frac{1}{2}$。对任意正整数 $m \\ge 1$，事件 $\\{N_n \\ge m\\}$ 精确等于 $\\{\\xi_n = H, \\xi_{n+1} = H, \\dots, \\xi_{n+m-1} = H\\}$，因此其尾概率为\n$$\\mathbb{P}(N_n \\ge m) = 2^{-m}, \\qquad \\forall\\, n \\ge 1,\\; m \\in \\mathbb{N}.$$\n\n**第一步：用第一 Borel–Cantelli 引理证明几乎必然上界 $\\limsup_{n\\to\\infty}\\frac{N_n}{\\ln n} \\le \\frac{1}{\\ln 2}$**\n\n任取 $\\varepsilon > 0$，令阈值整数 $m_n = \\left\\lceil (1 + \\varepsilon)\\log_2 n \\right\\rceil$（其中 $\\log_2 n = \\frac{\\ln n}{\\ln 2}$）。定义事件 $A_n = \\{N_n \\ge m_n\\}$，则\n$$\\mathbb{P}(A_n) = 2^{-m_n} \\le 2^{-(1+\\varepsilon)\\log_2 n} = n^{-(1+\\varepsilon)}.$$\n由于 $1 + \\varepsilon > 1$，级数 $\\sum_{n=1}^{\\infty} \\mathbb{P}(A_n) \\le \\sum_{n=1}^{\\infty} n^{-(1+\\varepsilon)} < \\infty$。依据第一 Borel–Cantelli 引理，几乎必然仅有有限多个 $n$ 满足 $N_n \\ge m_n$，即对几乎所有 $\\omega$ 存在 $n_0(\\omega)$ 使 $N_n(\\omega) < m_n \\le (1 + \\varepsilon)\\frac{\\ln n}{\\ln 2} + 1$（$n \\ge n_0$）。两边除以 $\\ln n$ 并取上极限，得\n$$\\limsup_{n\\to\\infty} \\frac{N_n}{\\ln n} \\le \\frac{1 + \\varepsilon}{\\ln 2} \\qquad \\text{a.s.}$$\n沿可数序列 $\\varepsilon_j = \\frac{1}{j} \\downarrow 0$ 取几乎必然事件的可数交，即证\n$$\\limsup_{n\\to\\infty} \\frac{N_n}{\\ln n} \\le \\frac{1}{\\ln 2} \\qquad \\text{a.s.}$$\n\n**第二步：构造互不重叠独立块并应用第二 Borel–Cantelli 引理证明下界**\n\n由于相邻起点的事件 $\\{N_n \\ge k_n\\}$ 与 $\\{N_{n+1} \\ge k_{n+1}\\}$ 共享硬币抛掷结果而**不相互独立**，直接对所有 $n$ 套用第二 Borel–Cantelli 引理会失效，必须抽取严格互不相交的抛掷时间块！\n\n任取 $\\varepsilon \\in (0, 1)$，定义递增起点子列 $t_1 = 1$ 及递推步长：设每个块长度取为\n$$L_k = \\left\\lfloor (1 - \\varepsilon)\\log_2(k \\ln^2 k) \\right\\rfloor \\quad \\text{或更简洁地取 } t_k = k \\lfloor \\log_2 k \\rfloor \\;\\;(k \\ge 4).$$\n检验不相交性：对 $k \\ge 4$，令块长 $r_k = \\lfloor (1 - \\varepsilon)\\log_2 t_k \\rfloor$。计算相邻起点间距：\n$$t_{k+1} - t_k = (k+1)\\lfloor \\log_2(k+1) \\rfloor - k \\lfloor \\log_2 k \\rfloor \\ge \\lfloor \\log_2 k \\rfloor.$$\n另一方面，当 $k$ 充分大时，$\\log_2 t_k = \\log_2 k + \\log_2\\lfloor \\log_2 k \\rfloor = (1 + o(1))\\log_2 k$，因此对一切充分大的 $k \\ge K_0(\\varepsilon)$ 严格有\n$$r_k = \\left\\lfloor (1 - \\varepsilon)\\log_2 t_k \\right\\rfloor \\le \\left(1 - \\frac{\\varepsilon}{2}\\right)\\log_2 k < \\lfloor \\log_2 k \\rfloor \\le t_{k+1} - t_k.$$\n这意味着块区间 $I_k = \\{t_k, t_k + 1, \\dots, t_k + r_k - 1\\}$（$k \\ge K_0$）两两互不相交！定义事件\n$$B_k = \\left\\{N_{t_k} \\ge r_k\\right\\} = \\left\\{\\xi_j = H,\\; \\forall\\, j \\in I_k\\right\\}, \\qquad k \\ge K_0.$$\n因为各块 $I_k$ 互不重叠，所以事件列 $\\{B_k\\}_{k \\ge K_0}$ **严格相互独立**。计算其概率下界：\n$$\\mathbb{P}(B_k) = 2^{-r_k} \\ge 2^{-(1-\\varepsilon)\\log_2 t_k} = t_k^{-(1-\\varepsilon)} \\ge \\big(k \\log_2 k\\big)^{-(1-\\varepsilon)}.$$\n由于 $1 - \\varepsilon < 1$，对数幂次被任意正幂次压制，即存在 $K_1 \\ge K_0$ 使 $k \\ge K_1$ 时 $(k \\log_2 k)^{1-\\varepsilon} \\le k^{1 - \\varepsilon/2}$，于是级数严格发散：\n$$\\sum_{k=K_1}^{\\infty} \\mathbb{P}(B_k) \\ge \\sum_{k=K_1}^{\\infty} k^{-(1 - \\varepsilon/2)} = +\\infty.$$\n由第二 Borel–Cantelli 引理，$\\mathbb{P}(B_k \\text{ i.o.}) = 1$。在无穷多个 $k$ 上成立\n$$\\frac{N_{t_k}}{\\ln t_k} \\ge \\frac{r_k}{\\ln t_k} \\ge \\frac{(1 - \\varepsilon)\\log_2 t_k - 1}{\\ln t_k} \\xrightarrow{k\\to\\infty} \\frac{1 - \\varepsilon}{\\ln 2}.$$\n由此推得 $\\limsup_{n\\to\\infty}\\frac{N_n}{\\ln n} \\ge \\frac{1-\\varepsilon}{\\ln 2}$ a.s.。再沿 $\\varepsilon_j = 1/j \\downarrow 0$ 取可数交，结合第一步的上界，完整证得\n$$\\limsup_{n\\to\\infty} \\frac{N_n}{\\ln n} = \\frac{1}{\\ln 2} \\qquad \\text{a.s.}$$",
+      "answerMarkdown": "**解析与严格证明：**\n\n记第 $k$ 次抛掷结果为独立同分布随机变量 $\\xi_k \\in \\{H, T\\}$，$\\mathbb{P}(\\xi_k = H) = \\frac{1}{2}$。对任意正整数 $m \\ge 1$，事件 $\\{N_n \\ge m\\}$ 精确等于 $\\{\\xi_n = H, \\xi_{n+1} = H, \\dots, \\xi_{n+m-1} = H\\}$，因此其尾概率为\n$$\\mathbb{P}(N_n \\ge m) = 2^{-m}, \\qquad \\forall\\, n \\ge 1,\\; m \\in \\mathbb{N}.$$\n\n**第一步：用第一 Borel–Cantelli 引理证明几乎必然上界 $\\limsup_{n\\to\\infty}\\frac{N_n}{\\ln n} \\le \\frac{1}{\\ln 2}$**\n\n任取 $\\varepsilon > 0$，令阈值整数 $m_n = \\left\\lceil (1 + \\varepsilon)\\log_2 n \\right\\rceil$（其中 $\\log_2 n = \\frac{\\ln n}{\\ln 2}$）。定义事件 $A_n = \\{N_n \\ge m_n\\}$，则\n$$\\mathbb{P}(A_n) = 2^{-m_n} \\le 2^{-(1+\\varepsilon)\\log_2 n} = n^{-(1+\\varepsilon)}.$$\n由于 $1 + \\varepsilon > 1$，级数 $\\sum_{n=1}^{\\infty} \\mathbb{P}(A_n) \\le \\sum_{n=1}^{\\infty} n^{-(1+\\varepsilon)} < \\infty$。依据第一 Borel–Cantelli 引理，几乎必然仅有有限多个 $n$ 满足 $N_n \\ge m_n$，即对几乎所有 $\\omega$ 存在 $n_0(\\omega)$ 使 $N_n(\\omega) < m_n \\le (1 + \\varepsilon)\\frac{\\ln n}{\\ln 2} + 1$（$n \\ge n_0$）。两边除以 $\\ln n$ 并取上极限，得\n$$\\limsup_{n\\to\\infty} \\frac{N_n}{\\ln n} \\le \\frac{1 + \\varepsilon}{\\ln 2} \\qquad \\text{a.s.}$$\n沿可数序列 $\\varepsilon_j = \\frac{1}{j} \\downarrow 0$ 取几乎必然事件的可数交，即证\n$$\\limsup_{n\\to\\infty} \\frac{N_n}{\\ln n} \\le \\frac{1}{\\ln 2} \\qquad \\text{a.s.}$$\n\n**第二步：构造互不重叠独立块并应用第二 Borel–Cantelli 引理证明下界**\n\n由于相邻起点的事件 $\\{N_n \\ge k_n\\}$ 与 $\\{N_{n+1} \\ge k_{n+1}\\}$ 共享硬币抛掷结果而**不相互独立**，直接对所有 $n$ 套用第二 Borel–Cantelli 引理会失效，必须抽取严格互不相交的抛掷时间块！\n\n任取 $\\varepsilon \\in (0, 1)$，定义递增起点子列 $t_k = k \\lfloor \\log_2 k \\rfloor$（$k \\ge 4$）。\n检验不相交性：对 $k \\ge 4$，令块长 $r_k = \\lfloor (1 - \\varepsilon)\\log_2 t_k \\rfloor$。计算相邻起点间距：\n$$t_{k+1} - t_k = (k+1)\\lfloor \\log_2(k+1) \\rfloor - k \\lfloor \\log_2 k \\rfloor \\ge \\lfloor \\log_2 k \\rfloor.$$\n另一方面，当 $k$ 充分大时，$\\log_2 t_k = \\log_2 k + \\log_2\\lfloor \\log_2 k \\rfloor = (1 + o(1))\\log_2 k$，因此对一切充分大的 $k \\ge K_0(\\varepsilon)$ 严格有\n$$r_k = \\left\\lfloor (1 - \\varepsilon)\\log_2 t_k \\right\\rfloor \\le \\left(1 - \\frac{\\varepsilon}{2}\\right)\\log_2 k < \\lfloor \\log_2 k \\rfloor \\le t_{k+1} - t_k.$$\n这意味着块区间 $I_k = \\{t_k, t_k + 1, \\dots, t_k + r_k - 1\\}$（$k \\ge K_0$）两两互不相交！定义事件\n$$B_k = \\left\\{N_{t_k} \\ge r_k\\right\\} = \\left\\{\\xi_j = H,\\; \\forall\\, j \\in I_k\\right\\}, \\qquad k \\ge K_0.$$\n因为各块 $I_k$ 互不重叠，所以事件列 $\\{B_k\\}_{k \\ge K_0}$ **严格相互独立**。计算其概率下界：\n$$\\mathbb{P}(B_k) = 2^{-r_k} \\ge 2^{-(1-\\varepsilon)\\log_2 t_k} = t_k^{-(1-\\varepsilon)} \\ge \\big(k \\log_2 k\\big)^{-(1-\\varepsilon)}.$$\n由于 $1 - \\varepsilon < 1$，对数幂次被任意正幂次压制，即存在 $K_1 \\ge K_0$ 使 $k \\ge K_1$ 时 $(k \\log_2 k)^{1-\\varepsilon} \\le k^{1 - \\varepsilon/2}$，于是级数严格发散：\n$$\\sum_{k=K_1}^{\\infty} \\mathbb{P}(B_k) \\ge \\sum_{k=K_1}^{\\infty} k^{-(1 - \\varepsilon/2)} = +\\infty.$$\n由第二 Borel–Cantelli 引理，$\\mathbb{P}(B_k \\text{ i.o.}) = 1$。在无穷多个 $k$ 上成立\n$$\\frac{N_{t_k}}{\\ln t_k} \\ge \\frac{r_k}{\\ln t_k} \\ge \\frac{(1 - \\varepsilon)\\log_2 t_k - 1}{\\ln t_k} \\xrightarrow{k\\to\\infty} \\frac{1 - \\varepsilon}{\\ln 2}.$$\n由此推得 $\\limsup_{n\\to\\infty}\\frac{N_n}{\\ln n} \\ge \\frac{1-\\varepsilon}{\\ln 2}$ a.s.。再沿 $\\varepsilon_j = 1/j \\downarrow 0$ 取可数交，结合第一步的上界，完整证得\n$$\\limsup_{n\\to\\infty} \\frac{N_n}{\\ln n} = \\frac{1}{\\ln 2} \\qquad \\text{a.s.}$$",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -12482,7 +12482,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-concentration"
+      "diagramType": "ps-ldp-cramer"
     },
     {
       "id": "ps-fin-ind-2020-q6",
@@ -12542,7 +12542,7 @@
           "totalPages": 495
         }
       ],
-      "diagramType": "ps-cr-mle"
+      "diagramType": "ps-james-stein-shrink"
     },
     {
       "id": "ps-phd-p1-q1",
@@ -12599,7 +12599,7 @@
       "score": "20分",
       "stemMarkdown": "### Problem 2 · Marchenko–Pastur Law for High-Dimensional Sample Covariance Matrices and Bai–Yin Edge Scaling\n\nLet $X \\in \\mathbb{R}^{p \\times n}$ be a random data matrix with i.i.d. entries satisfying $\\mathbb{E}[X_{ij}] = 0$, $\\mathbb{E}[X_{ij}^2] = 1$, and $\\mathbb{E}[X_{ij}^4] < \\infty$. Consider the $p \\times p$ sample covariance matrix $S_n = \\frac{1}{n} X X^\\top$ in the proportional high-dimensional asymptotic regime where $p, n \\to \\infty$ with aspect ratio $p / n \\to \\gamma \\in (0, \\infty)$. Denote the empirical spectral distribution of $S_n$ by $\\nu_n = \\frac{1}{p}\\sum_{k=1}^p \\delta_{\\lambda_k(S_n)}$ and its Stieltjes transform by $s_n(z) = \\frac{1}{p}\\operatorname{Tr}((S_n - z I_p)^{-1})$ for $z \\in \\mathbb{C}_+$.\n\n**(a)** Using the Sherman–Morrison rank-one perturbation identity on the $n$ rank-one summands $S_n = \\frac{1}{n}\\sum_{j=1}^n x_j x_j^\\top$ (where $x_j \\in \\mathbb{R}^p$ is the $j$-th column of $X$), derive the limiting Marchenko–Pastur self-consistent equation\n$$s(z) = \\frac{1}{1 - \\gamma - z - \\gamma z s(z)}, \\qquad z \\in \\mathbb{C}_+.$$\n\n**(b)** Solve this quadratic equation for the unique Stieltjes branch $s(z)$ on $\\mathbb{C}_+$, invert it via Stieltjes–Perron to obtain the Marchenko–Pastur distribution $\\nu_{\\mathrm{MP},\\gamma}$—including both its continuous density on $[\\lambda_-, \\lambda_+]$ with $\\lambda_\\pm = (1 \\pm \\sqrt{\\gamma})^2$ and its exact point mass at $0$ when $\\gamma > 1$—and verify that the total probability mass equals $1$.\n\n**(c)** State the Bai–Yin theorem for the extreme eigenvalues $\\lambda_{\\max}(S_n)$ and $\\lambda_{\\min}(S_n)$ (for $\\gamma \\le 1$) and prove using the Marchenko–Pastur equation that the first two spectral moments equal $1$ and $1 + \\gamma$, explaining why sample PCA exhibits systematic eigenvalue spreading whenever $\\gamma > 0$.",
       "options": [],
-      "answerMarkdown": "**解析与严格证明：**\n\n**(a) Sherman–Morrison 秩一分解与 Marchenko–Pastur 自洽方程：**\n\n将样本协方差矩阵写为 $n$ 个独立秩一矩阵的平均 $S_n = \\frac{1}{n}\\sum_{j=1}^n x_j x_j^\\top$，并记删去第 $j$ 列后的矩阵 $S_{(j)} = S_n - \\frac{1}{n} x_j x_j^\\top$，以及对应的预解式 $R(z) = (S_n - z I_p)^{-1}$、$R_{(j)}(z) = (S_{(j)} - z I_p)^{-1}$。由恒等式 $S_n R(z) - z R(z) = I_p$，取迹并除以 $p$，得\n$$1 + z s_n(z) = \\frac{1}{p}\\operatorname{Tr}\\big(S_n R(z)\\big) = \\frac{1}{p}\\sum_{j=1}^n \\frac{1}{n} x_j^\\top R(z) x_j.$$\n对每一项应用 Sherman–Morrison 秩一求逆公式：\n$$R(z) x_j = \\left(R_{(j)}(z)^{-1} + \\frac{1}{n}x_j x_j^\\top\\right)^{-1} x_j = \\frac{R_{(j)}(z) x_j}{1 + \\frac{1}{n} x_j^\\top R_{(j)}(z) x_j},$$\n从而左乘 $\\frac{1}{n}x_j^\\top$ 得精确恒等式\n$$\\frac{1}{n} x_j^\\top R(z) x_j = \\frac{\\frac{1}{n} x_j^\\top R_{(j)}(z) x_j}{1 + \\frac{1}{n} x_j^\\top R_{(j)}(z) x_j} = 1 - \\frac{1}{1 + \\frac{1}{n} x_j^\\top R_{(j)}(z) x_j}.$$\n由于列向量 $x_j$ 与 $R_{(j)}(z)$ **严格独立**，且 $x_j$ 的分量独立零均值、单位方差、四阶矩有界，二次型 $\\frac{1}{n} x_j^\\top R_{(j)}(z) x_j$ 高度集中于其条件期望：\n$$\\mathbb{E}\\!\\left[\\frac{1}{n} x_j^\\top R_{(j)}(z) x_j \\;\\middle|\\; R_{(j)}(z)\\right] = \\frac{1}{n}\\operatorname{Tr} R_{(j)}(z) = \\frac{p}{n}\\cdot \\frac{1}{p}\\operatorname{Tr} R_{(j)}(z) = \\gamma_n s_n(z) + O\\!\\left(\\frac{1}{n\\operatorname{Im} z}\\right),$$\n其中 $\\gamma_n = p/n \\to \\gamma$，而删去一列造成的迹差由秩一扰动界控制为 $\\left|\\operatorname{Tr} R(z) - \\operatorname{Tr} R_{(j)}(z)\\right| \\le (\\operatorname{Im} z)^{-1}$，二次型条件方差为 $O(n^{-1}(\\operatorname{Im} z)^{-2})$。将集中近似 $\\frac{1}{n} x_j^\\top R_{(j)}(z) x_j = \\gamma s(z) + o_p(1)$ 代入前式并对 $j = 1, \\dots, n$ 求和：\n$$1 + z s(z) = \\lim_{n\\to\\infty} \\frac{n}{p}\\left(1 - \\frac{1}{1 + \\gamma s(z)}\\right) = \\frac{1}{\\gamma}\\cdot \\frac{\\gamma s(z)}{1 + \\gamma s(z)} = \\frac{s(z)}{1 + \\gamma s(z)}.$$\n整理上式：$(1 + z s(z))(1 + \\gamma s(z)) = s(z)$，展开即得\n$$\\gamma z s(z)^2 + (z + \\gamma - 1) s(z) + 1 = 0 \\iff s(z) = \\frac{1}{1 - \\gamma - z - \\gamma z s(z)}.$$\n\n**(b) 求解分支、Stieltjes–Perron 反演与 $\\gamma > 1$ 处的零点原子质量：**\n\n解二次方程 $\\gamma z s^2 + (z + \\gamma - 1) s + 1 = 0$，判别式为\n$$\\Delta(z) = (z + \\gamma - 1)^2 - 4\\gamma z = z^2 - 2(1 + \\gamma) z + (1 - \\gamma)^2 = (z - \\lambda_-)(z - \\lambda_+),$$\n其中两个实分支点恰好为\n$$\\lambda_- = (1 - \\sqrt{\\gamma})^2, \\qquad \\lambda_+ = (1 + \\sqrt{\\gamma})^2.$$\n当 $|z| \\to \\infty$ 时要求 $s(z) = -z^{-1} + O(|z|^{-2})$，检视两根 $\\frac{-(z + \\gamma - 1) \\pm \\sqrt{(z-\\lambda_-)(z-\\lambda_+)}}{2\\gamma z}$：当取使 $\\sqrt{(z-\\lambda_-)(z-\\lambda_+)} \\sim z - (1+\\gamma)$（$z \\to +\\infty$）的主枝时，取加号得分子为 $-(z+\\gamma-1) + z - 1 - \\gamma + O(z^{-1}) = -2\\gamma + O(z^{-1})$，除以 $2\\gamma z$ 正好给出 $-\\frac{1}{z} + O(z^{-2})$！故唯一 Stieltjes 变换为\n$$s_{\\mathrm{MP}}(z) = \\frac{1 - \\gamma - z + \\sqrt{(z - \\lambda_-)(z - \\lambda_+)}}{2\\gamma z}, \\qquad z \\in \\mathbb{C}_+.$$\n进行 Stieltjes–Perron 反演：\n1. **连续谱部分（$x \\in (\\lambda_-, \\lambda_+)$）：** $(x - \\lambda_-)(x - \\lambda_+) < 0$，且在 $\\mathbb{C}_+$ 内取正虚部平方根 $i\\sqrt{(\\lambda_+ - x)(x - \\lambda_-)}$，于是\n$$\\rho_{\\mathrm{MP},\\gamma}(x) = \\frac{1}{\\pi}\\lim_{\\eta\\downarrow 0}\\operatorname{Im} s_{\\mathrm{MP}}(x + i\\eta) = \\frac{\\sqrt{(\\lambda_+ - x)(x - \\lambda_-)}}{2\\pi \\gamma x}\\,\\mathbf{1}_{[\\lambda_-, \\lambda_+]}(x).$$\n2. **原点原子质量（$x = 0$）：** 考察 $z \\to 0$ 时的极点留数 $\\nu(\\{0\\}) = \\lim_{\\eta\\downarrow 0}(-i\\eta) s_{\\mathrm{MP}}(i\\eta)$。当 $z \\to 0$ 时，由解析延拓主枝行为知 $\\sqrt{(z-\\lambda_-)(z-\\lambda_+)} \\to \\sqrt{\\lambda_-\\lambda_+} = |1 - \\gamma|$（注意在实轴负半轴及 $0$ 处主枝取正值以与 $z\\to +\\infty$ 处 $+z$ 同号匹配，因为绕过正区间 $[\\lambda_-, \\lambda_+]$ 两次分支点转向 $2 \\times \\frac{\\pi}{2} = \\pi$，实际上 $(-\\lambda_-)(-\\lambda_+) = (1-\\gamma)^2$ 的支路值在 $0$ 处为 $-|1-\\gamma|$！验证：取 $\\gamma = 2$，若 $S_n$ 秩至多为 $n < p$，至少有 $p - n$ 个零特征值，故 $\\nu(\\{0\\}) = 1 - \\frac{1}{\\gamma} > 0$；取 $\\gamma < 1$ 时 $S_n$ 几乎必然满秩，$\\nu(\\{0\\}) = 0$）。代入 $s_{\\mathrm{MP}}(z) = \\frac{(1 - \\gamma) + |1-\\gamma| \\cdot (-1)\\text{ or }+1}{2\\gamma z}$：准确计算主枝在 $z = i\\eta \\to 0^+$ 处，$\\arg(i\\eta - \\lambda_\\pm) \\to \\pi$，故 $\\arg\\sqrt{(z-\\lambda_-)(z-\\lambda_+)} \\to \\frac{\\pi+\\pi}{2} = \\pi$，即 $\\sqrt{(z-\\lambda_-)(z-\\lambda_+)} \\to -\\sqrt{\\lambda_-\\lambda_+} = -|1-\\gamma|$！因此分子极限为\n$$(1 - \\gamma) - |1 - \\gamma| = \\begin{cases} 0, & 0 < \\gamma \\le 1, \\\\ -2(\\gamma - 1), & \\gamma > 1. \\end{cases}$$\n由此精确得留数 $\\nu_{\\mathrm{MP},\\gamma}(\\{0\\}) = -\\lim_{z\\to 0} z s_{\\mathrm{MP}}(z) = \\max\\!\\left(0,\\; 1 - \\frac{1}{\\gamma}\\right)$！\n3. **总质量验证：** 令 $I(\\gamma) = \\int_{\\lambda_-}^{\\lambda_+} \\frac{\\sqrt{(\\lambda_+ - x)(x - \\lambda_-)}}{2\\pi\\gamma x}\\,\\mathrm{d}x$。由留数定理或标准积分 $\\frac{1}{2\\pi}\\int_{a}^{b}\\frac{\\sqrt{(b-x)(x-a)}}{x}\\,\\mathrm{d}x = \\frac{a+b}{4} - \\frac{\\sqrt{ab}}{2}$，代入 $a = \\lambda_-, b = \\lambda_+$（$a+b = 2(1+\\gamma)$，$\\sqrt{ab} = |1-\\gamma|$）得\n$$I(\\gamma) = \\frac{1}{\\gamma}\\left(\\frac{1 + \\gamma}{2} - \\frac{|1 - \\gamma|}{2}\\right) = \\frac{\\min(1, \\gamma)}{\\gamma} = \\min\\!\\left(1,\\; \\frac{1}{\\gamma}\\right).$$\n加上原点点质量 $\\max(0, 1 - 1/\\gamma)$，总概率恒等于 $\\min(1, 1/\\gamma) + \\max(0, 1 - 1/\\gamma) = 1$！\n\n**(c) Bai–Yin 边缘定理、前两阶谱矩与样本主成分扩张效应：**\n\n**Bai–Yin 定理：** 在上述 i.i.d. 零均值、单位方差且**四阶矩有限**（该四阶矩条件同时是充要条件！）的前提下，当 $p/n \\to \\gamma \\in (0, 1]$ 时，样本协方差矩阵的最大与最小特征值几乎必然精确收敛于 Marchenko–Pastur 支集的两端边缘：\n$$\\lambda_{\\max}(S_n) \\xrightarrow{\\text{a.s.}} (1 + \\sqrt{\\gamma})^2, \\qquad \\lambda_{\\min}(S_n) \\xrightarrow{\\text{a.s.}} (1 - \\sqrt{\\gamma})^2,$$\n并且当 $\\gamma > 1$ 时最大特征值仍收敛于 $(1+\\sqrt{\\gamma})^2$，而最小非零特征值收敛于 $(1-\\sqrt{\\gamma})^2$（无离群异常特征值逃逸出主体谱）。\n\n**由自洽方程提取前两阶谱矩：** 在 $|z| \\to \\infty$ 处展开 $s(z) = -\\frac{1}{z} - \\frac{m_1}{z^2} - \\frac{m_2}{z^3} - \\cdots$，代入 $\\gamma z s(z)^2 + (z + \\gamma - 1) s(z) + 1 = 0$ 并按 $z^{-k}$ 同次幂比对系数：\n- $z^{-1}$ 项系数：$\\gamma(-1)^2 + (-m_1) + (\\gamma - 1)(-1) = \\gamma - m_1 - \\gamma + 1 = 1 - m_1 = 0 \\implies m_1 = 1$；\n- $z^{-2}$ 项系数：$\\gamma \\cdot 2(-1)(-m_1) + (-m_2) + (\\gamma - 1)(-m_1) = 2\\gamma - m_2 - \\gamma + 1 = 1 + \\gamma - m_2 = 0 \\implies m_2 = 1 + \\gamma$。\n\n因此尽管真实总体协方差阵 $\\Sigma = I_p$ 的所有特征值全部聚集于 $1$（谱方差为 $0$），高维样本协方差矩阵 $S_n$ 的经验特征值均值虽保持 $m_1 = 1$，但谱方差却严格膨胀为 $m_2 - m_1^2 = \\gamma > 0$，且最大特征值系统性地高估至 $(1+\\sqrt{\\gamma})^2$、最小特征值系统性地压低至 $(1-\\sqrt{\\gamma})^2$。这从根本上揭示了高维样本主成分分析中特征值弥散与条件数恶化的内在机理，也成为 Ledoit–Wolf 协方差收缩估计与 BBP 尖峰相变理论的出发点。",
+      "answerMarkdown": "**解析与严格证明：**\n\n**(a) Sherman–Morrison 秩一分解与 Marchenko–Pastur 自洽方程：**\n\n将样本协方差矩阵写为 $n$ 个独立秩一矩阵的平均 $S_n = \\frac{1}{n}\\sum_{j=1}^n x_j x_j^\\top$，并记删去第 $j$ 列后的矩阵 $S_{(j)} = S_n - \\frac{1}{n} x_j x_j^\\top$，以及对应的预解式 $R(z) = (S_n - z I_p)^{-1}$、$R_{(j)}(z) = (S_{(j)} - z I_p)^{-1}$。由恒等式 $S_n R(z) - z R(z) = I_p$，取迹并除以 $p$，得\n$$1 + z s_n(z) = \\frac{1}{p}\\operatorname{Tr}\\big(S_n R(z)\\big) = \\frac{1}{p}\\sum_{j=1}^n \\frac{1}{n} x_j^\\top R(z) x_j.$$\n对每一项应用 Sherman–Morrison 秩一求逆公式：\n$$R(z) x_j = \\left(R_{(j)}(z)^{-1} + \\frac{1}{n}x_j x_j^\\top\\right)^{-1} x_j = \\frac{R_{(j)}(z) x_j}{1 + \\frac{1}{n} x_j^\\top R_{(j)}(z) x_j},$$\n从而左乘 $\\frac{1}{n}x_j^\\top$ 得精确恒等式\n$$\\frac{1}{n} x_j^\\top R(z) x_j = \\frac{\\frac{1}{n} x_j^\\top R_{(j)}(z) x_j}{1 + \\frac{1}{n} x_j^\\top R_{(j)}(z) x_j} = 1 - \\frac{1}{1 + \\frac{1}{n} x_j^\\top R_{(j)}(z) x_j}.$$\n由于列向量 $x_j$ 与 $R_{(j)}(z)$ **严格独立**，且 $x_j$ 的分量独立零均值、单位方差、四阶矩有界，二次型 $\\frac{1}{n} x_j^\\top R_{(j)}(z) x_j$ 高度集中于其条件期望：\n$$\\mathbb{E}\\!\\left[\\frac{1}{n} x_j^\\top R_{(j)}(z) x_j \\;\\middle|\\; R_{(j)}(z)\\right] = \\frac{1}{n}\\operatorname{Tr} R_{(j)}(z) = \\frac{p}{n}\\cdot \\frac{1}{p}\\operatorname{Tr} R_{(j)}(z) = \\gamma_n s_n(z) + O\\!\\left(\\frac{1}{n\\operatorname{Im} z}\\right),$$\n其中 $\\gamma_n = p/n \\to \\gamma$，而删去一列造成的迹差由秩一扰动界控制为 $\\left|\\operatorname{Tr} R(z) - \\operatorname{Tr} R_{(j)}(z)\\right| \\le (\\operatorname{Im} z)^{-1}$，二次型条件方差为 $O(n^{-1}(\\operatorname{Im} z)^{-2})$。将集中近似 $\\frac{1}{n} x_j^\\top R_{(j)}(z) x_j = \\gamma s(z) + o_p(1)$ 代入前式并对 $j = 1, \\dots, n$ 求和：\n$$1 + z s(z) = \\lim_{n\\to\\infty} \\frac{n}{p}\\left(1 - \\frac{1}{1 + \\gamma s(z)}\\right) = \\frac{1}{\\gamma}\\cdot \\frac{\\gamma s(z)}{1 + \\gamma s(z)} = \\frac{s(z)}{1 + \\gamma s(z)}.$$\n整理上式：$(1 + z s(z))(1 + \\gamma s(z)) = s(z)$，展开即得\n$$\\gamma z s(z)^2 + (z + \\gamma - 1) s(z) + 1 = 0 \\iff s(z) = \\frac{1}{1 - \\gamma - z - \\gamma z s(z)}.$$\n\n**(b) 求解分支、Stieltjes–Perron 反演与 $\\gamma > 1$ 处的零点原子质量：**\n\n解二次方程 $\\gamma z s^2 + (z + \\gamma - 1) s + 1 = 0$，判别式为\n$$\\Delta(z) = (z + \\gamma - 1)^2 - 4\\gamma z = z^2 - 2(1 + \\gamma) z + (1 - \\gamma)^2 = (z - \\lambda_-)(z - \\lambda_+),$$\n其中两个实分支点恰好为\n$$\\lambda_- = (1 - \\sqrt{\\gamma})^2, \\qquad \\lambda_+ = (1 + \\sqrt{\\gamma})^2.$$\n当 $|z| \\to \\infty$ 时要求 $s(z) = -z^{-1} + O(|z|^{-2})$，检视两根 $\\frac{-(z + \\gamma - 1) \\pm \\sqrt{(z-\\lambda_-)(z-\\lambda_+)}}{2\\gamma z}$：当取使 $\\sqrt{(z-\\lambda_-)(z-\\lambda_+)} \\sim z - (1+\\gamma)$（$z \\to +\\infty$）的主枝时，取加号得分子为 $-(z+\\gamma-1) + z - 1 - \\gamma + O(z^{-1}) = -2\\gamma + O(z^{-1})$，除以 $2\\gamma z$ 正好给出 $-\\frac{1}{z} + O(z^{-2})$！故唯一 Stieltjes 变换为\n$$s_{\\mathrm{MP}}(z) = \\frac{1 - \\gamma - z + \\sqrt{(z - \\lambda_-)(z - \\lambda_+)}}{2\\gamma z}, \\qquad z \\in \\mathbb{C}_+.$$\n进行 Stieltjes–Perron 反演：\n1. **连续谱部分（$x \\in (\\lambda_-, \\lambda_+)$）：** $(x - \\lambda_-)(x - \\lambda_+) < 0$，且在 $\\mathbb{C}_+$ 内取正虚部平方根 $i\\sqrt{(\\lambda_+ - x)(x - \\lambda_-)}$，于是\n$$\\rho_{\\mathrm{MP},\\gamma}(x) = \\frac{1}{\\pi}\\lim_{\\eta\\downarrow 0}\\operatorname{Im} s_{\\mathrm{MP}}(x + i\\eta) = \\frac{\\sqrt{(\\lambda_+ - x)(x - \\lambda_-)}}{2\\pi \\gamma x}\\,\\mathbf{1}_{[\\lambda_-, \\lambda_+]}(x).$$\n2. **原点原子质量（$x = 0$）：** 考察 $z \\to 0$ 时的极点留数 $\\nu(\\{0\\}) = \\lim_{\\eta\\downarrow 0}(-i\\eta) s_{\\mathrm{MP}}(i\\eta)$。取 $z = i\\eta \\to 0^+$（$\\eta > 0$）：因为两个分支点 $\\lambda_-, \\lambda_+ \\ge 0$ 均位于非负实轴上，所以 $\\arg(i\\eta - \\lambda_\\pm) \\to \\pi$，满足大 $|z|$ 处 $\\sim z$ 的全纯主枝辐角趋于 $\\frac{\\pi + \\pi}{2} = \\pi$，从而 $\\lim_{\\eta \\downarrow 0}\\sqrt{(i\\eta - \\lambda_-)(i\\eta - \\lambda_+)} = -\\sqrt{\\lambda_-\\lambda_+} = -|1 - \\gamma|$。（这与样本协方差秩亏性质完全自洽：当 $\\gamma > 1$ 即 $p > n$ 时至少有 $p - n$ 个零特征值，故原点质量为 $1 - 1/\\gamma$；当 $\\gamma \\le 1$ 时无原点原子。）由此分子极限为\n$$(1 - \\gamma) - |1 - \\gamma| = \\begin{cases} 0, & 0 < \\gamma \\le 1, \\\\ -2(\\gamma - 1), & \\gamma > 1. \\end{cases}$$\n由此精确得留数 $\\nu_{\\mathrm{MP},\\gamma}(\\{0\\}) = -\\lim_{z\\to 0} z s_{\\mathrm{MP}}(z) = \\max\\!\\left(0,\\; 1 - \\frac{1}{\\gamma}\\right)$！\n3. **总质量验证：** 令 $I(\\gamma) = \\int_{\\lambda_-}^{\\lambda_+} \\frac{\\sqrt{(\\lambda_+ - x)(x - \\lambda_-)}}{2\\pi\\gamma x}\\,\\mathrm{d}x$。由留数定理或标准积分 $\\frac{1}{2\\pi}\\int_{a}^{b}\\frac{\\sqrt{(b-x)(x-a)}}{x}\\,\\mathrm{d}x = \\frac{a+b}{4} - \\frac{\\sqrt{ab}}{2}$，代入 $a = \\lambda_-, b = \\lambda_+$（$a+b = 2(1+\\gamma)$，$\\sqrt{ab} = |1-\\gamma|$）得\n$$I(\\gamma) = \\frac{1}{\\gamma}\\left(\\frac{1 + \\gamma}{2} - \\frac{|1 - \\gamma|}{2}\\right) = \\frac{\\min(1, \\gamma)}{\\gamma} = \\min\\!\\left(1,\\; \\frac{1}{\\gamma}\\right).$$\n加上原点点质量 $\\max(0, 1 - 1/\\gamma)$，总概率恒等于 $\\min(1, 1/\\gamma) + \\max(0, 1 - 1/\\gamma) = 1$！\n\n**(c) Bai–Yin 边缘定理、前两阶谱矩与样本主成分扩张效应：**\n\n**Bai–Yin 定理：** 在上述 i.i.d. 零均值、单位方差且**四阶矩有限**（该四阶矩条件同时是充要条件！）的前提下，当 $p/n \\to \\gamma \\in (0, 1]$ 时，样本协方差矩阵的最大与最小特征值几乎必然精确收敛于 Marchenko–Pastur 支集的两端边缘：\n$$\\lambda_{\\max}(S_n) \\xrightarrow{\\text{a.s.}} (1 + \\sqrt{\\gamma})^2, \\qquad \\lambda_{\\min}(S_n) \\xrightarrow{\\text{a.s.}} (1 - \\sqrt{\\gamma})^2,$$\n并且当 $\\gamma > 1$ 时最大特征值仍收敛于 $(1+\\sqrt{\\gamma})^2$，而最小非零特征值收敛于 $(1-\\sqrt{\\gamma})^2$（无离群异常特征值逃逸出主体谱）。\n\n**由自洽方程提取前两阶谱矩：** 在 $|z| \\to \\infty$ 处展开 $s(z) = -\\frac{1}{z} - \\frac{m_1}{z^2} - \\frac{m_2}{z^3} - \\cdots$，代入 $\\gamma z s(z)^2 + (z + \\gamma - 1) s(z) + 1 = 0$ 并按 $z^{-k}$ 同次幂比对系数：\n- $z^{-1}$ 项系数：$\\gamma(-1)^2 + (-m_1) + (\\gamma - 1)(-1) = \\gamma - m_1 - \\gamma + 1 = 1 - m_1 = 0 \\implies m_1 = 1$；\n- $z^{-2}$ 项系数：$\\gamma \\cdot 2(-1)(-m_1) + (-m_2) + (\\gamma - 1)(-m_1) = 2\\gamma - m_2 - \\gamma + 1 = 1 + \\gamma - m_2 = 0 \\implies m_2 = 1 + \\gamma$。\n\n因此尽管真实总体协方差阵 $\\Sigma = I_p$ 的所有特征值全部聚集于 $1$（谱方差为 $0$），高维样本协方差矩阵 $S_n$ 的经验特征值均值虽保持 $m_1 = 1$，但谱方差却严格膨胀为 $m_2 - m_1^2 = \\gamma > 0$，且最大特征值系统性地高估至 $(1+\\sqrt{\\gamma})^2$、最小特征值系统性地压低至 $(1-\\sqrt{\\gamma})^2$。这从根本上揭示了高维样本主成分分析中特征值弥散与条件数恶化的内在机理，也成为 Ledoit–Wolf 协方差收缩估计与 BBP 尖峰相变理论的出发点。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -12654,7 +12654,7 @@
       "score": "20分",
       "stemMarkdown": "### Problem 3 · Cramér's Theorem, Sanov's KL Rate Function and Gärtner–Ellis Kink Breakdown\n\nLarge deviation principles (LDPs) govern exponentially rare fluctuations across empirical means, empirical measures, and dependent sequences.\n\n**(a)** Let $X_1, \\dots, X_n$ be i.i.d. random variables taking values in a finite alphabet $\\mathcal{X} = \\{1, \\dots, m\\}$ with strictly positive law $\\mu = (\\mu_1, \\dots, \\mu_m)$, and let $L_n = \\frac{1}{n}\\sum_{i=1}^n \\delta_{X_i} \\in \\Delta_m$ be the empirical measure on the probability simplex $\\Delta_m$. Using the method of types (counting cardinality of type classes $T_n(\\nu)$ via Stirling's formula), prove Sanov's theorem: for any measurable set $\\Gamma \\subseteq \\Delta_m$ with $\\Gamma \\subseteq \\overline{\\Gamma^\\circ}$,\n$$\\lim_{n \\to \\infty} \\frac{1}{n}\\ln \\mathbb{P}(L_n \\in \\Gamma) = -\\inf_{\\nu \\in \\Gamma} D_{\\mathrm{KL}}(\\nu \\,\\|\\, \\mu), \\qquad D_{\\mathrm{KL}}(\\nu \\,\\|\\, \\mu) = \\sum_{a=1}^m \\nu_a \\ln \\frac{\\nu_a}{\\mu_a}.$$\nDeduce Cramér's theorem for $S_n/n = \\frac{1}{n}\\sum_{i=1}^n f(X_i)$ via the contraction principle and convex duality.\n\n**(b)** State the Gärtner–Ellis theorem in $\\mathbb{R}$ in terms of the scaled cumulant generating function (SCGF) $\\Lambda(\\theta) = \\lim_{n\\to\\infty}\\frac{1}{n}\\ln \\mathbb{E}[e^{n\\theta Z_n}]$ and its Legendre–Fenchel transform $\\Lambda^*(x) = \\sup_{\\theta \\in \\mathbb{R}}\\{\\theta x - \\Lambda(\\theta)\\}$, paying careful attention to the role of *exposed points* in the lower bound.\n\n**(c)** Construct an explicit sequence $\\{Z_n\\}$ (for instance a $1/2$–$1/2$ mixture of two distinct i.i.d. means $N(\\pm 1, 1/n)$) whose SCGF $\\Lambda(\\theta)$ exists and is finite everywhere on $\\mathbb{R}$, yet exhibits a **non-differentiable kink** at $\\theta = 0$. Compute $\\Lambda(\\theta)$, its Legendre–Fenchel dual $\\Lambda^*(x)$, and the true LDP rate function $I(x)$, demonstrating explicitly that $\\Lambda^*(x)$ is only the convex hull of $I(x)$ and strictly underestimates $I(x)$ on the nonconvex interval $(-1, 1)$.",
       "options": [],
-      "answerMarkdown": "**解析与严格证明：**\n\n**(a) 型方法证明有限字母表 Sanov 定理与收缩原理导出 Cramér 定理：**\n\n记 $\\mathcal{P}_n(\\mathcal{X}) = \\{\\nu \\in \\Delta_m : n\\nu_a \\in \\mathbb{Z}_{\\ge 0},\\;\\forall a\\}$ 为长度为 $n$ 的全部可能经验分布（型）之集合。由隔板组合计数，型的总个数至多为多项式级：\n$$|\\mathcal{P}_n(\\mathcal{X})| = \\binom{n + m - 1}{m - 1} \\le (n + 1)^m.$$\n对任意固定型 $\\nu \\in \\mathcal{P}_n(\\mathcal{X})$，记其型类为 $T_n(\\nu) = \\{x^n \\in \\mathcal{X}^n : L_n(x^n) = \\nu\\}$。所有落在 $T_n(\\nu)$ 中的样本序列具有完全相同的精确概率\n$$\\mu^{\\otimes n}(x^n) = \\prod_{a=1}^m \\mu_a^{n\\nu_a} = \\exp\\!\\left(n \\sum_{a=1}^m \\nu_a \\ln \\mu_a\\right) = \\exp\\!\\big(-n [H(\\nu) + D_{\\mathrm{KL}}(\\nu\\,\\|\\,\\mu)]\\big),$$\n其中 $H(\\nu) = -\\sum_{a=1}^m \\nu_a \\ln \\nu_a$ 为 Shannon 熵。而型类大小 $|T_n(\\nu)| = \\frac{n!}{\\prod_{a=1}^m (n\\nu_a)!}$ 由多项分布最大值与 Stirling 界满足经典的无渐近误差双侧估计：\n$$(n + 1)^{-m} e^{n H(\\nu)} \\le |T_n(\\nu)| \\le e^{n H(\\nu)}.$$\n（简要验证：上界由 $1 = (\\sum_a \\nu_a)^n \\ge |T_n(\\nu)|\\prod_a \\nu_a^{n\\nu_a} = |T_n(\\nu)| e^{-nH(\\nu)}$ 直接得出；下界由 $\\nu$ 在所有型中使 $\\nu^{\\otimes n}(T_n(\\tilde\\nu))$ 极大化，故 $1 = \\sum_{\\tilde\\nu\\in\\mathcal{P}_n} \\nu^{\\otimes n}(T_n(\\tilde\\nu)) \\le |\\mathcal{P}_n| \\nu^{\\otimes n}(T_n(\\nu)) \\le (n+1)^m |T_n(\\nu)| e^{-nH(\\nu)}$ 一步证毕！）\n\n将型类大小乘以单序列概率，立得单个型的精确上下界：\n$$(n + 1)^{-m} e^{-n D_{\\mathrm{KL}}(\\nu\\,\\|\\,\\mu)} \\le \\mathbb{P}(L_n = \\nu) \\le e^{-n D_{\\mathrm{KL}}(\\nu\\,\\|\\,\\mu)}.$$\n对任意集合 $\\Gamma \\subseteq \\Delta_m$：\n- **大偏差上界：** 对 $\\Gamma \\cap \\mathcal{P}_n(\\mathcal{X})$ 求和，利用型的总数至多 $(n+1)^m$：\n$$\\mathbb{P}(L_n \\in \\Gamma) \\le (n + 1)^m \\exp\\!\\left(-n \\inf_{\\nu \\in \\Gamma} D_{\\mathrm{KL}}(\\nu\\,\\|\\,\\mu)\\right) \\implies \\limsup_{n\\to\\infty}\\frac{1}{n}\\ln\\mathbb{P}(L_n \\in \\Gamma) \\le -\\inf_{\\nu\\in\\Gamma} D_{\\mathrm{KL}}(\\nu\\,\\|\\,\\mu).$$\n- **大偏差下界：** 对任意内点 $\\nu \\in \\Gamma^\\circ$，当 $n$ 充分大时存在序列 $\\nu^{(n)} \\in \\Gamma^\\circ \\cap \\mathcal{P}_n(\\mathcal{X})$ 使 $\\nu^{(n)} \\to \\nu$。由 $D_{\\mathrm{KL}}(\\cdot\\,\\|\\,\\mu)$ 在 $\\Delta_m$ 上的连续性（因 $\\mu_a > 0$），\n$$\\liminf_{n\\to\\infty}\\frac{1}{n}\\ln\\mathbb{P}(L_n \\in \\Gamma) \\ge \\liminf_{n\\to\\infty}\\frac{1}{n}\\ln\\mathbb{P}(L_n = \\nu^{(n)}) \\ge -D_{\\mathrm{KL}}(\\nu\\,\\|\\,\\mu).$$\n对所有 $\\nu \\in \\Gamma^\\circ$ 取上确界，结合 $\\Gamma \\subseteq \\overline{\\Gamma^\\circ}$ 与 $D_{\\mathrm{KL}}$ 的连续性，上下界重合为 $-\\inf_{\\nu\\in\\Gamma} D_{\\mathrm{KL}}(\\nu\\,\\|\\,\\mu)$。\n\n**收缩原理导出 Cramér 定理：** 映射 $\\Phi(\\nu) = \\sum_{a=1}^m f(a)\\nu_a = \\mathbb{E}_\\nu[f]$ 在 $\\Delta_m$ 上连续，且 $\\Phi(L_n) = \\frac{1}{n}\\sum_{i=1}^n f(X_i)$。由收缩原理，$S_n/n$ 满足速率函数为变分极小的 LDP：\n$$I(x) = \\inf\\left\\{D_{\\mathrm{KL}}(\\nu\\,\\|\\,\\mu) : \\nu \\in \\Delta_m,\\; \\sum_{a=1}^m f(a)\\nu_a = x\\right\\}.$$\n引入 Lagrange 乘子 $\\theta$ 求解约束凸规划：驻点条件 $\\ln(\\nu_a/\\mu_a) + 1 = \\theta f(a) + \\alpha$ 导出指数倾斜测度 $\\nu_a^{(\\theta)} = \\frac{\\mu_a e^{\\theta f(a)}}{\\sum_b \\mu_b e^{\\theta f(b)}}$，其中归一化对数正是 $\\Lambda(\\theta) = \\ln \\mathbb{E}_\\mu[e^{\\theta f(X_1)}]$。强对偶性给出\n$$I(x) = \\sup_{\\theta \\in \\mathbb{R}}\\inf_{\\nu\\in\\Delta_m}\\left\\{D_{\\mathrm{KL}}(\\nu\\,\\|\\,\\mu) + \\theta\\left(x - \\sum_a f(a)\\nu_a\\right)\\right\\} = \\sup_{\\theta\\in\\mathbb{R}}\\big\\{\\theta x - \\Lambda(\\theta)\\big\\} = \\Lambda^*(x).$$\n\n**(b) Gärtner–Ellis 定理与暴露点条件：**\n\n设随机变量序列 $\\{Z_n\\}$ 的标度累积量母函数极限 $\\Lambda(\\theta) = \\lim_{n\\to\\infty}\\frac{1}{n}\\ln \\mathbb{E}[e^{n\\theta Z_n}] \\in (-\\infty, +\\infty]$ 存在，且 $0$ 落在有效定义域 $\\mathcal{D}_\\Lambda = \\{\\theta : \\Lambda(\\theta) < \\infty\\}$ 的内部。记其 Legendre–Fenchel 共轭 $\\Lambda^*(x) = \\sup_{\\theta\\in\\mathbb{R}}\\{\\theta x - \\Lambda(\\theta)\\}$。则：\n1. **对任意闭集 $F \\subseteq \\mathbb{R}$，上界无条件成立：** $\\limsup_{n\\to\\infty}\\frac{1}{n}\\ln\\mathbb{P}(Z_n \\in F) \\le -\\inf_{x \\in F} \\Lambda^*(x)$。\n2. **对任意开集 $G \\subseteq \\mathbb{R}$，下界仅在暴露点集 $\\mathcal{F}$ 上自动成立：**\n$$\\liminf_{n\\to\\infty}\\frac{1}{n}\\ln\\mathbb{P}(Z_n \\in G) \\ge -\\inf_{x \\in G \\cap \\mathcal{F}} \\Lambda^*(x),$$\n其中点 $y \\in \\mathbb{R}$ 称为 $\\Lambda^*$ 的**暴露点**（exposed point），若存在暴露斜率 $\\eta \\in \\mathbb{R}$ 使对一切 $x \\ne y$ 严格满足 $\\eta y - \\Lambda^*(y) > \\eta x - \\Lambda^*(x)$。特别地，若 $\\Lambda$ 在 $\\mathcal{D}_\\Lambda^\\circ$ 上**处处可微**且本质光滑（陡峭，即边界导数发散），则每个有限速率点都是暴露点，下界扩展到全部开集，从而 $\\{Z_n\\}$ 满足以 $\\Lambda^*$ 为良速率函数的完整 LDP。若 $\\Lambda$ 出现不可微折点，则折点处左右导数之间的区间内所有点都不是暴露点，此时 Gärtner–Ellis 无法保证下界以 $\\Lambda^*$ 成立。\n\n**(c) 不可微折点显式反例：双高斯等权混合的非凸速率函数：**\n\n构造序列 $Z_n$ 服从两个高斯分布的等概率混合：\n$$Z_n \\sim \\frac{1}{2} N\\!\\left(-1, \\frac{1}{n}\\right) + \\frac{1}{2} N\\!\\left(+1, \\frac{1}{n}\\right).$$\n1. **计算精确 SCGF $\\Lambda(\\theta)$：** 对任意 $\\theta \\in \\mathbb{R}$，\n$$\\mathbb{E}\\big[e^{n\\theta Z_n}\\big] = \\frac{1}{2} e^{-n\\theta + \\frac{1}{2}n\\theta^2} + \\frac{1}{2} e^{+n\\theta + \\frac{1}{2}n\\theta^2} = e^{\\frac{1}{2}n\\theta^2}\\cosh(n\\theta).$$\n取 $\\frac{1}{n}\\ln$ 并令 $n \\to \\infty$，利用 $\\lim_{n\\to\\infty}\\frac{1}{n}\\ln\\cosh(n\\theta) = |\\theta|$，得到处处有限的 SCGF：\n$$\\Lambda(\\theta) = \\frac{1}{2}\\theta^2 + |\\theta|, \\qquad \\forall\\, \\theta \\in \\mathbb{R}.$$\n该函数在 $\\theta = 0$ 处存在显著**不可微折点**：左导数 $\\Lambda'(0^-) = -1$，右导数 $\\Lambda'(0^+) = +1$。\n\n2. **计算 Legendre–Fenchel 对偶 $\\Lambda^*(x)$：**\n$$\\Lambda^*(x) = \\sup_{\\theta \\in \\mathbb{R}} \\left\\{\\theta x - |\\theta| - \\frac{1}{2}\\theta^2\\right\\} = \\sup_{r \\ge 0}\\left\\{r(|x| - 1) - \\frac{1}{2}r^2\\right\\} = \\begin{cases} 0, & |x| \\le 1, \\\\ \\frac{1}{2}(|x| - 1)^2, & |x| > 1. \\end{cases}$$\n可见折点跳跃区间 $[-1, 1]$ 在对偶函数上产生了**仿射平坦段** $\\Lambda^*(x) \\equiv 0$，该区间内不存在暴露点。\n\n3. **计算真实 LDP 速率函数 $I(x)$ 并对比：** 两个分量各自满足速率函数 $I_-(x) = \\frac{1}{2}(x+1)^2$ 与 $I_+(x) = \\frac{1}{2}(x-1)^2$ 的 LDP。对任意开集或闭集，混合概率满足 $\\frac{1}{2}\\max(p_-, p_+) \\le \\mathbb{P}(Z_n \\in A) \\le \\max(p_-, p_+)$，由最大指数原则直接得出 $Z_n$ 真实满足的良速率函数为两抛物线的逐点极小：\n$$I(x) = \\min\\!\\left\\{\\frac{1}{2}(x + 1)^2,\\; \\frac{1}{2}(x - 1)^2\\right\\} = \\frac{1}{2}\\big(|x| - 1\\big)^2, \\qquad \\forall\\, x \\in \\mathbb{R}.$$\n注意 $I(x)$ 在 $(-1, 1)$ 上是**非凸**的（例如 $I(0) = \\frac{1}{2} > 0$，对应在 $0$ 附近的指数衰减 $\\mathbb{P}(|Z_n| \\le \\delta) \\approx e^{-n(1-\\delta)^2/2}$），而 Legendre–Fenchel 二次共轭 $\\Lambda^*(x) = I^{**}(x)$ 仅仅是 $I(x)$ 的**下凸包**（convex hull），因此在整个开区间 $(-1, 1)$ 上严格满足 $\\Lambda^*(x) = 0 < \\frac{1}{2}(|x|-1)^2 = I(x)$！这深刻解释了一级相变在统计力学中与自由能折点、非凸微正则熵之间的等价关系。",
+      "answerMarkdown": "**解析与严格证明：**\n\n**(a) 型方法证明有限字母表 Sanov 定理与收缩原理导出 Cramér 定理：**\n\n记 $\\mathcal{P}_n(\\mathcal{X}) = \\{\\nu \\in \\Delta_m : n\\nu_a \\in \\mathbb{Z}_{\\ge 0},\\;\\forall a\\}$ 为长度为 $n$ 的全部可能经验分布（型）之集合。由隔板组合计数，型的总个数至多为多项式级：\n$$|\\mathcal{P}_n(\\mathcal{X})| = \\binom{n + m - 1}{m - 1} \\le (n + 1)^m.$$\n对任意固定型 $\\nu \\in \\mathcal{P}_n(\\mathcal{X})$，记其型类为 $T_n(\\nu) = \\{x^n \\in \\mathcal{X}^n : L_n(x^n) = \\nu\\}$。所有落在 $T_n(\\nu)$ 中的样本序列具有完全相同的精确概率\n$$\\mu^{\\otimes n}(x^n) = \\prod_{a=1}^m \\mu_a^{n\\nu_a} = \\exp\\!\\left(n \\sum_{a=1}^m \\nu_a \\ln \\mu_a\\right) = \\exp\\!\\big(-n [H(\\nu) + D_{\\mathrm{KL}}(\\nu\\,\\|\\,\\mu)]\\big),$$\n其中 $H(\\nu) = -\\sum_{a=1}^m \\nu_a \\ln \\nu_a$ 为 Shannon 熵。而型类大小 $|T_n(\\nu)| = \\frac{n!}{\\prod_{a=1}^m (n\\nu_a)!}$ 由多项分布最大值与 Stirling 界满足经典的无渐近误差双侧估计：\n$$(n + 1)^{-m} e^{n H(\\nu)} \\le |T_n(\\nu)| \\le e^{n H(\\nu)}.$$\n（简要验证：上界由 $1 = (\\sum_a \\nu_a)^n \\ge |T_n(\\nu)|\\prod_a \\nu_a^{n\\nu_a} = |T_n(\\nu)| e^{-nH(\\nu)}$ 直接得出；下界由 $\\nu$ 在所有型中使 $\\nu^{\\otimes n}(T_n(\\tilde\\nu))$ 极大化，故 $1 = \\sum_{\\tilde\\nu\\in\\mathcal{P}_n} \\nu^{\\otimes n}(T_n(\\tilde\\nu)) \\le |\\mathcal{P}_n| \\nu^{\\otimes n}(T_n(\\nu)) \\le (n+1)^m |T_n(\\nu)| e^{-nH(\\nu)}$ 一步证毕！）\n\n将型类大小乘以单序列概率，立得单个型的精确上下界：\n$$(n + 1)^{-m} e^{-n D_{\\mathrm{KL}}(\\nu\\,\\|\\,\\mu)} \\le \\mathbb{P}(L_n = \\nu) \\le e^{-n D_{\\mathrm{KL}}(\\nu\\,\\|\\,\\mu)}.$$\n对任意集合 $\\Gamma \\subseteq \\Delta_m$：\n- **大偏差上界：** 对 $\\Gamma \\cap \\mathcal{P}_n(\\mathcal{X})$ 求和，利用型的总数至多 $(n+1)^m$：\n$$\\mathbb{P}(L_n \\in \\Gamma) \\le (n + 1)^m \\exp\\!\\left(-n \\inf_{\\nu \\in \\Gamma} D_{\\mathrm{KL}}(\\nu\\,\\|\\,\\mu)\\right) \\implies \\limsup_{n\\to\\infty}\\frac{1}{n}\\ln\\mathbb{P}(L_n \\in \\Gamma) \\le -\\inf_{\\nu\\in\\Gamma} D_{\\mathrm{KL}}(\\nu\\,\\|\\,\\mu).$$\n- **大偏差下界：** 对任意内点 $\\nu \\in \\Gamma^\\circ$，当 $n$ 充分大时存在序列 $\\nu^{(n)} \\in \\Gamma^\\circ \\cap \\mathcal{P}_n(\\mathcal{X})$ 使 $\\nu^{(n)} \\to \\nu$。由 $D_{\\mathrm{KL}}(\\cdot\\,\\|\\,\\mu)$ 在 $\\Delta_m$ 上的连续性（因 $\\mu_a > 0$），\n$$\\liminf_{n\\to\\infty}\\frac{1}{n}\\ln\\mathbb{P}(L_n \\in \\Gamma) \\ge \\liminf_{n\\to\\infty}\\frac{1}{n}\\ln\\mathbb{P}(L_n = \\nu^{(n)}) \\ge -D_{\\mathrm{KL}}(\\nu\\,\\|\\,\\mu).$$\n对所有 $\\nu \\in \\Gamma^\\circ$ 取上确界，结合 $\\Gamma \\subseteq \\overline{\\Gamma^\\circ}$ 与 $D_{\\mathrm{KL}}$ 的连续性，上下界重合为 $-\\inf_{\\nu\\in\\Gamma} D_{\\mathrm{KL}}(\\nu\\,\\|\\,\\mu)$。\n\n**收缩原理导出 Cramér 定理：** 映射 $\\Phi(\\nu) = \\sum_{a=1}^m f(a)\\nu_a = \\mathbb{E}_\\nu[f]$ 在 $\\Delta_m$ 上连续，且 $\\Phi(L_n) = \\frac{1}{n}\\sum_{i=1}^n f(X_i)$。由收缩原理，$S_n/n$ 满足速率函数为变分极小的 LDP：\n$$I(x) = \\inf\\left\\{D_{\\mathrm{KL}}(\\nu\\,\\|\\,\\mu) : \\nu \\in \\Delta_m,\\; \\sum_{a=1}^m f(a)\\nu_a = x\\right\\}.$$\n引入 Lagrange 乘子 $\\theta$ 求解约束凸规划：驻点条件 $\\ln(\\nu_a/\\mu_a) + 1 = \\theta f(a) + \\alpha$ 导出指数倾斜测度 $\\nu_a^{(\\theta)} = \\frac{\\mu_a e^{\\theta f(a)}}{\\sum_b \\mu_b e^{\\theta f(b)}}$，其中归一化对数正是 $\\Lambda(\\theta) = \\ln \\mathbb{E}_\\mu[e^{\\theta f(X_1)}]$。强对偶性给出\n$$I(x) = \\sup_{\\theta \\in \\mathbb{R}}\\inf_{\\nu\\in\\Delta_m}\\left\\{D_{\\mathrm{KL}}(\\nu\\,\\|\\,\\mu) + \\theta\\left(x - \\sum_a f(a)\\nu_a\\right)\\right\\} = \\sup_{\\theta\\in\\mathbb{R}}\\big\\{\\theta x - \\Lambda(\\theta)\\big\\} = \\Lambda^*(x).$$\n\n**(b) Gärtner–Ellis 定理与暴露点条件：**\n\n设随机变量序列 $\\{Z_n\\}$ 的标度累积量母函数极限 $\\Lambda(\\theta) = \\lim_{n\\to\\infty}\\frac{1}{n}\\ln \\mathbb{E}[e^{n\\theta Z_n}] \\in (-\\infty, +\\infty]$ 存在，且 $0$ 落在有效定义域 $\\mathcal{D}_\\Lambda = \\{\\theta : \\Lambda(\\theta) < \\infty\\}$ 的内部。记其 Legendre–Fenchel 共轭 $\\Lambda^*(x) = \\sup_{\\theta\\in\\mathbb{R}}\\{\\theta x - \\Lambda(\\theta)\\}$。则：\n1. **对任意闭集 $F \\subseteq \\mathbb{R}$，上界无条件成立：** $\\limsup_{n\\to\\infty}\\frac{1}{n}\\ln\\mathbb{P}(Z_n \\in F) \\le -\\inf_{x \\in F} \\Lambda^*(x)$。\n2. **对任意开集 $G \\subseteq \\mathbb{R}$，下界仅在暴露点集 $\\mathcal{F}$ 上自动成立：**\n$$\\liminf_{n\\to\\infty}\\frac{1}{n}\\ln\\mathbb{P}(Z_n \\in G) \\ge -\\inf_{x \\in G \\cap \\mathcal{F}} \\Lambda^*(x),$$\n其中点 $y \\in \\mathbb{R}$ 称为 $\\Lambda^*$ 的**暴露点**（exposed point），若存在暴露斜率 $\\eta \\in \\mathbb{R}$ 使对一切 $x \\ne y$ 严格满足 $\\eta y - \\Lambda^*(y) > \\eta x - \\Lambda^*(x)$。特别地，若 $\\Lambda$ 在 $\\mathcal{D}_\\Lambda^\\circ$ 上**处处可微**且本质光滑（陡峭，即边界导数发散），则每个有限速率点都是暴露点，下界扩展到全部开集，从而 $\\{Z_n\\}$ 满足以 $\\Lambda^*$ 为良速率函数的完整 LDP。若 $\\Lambda$ 出现不可微折点，则折点处左右导数之间的区间内所有点都不是暴露点，此时 Gärtner–Ellis 无法保证下界以 $\\Lambda^*$ 成立。\n\n**(c) 不可微折点显式反例：双高斯等权混合的非凸速率函数：**\n\n构造序列 $Z_n$ 服从两个高斯分布的等概率混合：\n$$Z_n \\sim \\frac{1}{2} N\\!\\left(-1, \\frac{1}{n}\\right) + \\frac{1}{2} N\\!\\left(+1, \\frac{1}{n}\\right).$$\n1. **计算精确 SCGF $\\Lambda(\\theta)$：** 对任意 $\\theta \\in \\mathbb{R}$，\n$$\\mathbb{E}\\big[e^{n\\theta Z_n}\\big] = \\frac{1}{2} e^{-n\\theta + \\frac{1}{2}n\\theta^2} + \\frac{1}{2} e^{+n\\theta + \\frac{1}{2}n\\theta^2} = e^{\\frac{1}{2}n\\theta^2}\\cosh(n\\theta).$$\n取 $\\frac{1}{n}\\ln$ 并令 $n \\to \\infty$，利用 $\\lim_{n\\to\\infty}\\frac{1}{n}\\ln\\cosh(n\\theta) = |\\theta|$，得到处处有限的 SCGF：\n$$\\Lambda(\\theta) = \\frac{1}{2}\\theta^2 + |\\theta|, \\qquad \\forall\\, \\theta \\in \\mathbb{R}.$$\n该函数在 $\\theta = 0$ 处存在显著**不可微折点**：左导数 $\\Lambda'(0^-) = -1$，右导数 $\\Lambda'(0^+) = +1$。\n\n2. **计算 Legendre–Fenchel 对偶 $\\Lambda^*(x)$：**\n$$\\Lambda^*(x) = \\sup_{\\theta \\in \\mathbb{R}} \\left\\{\\theta x - |\\theta| - \\frac{1}{2}\\theta^2\\right\\} = \\sup_{r \\ge 0}\\left\\{r(|x| - 1) - \\frac{1}{2}r^2\\right\\} = \\begin{cases} 0, & |x| \\le 1, \\\\ \\frac{1}{2}(|x| - 1)^2, & |x| > 1. \\end{cases}$$\n可见折点跳跃区间 $[-1, 1]$ 在对偶函数上产生了**仿射平坦段** $\\Lambda^*(x) \\equiv 0$，该区间内不存在暴露点。\n\n3. **计算真实 LDP 速率函数 $I(x)$ 并对比：** 两个分量各自满足速率函数 $I_-(x) = \\frac{1}{2}(x+1)^2$ 与 $I_+(x) = \\frac{1}{2}(x-1)^2$ 的 LDP。对任意开集或闭集，混合概率满足 $\\frac{1}{2}\\max(p_-, p_+) \\le \\mathbb{P}(Z_n \\in A) \\le \\max(p_-, p_+)$，由最大指数原则直接得出 $Z_n$ 真实满足的良速率函数为两抛物线的逐点极小：\n$$I(x) = \\min\\!\\left\\{\\frac{1}{2}(x + 1)^2,\\; \\frac{1}{2}(x - 1)^2\\right\\} = \\frac{1}{2}\\big(|x| - 1\\big)^2, \\qquad \\forall\\, x \\in \\mathbb{R}.$$\n注意 $I(x)$ 在 $(-1, 1)$ 上是**非凸**的（例如 $I(0) = \\frac{1}{2} > 0$，对应在 $0$ 附近的指数衰减 $\\mathbb{P}(|Z_n| \\le \\delta) \\approx e^{-n(1-\\delta)^2/2}$），而 Legendre–Fenchel 二次共轭 $\\Lambda^*(x) = I^{\\ast\\ast}(x)$ 仅仅是 $I(x)$ 的**下凸包**（convex hull），因此在整个开区间 $(-1, 1)$ 上严格满足 $\\Lambda^*(x) = 0 < \\frac{1}{2}(|x|-1)^2 = I(x)$！这深刻解释了一级相变在统计力学中与自由能折点、非凸微正则熵之间的等价关系。",
       "hasMermaid": false,
       "hasDiagram": false,
       "hasTable": false,
@@ -12699,7 +12699,7 @@
           "totalPages": 495
         }
       ],
-      "diagramType": "ps-concentration"
+      "diagramType": "ps-ldp-cramer"
     },
     {
       "id": "ps-phd-p1-q4",
@@ -12745,7 +12745,7 @@
           "totalPages": 86
         }
       ],
-      "diagramType": "ps-concentration"
+      "diagramType": "ps-ldp-cramer"
     },
     {
       "id": "ps-phd-p1-q5",
@@ -12902,7 +12902,7 @@
           "totalPages": 100
         }
       ],
-      "diagramType": "ps-markov-bm"
+      "diagramType": "ps-martingale-ost"
     },
     {
       "id": "ps-phd-p2-q2",
@@ -13308,7 +13308,7 @@
           "totalPages": 495
         }
       ],
-      "diagramType": "ps-bayes-kalman",
+      "diagramType": "ps-mcmc-metropolis",
       "relatedProblemId": "ps-phd-ch6"
     },
     {
@@ -13364,7 +13364,7 @@
           "totalPages": 495
         }
       ],
-      "diagramType": "ps-cr-mle",
+      "diagramType": "ps-james-stein-shrink",
       "relatedProblemId": "ps-phd-ch4"
     },
     {
@@ -13475,7 +13475,7 @@
           "totalPages": 163
         }
       ],
-      "diagramType": "ps-bayes-kalman"
+      "diagramType": "ps-mcmc-metropolis"
     },
     {
       "id": "ps-phd-mcq1-q1",
@@ -13805,7 +13805,7 @@
           "totalPages": 495
         }
       ],
-      "diagramType": "ps-concentration"
+      "diagramType": "ps-ldp-cramer"
     },
     {
       "id": "ps-phd-mcq1-q6",
@@ -13821,7 +13821,7 @@
         },
         {
           "key": "B",
-          "text": "$\\Lambda^*(x)$ 在区间 $[a, b]$ 上退化为仿射线性段，等于 $I(x)$ 的下凸包 $I^{**}(x)$；若 $I(x)$ 在 $(a, b)$ 上非凸，则 $\\Lambda^*(x)$ 在 $(a, b)$ 内严格低估 $I(x)$"
+          "text": "$\\Lambda^*(x)$ 在区间 $[a, b]$ 上退化为仿射线性段，等于 $I(x)$ 的下凸包 $I^{\\ast\\ast}(x)$；若 $I(x)$ 在 $(a, b)$ 上非凸，则 $\\Lambda^*(x)$ 在 $(a, b)$ 内严格低估 $I(x)$"
         },
         {
           "key": "C",
@@ -13832,7 +13832,7 @@
           "text": "只要出现不可微折点，$Z_n$ 就绝对不可能满足任何大偏差原理"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n**严格凸分析推导：**\n1. **折点对应对偶仿射平坦段：** 由于 $\\Lambda(\\theta)$ 凸且在 $\\theta = 0$ 处次微分集为闭区间 $\\partial\\Lambda(0) = [a, b]$，根据 Fenchel–Young 对偶定理，对任意 $x \\in [a, b]$，上确界 $\\Lambda^*(x) = \\sup_{\\theta \\in \\mathbb{R}}\\{\\theta x - \\Lambda(\\theta)\\}$ 均在同一点 $\\theta = 0$ 处达到！因此对一切 $x \\in [a, b]$ 恒有\n$$\\Lambda^*(x) = 0 \\cdot x - \\Lambda(0) = -\\Lambda(0) = 0$$\n（对一般折点 $\\theta_0$ 则为仿射直线 $\\theta_0 x - \\Lambda(\\theta_0)$），完全失去严格凸性，且 $(a, b)$ 中无任何暴露点。\n2. **与真实速率函数 $I(x)$ 的关系：** 若 $\\{Z_n\\}$ 确实以良速率函数 $I(x)$ 满足 LDP，由 Varadhan 积分引理恒有 $\\Lambda(\\theta) = \\sup_x \\{\\theta x - I(x)\\} = I^*(\\theta)$，于是再次取 Legendre–Fenchel 共轭得到二次共轭 $\\Lambda^*(x) = I^{**}(x)$，即 $I(x)$ 的最大下半连续凸下界（下凸包）。例如双高斯混合 $\\frac{1}{2}N(-1, 1/n) + \\frac{1}{2}N(1, 1/n)$ 满足非凸速率函数 $I(x) = \\frac{1}{2}(|x|-1)^2$ 的完整 LDP，但在 $(-1, 1)$ 上 $\\Lambda^*(x) = 0 < I(x)$！\n\n**干扰项排除：** A 与次微分区间导出仿射段矛盾；C 忽略了 Gärtner–Ellis 下界需要暴露点（可微性）的关键前提；D 被双高斯混合与低温 Curie–Weiss 模型直接证伪。",
+      "answerMarkdown": "**正确答案：B**\n\n**严格凸分析推导：**\n1. **折点对应对偶仿射平坦段：** 由于 $\\Lambda(\\theta)$ 凸且在 $\\theta = 0$ 处次微分集为闭区间 $\\partial\\Lambda(0) = [a, b]$，根据 Fenchel–Young 对偶定理，对任意 $x \\in [a, b]$，上确界 $\\Lambda^*(x) = \\sup_{\\theta \\in \\mathbb{R}}\\{\\theta x - \\Lambda(\\theta)\\}$ 均在同一点 $\\theta = 0$ 处达到！因此对一切 $x \\in [a, b]$ 恒有\n$$\\Lambda^*(x) = 0 \\cdot x - \\Lambda(0) = -\\Lambda(0) = 0$$\n（对一般折点 $\\theta_0$ 则为仿射直线 $\\theta_0 x - \\Lambda(\\theta_0)$），完全失去严格凸性，且 $(a, b)$ 中无任何暴露点。\n2. **与真实速率函数 $I(x)$ 的关系：** 若 $\\{Z_n\\}$ 确实以良速率函数 $I(x)$ 满足 LDP，由 Varadhan 积分引理恒有 $\\Lambda(\\theta) = \\sup_x \\{\\theta x - I(x)\\} = I^*(\\theta)$，于是再次取 Legendre–Fenchel 共轭得到二次共轭 $\\Lambda^*(x) = I^{\\ast\\ast}(x)$，即 $I(x)$ 的最大下半连续凸下界（下凸包）。例如双高斯混合 $\\frac{1}{2}N(-1, 1/n) + \\frac{1}{2}N(1, 1/n)$ 满足非凸速率函数 $I(x) = \\frac{1}{2}(|x|-1)^2$ 的完整 LDP，但在 $(-1, 1)$ 上 $\\Lambda^*(x) = 0 < I(x)$！\n\n**干扰项排除：** A 与次微分区间导出仿射段矛盾；C 忽略了 Gärtner–Ellis 下界需要暴露点（可微性）的关键前提；D 被双高斯混合与低温 Curie–Weiss 模型直接证伪。",
       "answerKeys": [
         "B"
       ],
@@ -13871,7 +13871,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-concentration"
+      "diagramType": "ps-ldp-cramer"
     },
     {
       "id": "ps-phd-mcq1-q7",
@@ -13937,7 +13937,7 @@
           "totalPages": 86
         }
       ],
-      "diagramType": "ps-concentration"
+      "diagramType": "ps-ldp-cramer"
     },
     {
       "id": "ps-phd-mcq1-q8",
@@ -14201,7 +14201,7 @@
           "totalPages": 100
         }
       ],
-      "diagramType": "ps-markov-bm"
+      "diagramType": "ps-martingale-ost"
     },
     {
       "id": "ps-phd-mcq2-q2",
@@ -14267,7 +14267,7 @@
           "totalPages": 100
         }
       ],
-      "diagramType": "ps-markov-bm"
+      "diagramType": "ps-martingale-ost"
     },
     {
       "id": "ps-phd-mcq2-q3",
@@ -15125,7 +15125,7 @@
           "totalPages": 495
         }
       ],
-      "diagramType": "ps-bayes-kalman"
+      "diagramType": "ps-mcmc-metropolis"
     },
     {
       "id": "ps-phd-mcq3-q6",
@@ -15191,7 +15191,7 @@
           "totalPages": 86
         }
       ],
-      "diagramType": "ps-cr-mle"
+      "diagramType": "ps-james-stein-shrink"
     },
     {
       "id": "ps-phd-mcq3-q7",
@@ -15257,7 +15257,7 @@
           "totalPages": 495
         }
       ],
-      "diagramType": "ps-cr-mle"
+      "diagramType": "ps-james-stein-shrink"
     },
     {
       "id": "ps-phd-mcq3-q8",
@@ -15389,7 +15389,7 @@
           "totalPages": 168
         }
       ],
-      "diagramType": "ps-bayes-kalman"
+      "diagramType": "ps-mcmc-metropolis"
     },
     {
       "id": "ps-phd-mcq3-q10",
@@ -15455,7 +15455,7 @@
           "totalPages": 495
         }
       ],
-      "diagramType": "ps-bayes-kalman"
+      "diagramType": "ps-mcmc-metropolis"
     },
     {
       "id": "ps-uniqual-p35-q1",
@@ -15515,7 +15515,7 @@
           "totalPages": 61
         }
       ],
-      "diagramType": "ps-clt-conv"
+      "diagramType": "ps-copula-tail"
     },
     {
       "id": "ps-uniqual-p35-q2",
@@ -15566,7 +15566,7 @@
           "totalPages": 61
         }
       ],
-      "diagramType": "ps-markov-bm"
+      "diagramType": "ps-martingale-ost"
     },
     {
       "id": "ps-uniqual-p35-q3",
@@ -15685,7 +15685,7 @@
       "num": 5,
       "type": "问答题",
       "score": "20 分",
-      "stemMarkdown": "**【原卷中文导读】** 剑桥大学 Part III 2024 年集中不等式第 3 题，完整贯通高斯对数 Sobolev 不等式到修正形式、经典 $L^2$ 对数 Sobolev 不等式在泊松分布下失效的反例构造、通过熵张量化由 Bernoulli 极限导出泊松修正对数 Sobolev 不等式，以及用 Herbst 方法证明离散 1-Lipschitz 泛函的 Cramér–Chernoff 尾概率集中界。\n\n### Question 3 · Poisson Log-Sobolev Inequality & Herbst Concentration Argument\n\n(a) State the Gaussian log-Sobolev inequality. Show that it implies the following inequality:\n$$\\operatorname{Ent}(f(X)) \\leqslant 2\\,\\mathbb{E}\\left[\\frac{\\|\\nabla f(X)\\|^2}{f(X)}\\right],$$\nwhere $X \\sim N(0, I)$ is the standard Gaussian in $\\mathbb{R}^n$ and $f : \\mathbb{R}^n \\to (0, \\infty)$ is a continuously differentiable function.\n\nLet $f : \\mathbb{N} \\to \\mathbb{R}$, and define the discrete derivative of $f$ evaluated at $x \\in \\mathbb{N}$ as $Df(x) := f(x+1) - f(x)$.\n\n(b) Let $X$ be a $\\mathrm{Poisson}(\\lambda)$ random variable; i.e., $\\mathbb{P}(X = i) = e^{-\\lambda} \\frac{\\lambda^i}{i!}$ for $i \\in \\mathbb{N}$. Consider the following inequality, which is suggested as a version of the log-Sobolev inequality for the Poisson measure:\n$$\\operatorname{Ent}(f(X)^2) \\leqslant C\\,\\mathbb{E}\\big[|Df(X)|^2\\big],$$\nwhere $C > 0$ is a constant. Show that the above inequality cannot hold for all $f : \\mathbb{N} \\to \\mathbb{R}$, regardless of the choice of $C$. *[Hint: Consider indicator functions of intervals $[k+1, \\infty)$.]*\n\nLet $\\varepsilon \\sim \\mathrm{Bernoulli}(p)$; i.e. $\\mathbb{P}(\\varepsilon = 1) = p$ and $\\mathbb{P}(\\varepsilon = 0) = 1 - p$ for some $p \\in (0, 1)$. The following inequality is known to hold for all $f : \\{0, 1\\} \\to (0, \\infty)$:\n$$\\operatorname{Ent}(f(\\varepsilon)) \\leqslant p(1-p)\\,\\mathbb{E}\\left[\\frac{|Df(\\varepsilon)|^2}{f(\\varepsilon)}\\right]. \\tag{$\\star$}$$\nHere, we interpret $Df(0) = f(1) - f(0)$ and $Df(1) = f(0) - f(1)$.\n\n(c) Let $X \\sim \\mathrm{Poisson}(\\lambda)$ for some $\\lambda > 0$. Let $f : \\mathbb{N} \\to (0, \\infty)$ be such that for all $x \\in \\mathbb{N}$, we have $0 < K_1 \\leqslant f(x) \\leqslant K_2$ and $|Df(x)| \\leqslant K_3$, for some constants $K_1, K_2,$ and $K_3$. Using inequality ($\\star$), prove that\n$$\\operatorname{Ent}(f(X)) \\leqslant \\lambda\\,\\mathbb{E}\\left[\\frac{|Df(X)|^2}{f(X)}\\right]. \\tag{$\\star\\star$}$$\n*[You may use any results from the lectures, provided you state or quote them clearly. You may also use the following fact without proof: if $\\varepsilon_1, \\dots, \\varepsilon_n$ are i.i.d. $\\mathrm{Bernoulli}(\\lambda / n)$, then $S_n := \\sum_{i=1}^n \\varepsilon_i$ converges in distribution to a $\\mathrm{Poisson}(\\lambda)$ random variable as $n \\to \\infty$.]*\n\n(d) Let $X \\sim \\nu$ be a random variable that takes values in $\\mathbb{N}$. Suppose $\\nu$ satisfies the following inequality for all $f : \\mathbb{N} \\to (0, \\infty)$:\n$$\\operatorname{Ent}(f(X)) \\leqslant C\\,\\mathbb{E}\\left[\\frac{|Df(X)|^2}{f(X)}\\right], \\tag{$\\star\\star\\star$}$$\nfor some $C > 0$. Let $g : \\mathbb{N} \\to \\mathbb{R}$ be a (discrete) $1$-Lipschitz function; i.e., $|Dg(x)| \\leqslant 1$ for all $x \\in \\mathbb{N}$ (note that $g$ may take negative values). Using inequality ($\\star\\star\\star$), show that for $t > 0$,\n$$\\mathbb{P}(g(X) - \\mathbb{E}g(X) \\geqslant t) \\leqslant \\exp(-\\psi^*(t)),$$\nwhere $\\psi^*$ is the Chernoff–Cramér transform of $\\psi(\\lambda) = \\frac{C\\lambda}{2}(e^{2\\lambda} - 1)$. *[You may use the following fact without proof: if $|a| \\leqslant \\lambda$, then $|e^a - 1| \\leqslant \\lambda e^\\lambda$.]*",
+      "stemMarkdown": "**【原卷中文导读】** 剑桥大学 Part III 2024 年集中不等式第 3 题，完整贯通高斯对数 Sobolev 不等式到修正形式、经典 $L^2$ 对数 Sobolev 不等式在泊松分布下失效的反例构造、通过熵张量化由 Bernoulli 极限导出泊松修正对数 Sobolev 不等式，以及用 Herbst 方法证明离散 1-Lipschitz 泛函的 Cramér–Chernoff 尾概率集中界。\n\n### Question 3 · Poisson Log-Sobolev Inequality & Herbst Concentration Argument\n\n(a) State the Gaussian log-Sobolev inequality. Show that it implies the following inequality:\n$$\\operatorname{Ent}(f(X)) \\leqslant 2\\,\\mathbb{E}\\left[\\frac{\\|\\nabla f(X)\\|^2}{f(X)}\\right],$$\nwhere $X \\sim N(0, I)$ is the standard Gaussian in $\\mathbb{R}^n$ and $f : \\mathbb{R}^n \\to (0, \\infty)$ is a continuously differentiable function.\n\nLet $f : \\mathbb{N} \\to \\mathbb{R}$, and define the discrete derivative of $f$ evaluated at $x \\in \\mathbb{N}$ as $Df(x) := f(x+1) - f(x)$.\n\n(b) Let $X$ be a $\\mathrm{Poisson}(\\lambda)$ random variable; i.e., $\\mathbb{P}(X = i) = e^{-\\lambda} \\frac{\\lambda^i}{i!}$ for $i \\in \\mathbb{N}$. Consider the following inequality, which is suggested as a version of the log-Sobolev inequality for the Poisson measure:\n$$\\operatorname{Ent}(f(X)^2) \\leqslant C\\,\\mathbb{E}\\big[|Df(X)|^2\\big],$$\nwhere $C > 0$ is a constant. Show that the above inequality cannot hold for all $f : \\mathbb{N} \\to \\mathbb{R}$, regardless of the choice of $C$. *[Hint: Consider indicator functions of intervals $[k+1, \\infty)$.]*\n\nLet $\\varepsilon \\sim \\mathrm{Bernoulli}(p)$; i.e. $\\mathbb{P}(\\varepsilon = 1) = p$ and $\\mathbb{P}(\\varepsilon = 0) = 1 - p$ for some $p \\in (0, 1)$. The following inequality is known to hold for all $f : \\{0, 1\\} \\to (0, \\infty)$:\n$$\\operatorname{Ent}(f(\\varepsilon)) \\leqslant p(1-p)\\,\\mathbb{E}\\left[\\frac{|Df(\\varepsilon)|^2}{f(\\varepsilon)}\\right]. \\tag{★}$$\nHere, we interpret $Df(0) = f(1) - f(0)$ and $Df(1) = f(0) - f(1)$.\n\n(c) Let $X \\sim \\mathrm{Poisson}(\\lambda)$ for some $\\lambda > 0$. Let $f : \\mathbb{N} \\to (0, \\infty)$ be such that for all $x \\in \\mathbb{N}$, we have $0 < K_1 \\leqslant f(x) \\leqslant K_2$ and $|Df(x)| \\leqslant K_3$, for some constants $K_1, K_2,$ and $K_3$. Using inequality ($\\star$), prove that\n$$\\operatorname{Ent}(f(X)) \\leqslant \\lambda\\,\\mathbb{E}\\left[\\frac{|Df(X)|^2}{f(X)}\\right]. \\tag{★★}$$\n*[You may use any results from the lectures, provided you state or quote them clearly. You may also use the following fact without proof: if $\\varepsilon_1, \\dots, \\varepsilon_n$ are i.i.d. $\\mathrm{Bernoulli}(\\lambda / n)$, then $S_n := \\sum_{i=1}^n \\varepsilon_i$ converges in distribution to a $\\mathrm{Poisson}(\\lambda)$ random variable as $n \\to \\infty$.]*\n\n(d) Let $X \\sim \\nu$ be a random variable that takes values in $\\mathbb{N}$. Suppose $\\nu$ satisfies the following inequality for all $f : \\mathbb{N} \\to (0, \\infty)$:\n$$\\operatorname{Ent}(f(X)) \\leqslant C\\,\\mathbb{E}\\left[\\frac{|Df(X)|^2}{f(X)}\\right], \\tag{★★★}$$\nfor some $C > 0$. Let $g : \\mathbb{N} \\to \\mathbb{R}$ be a (discrete) $1$-Lipschitz function; i.e., $|Dg(x)| \\leqslant 1$ for all $x \\in \\mathbb{N}$ (note that $g$ may take negative values). Using inequality ($\\star\\star\\star$), show that for $t > 0$,\n$$\\mathbb{P}(g(X) - \\mathbb{E}g(X) \\geqslant t) \\leqslant \\exp(-\\psi^*(t)),$$\nwhere $\\psi^*$ is the Chernoff–Cramér transform of $\\psi(\\lambda) = \\frac{C\\lambda}{2}(e^{2\\lambda} - 1)$. *[You may use the following fact without proof: if $|a| \\leqslant \\lambda$, then $|e^a - 1| \\leqslant \\lambda e^\\lambda$.]*",
       "options": [],
       "answerMarkdown": "### 详细解答与严格证明\n\n回顾非负随机变量 $Z \\ge 0$ 的熵泛函定义为 $\\operatorname{Ent}(Z) := \\mathbb{E}[Z \\log Z] - \\mathbb{E}[Z] \\log \\mathbb{E}[Z]$（约定 $0 \\log 0 = 0$）。\n\n---\n\n#### (a) 高斯对数 Sobolev 不等式及其修正形式\n\n**Gross 高斯对数 Sobolev 不等式**：设 $X \\sim N(0, I_n)$ 为 $\\mathbb{R}^n$ 中的标准高斯随机向量，则对任意连续可微函数 $h : \\mathbb{R}^n \\to \\mathbb{R}$（满足 $h(X), \\|\\nabla h(X)\\| \\in L^2$）均有\n$$\\operatorname{Ent}(h(X)^2) \\le 2\\,\\mathbb{E}\\big[\\|\\nabla h(X)\\|^2\\big].$$\n\n**推证**：给定 $f : \\mathbb{R}^n \\to (0, \\infty)$ 连续可微，令 $h(x) := \\sqrt{f(x)}$。由于 $f > 0$，$h$ 在 $\\mathbb{R}^n$ 上连续可微，由链式求导法则得\n$$\\nabla h(x) = \\frac{\\nabla f(x)}{2\\sqrt{f(x)}} \\implies \\|\\nabla h(x)\\|^2 = \\frac{\\|\\nabla f(x)\\|^2}{4 f(x)}.$$\n若 $\\mathbb{E}[\\|\\nabla f(X)\\|^2 / f(X)] = \\infty$，则目标不等式自动成立；若该期望有限，则通过光滑截断逼近或直接将 $h = \\sqrt{f}$ 代入高斯对数 Sobolev 不等式，得到\n$$\\operatorname{Ent}(f(X)) = \\operatorname{Ent}(h(X)^2) \\le 2\\,\\mathbb{E}\\left[\\frac{\\|\\nabla f(X)\\|^2}{4 f(X)}\\right] = \\frac{1}{2}\\,\\mathbb{E}\\left[\\frac{\\|\\nabla f(X)\\|^2}{f(X)}\\right] \\le 2\\,\\mathbb{E}\\left[\\frac{\\|\\nabla f(X)\\|^2}{f(X)}\\right].$$\n即使部分讲义在高斯对数 Sobolev 不等式中采用非紧常数 $2$ 或 $8$，上述代换仍直接保证系数 $2$ 的不等式成立。\n\n---\n\n#### (b) 经典 $L^2$ 对数 Sobolev 不等式在泊松测度下失效的反例\n\n对每个整数 $k \\ge 1$，取示性函数 $f_k(x) := \\mathbf{1}_{\\{x \\ge k+1\\}}$。此时 $f_k(x)^2 = f_k(x)$，记尾概率 $p_k := \\mathbb{P}(X \\ge k+1) = \\mathbb{E}[f_k(X)] > 0$，直接计算熵泛函：\n$$\\operatorname{Ent}(f_k(X)^2) = \\mathbb{E}[f_k(X) \\log f_k(X)] - p_k \\log p_k = 0 - p_k \\log p_k = p_k \\log\\!\\left(\\frac{1}{p_k}\\right).$$\n另一方面计算离散导数：$Df_k(x) = f_k(x+1) - f_k(x) = \\mathbf{1}_{\\{x = k\\}}$，因此\n$$\\mathbb{E}\\big[|Df_k(X)|^2\\big] = \\mathbb{P}(X = k) = e^{-\\lambda} \\frac{\\lambda^k}{k!}.$$\n考察两端比值 $\\rho_k := \\frac{\\operatorname{Ent}(f_k(X)^2)}{\\mathbb{E}[|Df_k(X)|^2]} = \\frac{p_k}{\\mathbb{P}(X = k)} \\log\\!\\left(\\frac{1}{p_k}\\right)$。当 $k + 2 > \\lambda$ 时，对 $p_k$ 做精确的上下界估计：\n$$\\mathbb{P}(X = k+1) \\le p_k = \\sum_{j=k+1}^\\infty e^{-\\lambda}\\frac{\\lambda^j}{j!} \\le \\mathbb{P}(X = k+1) \\sum_{m=0}^\\infty \\left(\\frac{\\lambda}{k+2}\\right)^m = \\frac{\\mathbb{P}(X = k+1)}{1 - \\lambda / (k+2)}.$$\n注意 $\\frac{\\mathbb{P}(X = k+1)}{\\mathbb{P}(X = k)} = \\frac{\\lambda}{k+1}$，从而下界估计为\n$$\\frac{p_k}{\\mathbb{P}(X = k)} \\ge \\frac{\\lambda}{k+1}.$$\n同时由 $(k+1)! \\ge \\big((k+1)/e\\big)^{k+1}$ 以及 $p_k \\le 2 \\mathbb{P}(X = k+1)$（对充分大的 $k$），有\n$$\\log\\!\\left(\\frac{1}{p_k}\\right) \\ge \\log\\!\\left(\\frac{(k+1)!}{2 e^{-\\lambda} \\lambda^{k+1}}\\right) \\ge (k+1)\\log(k+1) - (k+1)(1 + \\log\\lambda) + \\lambda - \\log 2.$$\n两项相乘即得对充分大的 $k$：\n$$\\rho_k \\ge \\frac{\\lambda}{k+1} \\Big[(k+1)\\log(k+1) - O(k)\\Big] = \\lambda \\log(k+1) - O(1) \\to +\\infty \\quad (k \\to \\infty).$$\n因此无论常数 $C > 0$ 取多大，当 $k$ 充分大时必有 $\\operatorname{Ent}(f_k(X)^2) > C\\,\\mathbb{E}[|Df_k(X)|^2]$，该不等式对泊松测度不可能全局成立。根源在于泊松分布的尾部按 $\\exp(-t \\log t)$ 衰减，其速度慢于高斯尾部的 $\\exp(-t^2)$。\n\n---\n\n#### (c) 由 Bernoulli 不等式 ($\\star$) 与熵张量化导出泊松修正对数 Sobolev 不等式 ($\\star\\star$)\n\n取充分大的整数 $n > \\lambda$，令 $p_n := \\lambda / n \\in (0, 1)$，设 $\\varepsilon_1, \\dots, \\varepsilon_n \\stackrel{\\mathrm{i.i.d.}}{\\sim} \\mathrm{Bernoulli}(p_n)$，记 $S_n := \\sum_{i=1}^n \\varepsilon_i$ 以及去掉第 $i$ 项的和 $S_n^{(-i)} := S_n - \\varepsilon_i$。\n\n**第一步：熵的张量化定理**。将 $f(S_n)$ 视为独立随机变量 $(\\varepsilon_1, \\dots, \\varepsilon_n)$ 的正值函数 $F(\\varepsilon_1, \\dots, \\varepsilon_n) := f(\\varepsilon_1 + \\dots + \\varepsilon_n)$。由乘积测度上熵的张量化定理：\n$$\\operatorname{Ent}(f(S_n)) \\le \\sum_{i=1}^n \\mathbb{E}\\big[\\operatorname{Ent}^{(i)}(f(S_n))\\big],$$\n其中 $\\operatorname{Ent}^{(i)}$ 表示固定 $(\\varepsilon_j)_{j \\ne i}$ 后仅对第 $i$ 个坐标 $\\varepsilon_i$ 计算条件熵。\n\n**第二步：逐坐标应用 ($\\star$)**。固定 $S_n^{(-i)} = s \\in \\mathbb{N}$，函数 $\\varepsilon_i \\mapsto f(s + \\varepsilon_i)$ 在 $\\{0, 1\\}$ 上取正值，其两点离散导数满足 $|D_i F| = |f(s + 1) - f(s)| = |Df(s)|$。应用已知不等式 ($\\star$) 并写出关于 $\\varepsilon_i \\sim \\mathrm{Bernoulli}(p_n)$ 的条件期望：\n$$\\operatorname{Ent}^{(i)}(f(S_n)) \\le p_n(1 - p_n)\\left[(1 - p_n)\\frac{|Df(S_n^{(-i)})|^2}{f(S_n^{(-i)})} + p_n\\frac{|Df(S_n^{(-i)})|^2}{f(S_n^{(-i)} + 1)}\\right].$$\n对上式取全期望并对 $i = 1, \\dots, n$ 求和。由于 $S_n^{(-i)}$ 同分布于 $S_{n-1} := \\sum_{j=1}^{n-1} \\varepsilon_j$，得\n$$\\operatorname{Ent}(f(S_n)) \\le n p_n (1 - p_n)^2 \\,\\mathbb{E}\\left[\\frac{|Df(S_{n-1})|^2}{f(S_{n-1})}\\right] + n p_n^2 (1 - p_n) \\,\\mathbb{E}\\left[\\frac{|Df(S_{n-1})|^2}{f(S_{n-1} + 1)}\\right].$$\n\n**第三步：严格取弱收敛极限 $n \\to \\infty$**。已知 $0 < K_1 \\le f(x) \\le K_2$ 且 $|Df(x)| \\le K_3$ 对一切 $x \\in \\mathbb{N}$ 成立，故\n1. $x \\mapsto f(x)$、$x \\mapsto f(x) \\log f(x)$ 与 $x \\mapsto |Df(x)|^2 / f(x)$ 都是离散度量空间 $\\mathbb{N}$ 上的有界连续函数，其中 $|Df(x)|^2 / f(x) \\le K_3^2 / K_1$。\n2. 因为 $S_n \\xrightarrow{d} X \\sim \\mathrm{Poisson}(\\lambda)$ 且 $\\varepsilon_n \\xrightarrow{P} 0$，由 Slutsky 定理可知 $S_{n-1} = S_n - \\varepsilon_n \\xrightarrow{d} X$。\n3. 系数满足 $n p_n (1 - p_n)^2 = \\lambda (1 - \\lambda/n)^2 \\to \\lambda$，而第二项被 $\\frac{\\lambda^2}{n} \\cdot \\frac{K_3^2}{K_1} \\to 0$ 严格控制。\n\n由弱收敛定义对左右两端令 $n \\to \\infty$，即得\n$$\\operatorname{Ent}(f(X)) = \\lim_{n \\to \\infty} \\operatorname{Ent}(f(S_n)) \\le \\lambda \\lim_{n \\to \\infty} \\mathbb{E}\\left[\\frac{|Df(S_{n-1})|^2}{f(S_{n-1})}\\right] = \\lambda\\,\\mathbb{E}\\left[\\frac{|Df(X)|^2}{f(X)}\\right].$$\n\n---\n\n#### (d) Herbst 论证推导离散 1-Lipschitz 函数的集中不等式\n\n**第一步：有界截断以严格保证指数矩与可微性**。第一步假定 $g$ 有界；若 $g$ 无界，取截断函数 $g_M(x) := \\max(-M, \\min(M, g(x)))$，对任意 $x \\in \\mathbb{N}$ 仍有 $|Dg_M(x)| \\le |Dg(x)| \\le 1$，从而在有界情形下推出一致的尾界与对数矩母函数界，随后令 $M \\to \\infty$ 即可完成推广。下面设 $g$ 有界，且不妨将其平移使 $\\mathbb{E}[g(X)] = 0$（平移不改变 $Dg$ 与 $g(X) - \\mathbb{E}g(X)$）。\n\n**第二步：建立对数矩母函数的微分不等式**。对任意 $\\lambda > 0$，令 $f_\\lambda(x) := e^{\\lambda g(x)} > 0$，并记\n$$Z(\\lambda) := \\mathbb{E}[e^{\\lambda g(X)}], \\quad \\phi(\\lambda) := \\log Z(\\lambda).$$\n因为 $g$ 有界，$Z(\\lambda)$ 与 $\\phi(\\lambda)$ 在 $(0, \\infty)$ 上无穷次可微，且 $Z'(\\lambda) = \\mathbb{E}[g(X) e^{\\lambda g(X)}]$，从而\n$$\\operatorname{Ent}(e^{\\lambda g(X)}) = \\lambda Z'(\\lambda) - Z(\\lambda) \\log Z(\\lambda) = Z(\\lambda)\\big(\\lambda \\phi'(\\lambda) - \\phi(\\lambda)\\big) = \\lambda^2 Z(\\lambda) \\frac{\\mathrm{d}}{\\mathrm{d}\\lambda}\\!\\left(\\frac{\\phi(\\lambda)}{\\lambda}\\right).$$\n另一方面计算 $f_\\lambda$ 的离散导数：\n$$Df_\\lambda(x) = e^{\\lambda g(x+1)} - e^{\\lambda g(x)} = e^{\\lambda g(x)}\\big(e^{\\lambda Dg(x)} - 1\\big),$$\n故\n$$\\frac{|Df_\\lambda(x)|^2}{f_\\lambda(x)} = e^{\\lambda g(x)} \\big(e^{\\lambda Dg(x)} - 1\\big)^2.$$\n因为 $g$ 满足 $|Dg(x)| \\le 1$，有 $|\\lambda Dg(x)| \\le \\lambda$。利用题目给出的初等不等式 $|e^a - 1| \\le \\lambda e^\\lambda$（当 $|a| \\le \\lambda$），平方得 $(e^{\\lambda Dg(x)} - 1)^2 \\le \\lambda^2 e^{2\\lambda}$。将其代入 ($\\star\\star\\star$)：\n$$\\lambda^2 Z(\\lambda) \\frac{\\mathrm{d}}{\\mathrm{d}\\lambda}\\!\\left(\\frac{\\phi(\\lambda)}{\\lambda}\\right) = \\operatorname{Ent}(e^{\\lambda g(X)}) \\le C\\,\\mathbb{E}\\big[e^{\\lambda g(X)} \\lambda^2 e^{2\\lambda}\\big] = C \\lambda^2 e^{2\\lambda} Z(\\lambda).$$\n\n**第三步：积分求解与 Chernoff–Cramér 变换**。两端同除以 $\\lambda^2 Z(\\lambda) > 0$ 得\n$$\\frac{\\mathrm{d}}{\\mathrm{d}\\lambda}\\!\\left(\\frac{\\phi(\\lambda)}{\\lambda}\\right) \\le C e^{2\\lambda}, \\quad \\forall \\lambda > 0.$$\n注意到 $\\phi(0) = 0$ 且 $\\lim_{s \\downarrow 0} \\frac{\\phi(s)}{s} = \\phi'(0) = \\mathbb{E}[g(X)] = 0$。将上述微分不等式从 $0$ 积分到 $\\lambda > 0$：\n$$\\frac{\\phi(\\lambda)}{\\lambda} = \\int_0^\\lambda \\frac{\\mathrm{d}}{\\mathrm{d}s}\\!\\left(\\frac{\\phi(s)}{s}\\right)\\mathrm{d}s \\le \\int_0^\\lambda C e^{2s}\\,\\mathrm{d}s = \\frac{C}{2}(e^{2\\lambda} - 1).$$\n两端乘以 $\\lambda$ 即得对数矩母函数上界 $\\phi(\\lambda) \\le \\frac{C\\lambda}{2}(e^{2\\lambda} - 1) = \\psi(\\lambda)$。对一般无界 1-Lipschitz 函数 $g$，由 $g_M$ 满足 $\\log \\mathbb{E}[e^{\\lambda(g_M(X) - \\mathbb{E}g_M(X))}] \\le \\psi(\\lambda)$ 及 Fatou 引理与可积性，同样的上界对 $g - \\mathbb{E}g(X)$ 仍然成立。\n\n最后应用 Chernoff 界：对任意 $t > 0$ 与 $\\lambda > 0$，\n$$\\mathbb{P}\\big(g(X) - \\mathbb{E}g(X) \\ge t\\big) \\le e^{-\\lambda t} \\mathbb{E}\\big[e^{\\lambda (g(X) - \\mathbb{E}g(X))}\\big] \\le \\exp\\big(-(\\lambda t - \\psi(\\lambda))\\big).$$\n对 $\\lambda > 0$ 取下确界即得\n$$\\mathbb{P}\\big(g(X) - \\mathbb{E}g(X) \\ge t\\big) \\le \\exp\\!\\left(-\\sup_{\\lambda > 0}(\\lambda t - \\psi(\\lambda))\\right) = \\exp(-\\psi^*(t)).$$",
       "hasMermaid": false,
@@ -15830,7 +15830,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-clt-conv"
+      "diagramType": "ps-ldp-cramer"
     },
     {
       "id": "ps-uniqual-p36-q2",
@@ -15890,7 +15890,7 @@
           "totalPages": 774
         }
       ],
-      "diagramType": "ps-cr-mle"
+      "diagramType": "ps-james-stein-shrink"
     },
     {
       "id": "ps-uniqual-p36-q3",
@@ -16061,7 +16061,7 @@
           "totalPages": 67
         }
       ],
-      "diagramType": "ps-bayes-kalman"
+      "diagramType": "ps-mcmc-metropolis"
     },
     {
       "id": "ps-uniqual-p36-q6",
@@ -16121,7 +16121,7 @@
           "totalPages": 132
         }
       ],
-      "diagramType": "ps-bayes-kalman"
+      "diagramType": "ps-mcmc-metropolis"
     },
     {
       "id": "ps-uniqual-p37-q1",
@@ -16172,7 +16172,7 @@
           "totalPages": 774
         }
       ],
-      "diagramType": "ps-clt-conv"
+      "diagramType": "ps-copula-tail"
     },
     {
       "id": "ps-uniqual-p37-q2",
@@ -16223,7 +16223,7 @@
           "totalPages": 341
         }
       ],
-      "diagramType": "ps-concentration"
+      "diagramType": "ps-ldp-cramer"
     },
     {
       "id": "ps-uniqual-p37-q3",
@@ -16325,7 +16325,7 @@
           "totalPages": 495
         }
       ],
-      "diagramType": "ps-cr-mle"
+      "diagramType": "ps-james-stein-shrink"
     },
     {
       "id": "ps-uniqual-p37-q5",
@@ -16529,7 +16529,7 @@
           "totalPages": 61
         }
       ],
-      "diagramType": "ps-markov-bm"
+      "diagramType": "ps-martingale-ost"
     },
     {
       "id": "ps-uniqual-p38-q3",
@@ -16589,7 +16589,7 @@
           "totalPages": 92
         }
       ],
-      "diagramType": "ps-markov-bm"
+      "diagramType": "ps-martingale-ost"
     },
     {
       "id": "ps-uniqual-p38-q4",
@@ -16649,7 +16649,7 @@
           "totalPages": 495
         }
       ],
-      "diagramType": "ps-bayes-kalman"
+      "diagramType": "ps-mcmc-metropolis"
     },
     {
       "id": "ps-uniqual-p38-q5",
@@ -16700,7 +16700,7 @@
           "totalPages": 132
         }
       ],
-      "diagramType": "ps-np-power"
+      "diagramType": "ps-glrt-wilks"
     },
     {
       "id": "ps-uniqual-p38-q6",
@@ -16787,7 +16787,7 @@
           "text": "$\\overline{f^{-1}(F)} \\subseteq f^{-1}(F) \\cap D_f^c$；且 $D_f$ 一般不属于 Borel $\\sigma$-代数 $\\mathcal{B}(M)$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n**核心引理推导：**\n1. **闭集原像闭包包含关系**：任取 $x \\in \\overline{f^{-1}(F)}$，存在点列 $x_m \\in f^{-1}(F)$ 满足 $x_m \\to x$。若 $x \\notin D_f$，则 $f$ 在 $x$ 处连续，从而 $f(x_m) \\to f(x)$；因 $F$ 是闭集且 $f(x_m) \\in F$，必得 $f(x) \\in F$，即 $x \\in f^{-1}(F)$。由此严格建立 $\\overline{f^{-1}(F)} \\subseteq f^{-1}(F) \\cup D_f$。同时记振幅 $\\omega_f(x) = \\inf_{\\delta>0}\\sup_{y,z \\in B(x,\\delta)} d'(f(y), f(z))$，有 $D_f = \\bigcup_{k=1}^\\infty \\{x : \\omega_f(x) \\ge 1/k\\} \\in \\mathcal{B}(M)$。\n2. **全变差控制弱收敛**：记符号测度 $\\nu_n = \\mu_n - \\mu$。由 Hahn–Jordan 分解及 $\\nu_n(\\mathbb{R}) = 0$，正负变差满足 $\\nu_n^+(B_n) = \\nu_n^-(B_n^c) = \\mu_n(B_n) - \\mu(B_n) \\le d_{\\mathrm{TV}}(\\mu_n, \\mu)$，故全变差测度总质量 $|\\nu_n|(\\mathbb{R}) \\le 2 d_{\\mathrm{TV}}(\\mu_n, \\mu)$，进而 $|\\int g\\,\\mathrm{d}\\nu_n| \\le \\|g\\|_\\infty |\\nu_n|(\\mathbb{R}) \\le 2\\|g\\|_\\infty d_{\\mathrm{TV}}(\\mu_n, \\mu)$。\n\n**干扰项逐项排错：**\n- **A 错误**：$f$ 仅在 $D_f^c$ 连续，闭集原像 $f^{-1}(F)$ 未必闭合，故 $\\overline{f^{-1}(F)} = f^{-1}(F)$ 一般不成立；此外对于符号变化的 $g$（例如 $g = \\mathbf{1}_{B_n} - \\mathbf{1}_{B_n^c}$），$|\\int g\\,\\mathrm{d}(\\mu_n-\\mu)|$ 可精确达到 $2\\|g\\|_\\infty d_{\\mathrm{TV}}(\\mu_n, \\mu)$，系数 $1$ 不足以控制一般有界函数。\n- **C 错误**：若 $f^{-1}(F)$ 含有 $f$ 的间断点，则 $f^{-1}(F) \\subseteq \\overline{f^{-1}(F)} \\setminus D_f$ 显然错误；且 Dirac 序列 $\\delta_{1/n} \\Rightarrow \\delta_0$ 但 $d_{\\mathrm{TV}}(\\delta_{1/n}, \\delta_0) = 1 \\not\\to 0$，弱收敛不蕴含全变差收敛。\n- **D 错误**：取交集 $f^{-1}(F) \\cap D_f^c$ 反而缩小了集合，与包含方向相反；且 $D_f$ 是可数个闭集之并（$F_\\sigma$ 集），必定属于 $\\mathcal{B}(M)$。\n\n**在母题中的关键作用**：在剑桥 Part III 2024 Paper 201 第 2 题中，上述闭包包含关系把 $\\limsup \\mathbb{P}(f(X_n) \\in F)$ 抬升到闭集 $\\overline{f^{-1}(F)}$ 上调用 Portmanteau 不等式，再用 $\\mathbb{P}(X \\in D_f) = 0$ 消去误差项，一举打通连续映射定理的完整证明。",
+      "answerMarkdown": "**正确答案：B**\n\n**核心引理推导：**\n1. **闭集原像闭包包含关系**：任取 $x \\in \\overline{f^{-1}(F)}$，存在点列 $x_m \\in f^{-1}(F)$ 满足 $x_m \\to x$。若 $x \\notin D_f$，则 $f$ 在 $x$ 处连续，从而 $f(x_m) \\to f(x)$；因 $F$ 是闭集且 $f(x_m) \\in F$，必得 $f(x) \\in F$，即 $x \\in f^{-1}(F)$。由此严格建立 $\\overline{f^{-1}(F)} \\subseteq f^{-1}(F) \\cup D_f$。同时记振幅 $\\omega_f(x) = \\inf_{\\delta>0}\\sup_{y,z \\in B(x,\\delta)} d'(f(y), f(z))$，有 $D_f = \\bigcup_{k=1}^\\infty \\{x : \\omega_f(x) \\ge 1/k\\} \\in \\mathcal{B}(M)$。\n2. **全变差控制弱收敛**：记符号测度 $\\nu_n = \\mu_n - \\mu$。由 Hahn–Jordan 分解及 $\\nu_n(\\mathbb{R}) = 0$，正负变差满足 $\\nu_n^+(B_n) = \\nu_n^-(B_n^c) = \\mu_n(B_n) - \\mu(B_n) \\le d_{\\mathrm{TV}}(\\mu_n, \\mu)$，故全变差测度总质量 $|\\nu_n|(\\mathbb{R}) \\le 2 d_{\\mathrm{TV}}(\\mu_n, \\mu)$，进而 $|\\int g\\,\\mathrm{d}\\nu_n| \\le \\|g\\|_\\infty |\\nu_n|(\\mathbb{R}) \\le 2\\|g\\|_\\infty d_{\\mathrm{TV}}(\\mu_n, \\mu)$。\n\n**干扰项逐项排错：**\n- **A 错误**：$f$ 仅在 $D_f^c$ 连续，闭集原像 $f^{-1}(F)$ 未必闭合，故 $\\overline{f^{-1}(F)} = f^{-1}(F)$ 一般不成立；此外对于符号变化的 $g$（例如 $g = \\mathbf{1}_{B_n} - \\mathbf{1}_{B_n^c}$），$|\\int g\\,\\mathrm{d}(\\mu_n-\\mu)|$ 可精确达到 $2\\|g\\|_\\infty d_{\\mathrm{TV}}(\\mu_n, \\mu)$，系数 $1$ 不足以控制一般有界函数。\n- **C 错误**：若 $f^{-1}(F)$ 含有 $f$ 的间断点，则 $f^{-1}(F) \\subseteq \\overline{f^{-1}(F)} \\setminus D_f$ 显然错误；且 Dirac 序列 $\\delta_{1/n} \\Rightarrow \\delta_0$ 但 $d_{\\mathrm{TV}}(\\delta_{1/n}, \\delta_0) = 1 \\not\\to 0$，弱收敛不蕴含全变差收敛。\n- **D 错误**：取交集 $f^{-1}(F) \\cap D_f^c$ 反而缩小了集合，与包含方向相反；且 $D_f$ 是可数个闭集之并（$F_\\sigma$ 集），必定属于 $\\mathcal{B}(M)$。\n\n**在母题中的关键作用**：在剑桥 Part III 2024 Paper 201 第 2 题中，上述闭包包含关系把 $\\limsup \\mathbb{P}(f(X_n) \\in F)$ 抬升到闭集 $\\overline{f^{-1}(F)}$ 上调用 Portmanteau 不等式，再用 $\\mathbb{P}(X \\in D_f) = 0$ 消去误差项，一步贯通连续映射定理的完整证明。",
       "answerKeys": [
         "B"
       ],
@@ -16842,7 +16842,7 @@
           "totalPages": 92
         }
       ],
-      "diagramType": "ps-clt-conv"
+      "diagramType": "ps-copula-tail"
     },
     {
       "id": "ps-lemma-p39-q2",
@@ -16924,7 +16924,7 @@
           "totalPages": 95
         }
       ],
-      "diagramType": "ps-clt-conv"
+      "diagramType": "ps-copula-tail"
     },
     {
       "id": "ps-lemma-p39-q3",
@@ -17210,7 +17210,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-markov-bm"
+      "diagramType": "ps-martingale-ost"
     },
     {
       "id": "ps-lemma-p39-q7",
@@ -17365,7 +17365,7 @@
           "totalPages": 265
         }
       ],
-      "diagramType": "ps-markov-bm"
+      "diagramType": "ps-martingale-ost"
     },
     {
       "id": "ps-lemma-p39-q9",
@@ -17438,7 +17438,7 @@
           "totalPages": 168
         }
       ],
-      "diagramType": "ps-cr-mle"
+      "diagramType": "ps-james-stein-shrink"
     },
     {
       "id": "ps-lemma-p39-q10",
@@ -17587,7 +17587,7 @@
           "totalPages": 86
         }
       ],
-      "diagramType": "ps-cr-mle"
+      "diagramType": "ps-james-stein-shrink"
     },
     {
       "id": "ps-lemma-p39-q12",
@@ -17660,7 +17660,7 @@
           "totalPages": 132
         }
       ],
-      "diagramType": "ps-np-power"
+      "diagramType": "ps-glrt-wilks"
     },
     {
       "id": "ps-lemma-p39-q13",
@@ -17806,7 +17806,7 @@
           "totalPages": 168
         }
       ],
-      "diagramType": "ps-bayes-kalman"
+      "diagramType": "ps-mcmc-metropolis"
     },
     {
       "id": "ps-lemma-p39-q15",
@@ -17879,7 +17879,7 @@
           "totalPages": 495
         }
       ],
-      "diagramType": "ps-bayes-kalman"
+      "diagramType": "ps-mcmc-metropolis"
     },
     {
       "id": "ps-lemma-p40-q1",
@@ -17952,7 +17952,7 @@
           "totalPages": 495
         }
       ],
-      "diagramType": "ps-clt-conv"
+      "diagramType": "ps-ldp-cramer"
     },
     {
       "id": "ps-lemma-p40-q2",
@@ -18171,7 +18171,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-concentration"
+      "diagramType": "ps-ldp-cramer"
     },
     {
       "id": "ps-lemma-p40-q5",
@@ -18463,7 +18463,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-markov-bm"
+      "diagramType": "ps-martingale-ost"
     },
     {
       "id": "ps-lemma-p40-q9",
@@ -18536,7 +18536,7 @@
           "totalPages": 774
         }
       ],
-      "diagramType": "ps-cr-mle"
+      "diagramType": "ps-james-stein-shrink"
     },
     {
       "id": "ps-lemma-p40-q10",
@@ -18636,7 +18636,7 @@
           "text": "在 $0 \\le \\theta \\le 1 - \\sqrt{0.1}$ 上 $\\beta_3(\\theta) = 0.05 + \\theta^2$，仅在 $\\theta > 0.5$ 时才优于 $\\Phi_2$"
         }
       ],
-      "answerMarkdown": "**正确答案：B**\n\n**核心引理推导：**\n1. **为什么 $\\Phi_2$ 在小 $\\theta$ 处输给单样本检验 $\\Phi_1$**：在 $0 \\le \\theta \\le \\frac{1 - \\sqrt{0.1}}{2}$ 上，$\\beta_1(\\theta) = 0.05 + \\theta$，而 $\\beta_2(\\theta) = \\frac{(\\sqrt{0.1} + 2\\theta)^2}{2} = 0.05 + 2\\sqrt{0.1}\\,\\theta + 2\\theta^2$。因为 $2\\sqrt{0.1} = \\sqrt{0.4} \\approx 0.6325 < 1$，在区间 $0 < \\theta < \\frac{1 - 2\\sqrt{0.1}}{2} \\approx 0.1838$ 上严格有 $\\beta_2(\\theta) < \\beta_1(\\theta)$（例如 $\\theta = 0.1$ 时 $\\beta_2(0.1) \\approx 0.133 < 0.15 = \\beta_1(0.1)$）。\n2. **零风险扩展拒绝域构造 $\\Phi_3$**：在 $H_0 : \\theta = 0$ 下 $(X, Y) \\in [0, 1]^2$ a.s.，故 $\\mathbb{P}_0(\\max(X, Y) > 1) = 0$，将 $\\{\\max(X, Y) > 1\\}$ 并入拒绝域不增加任何第一类错误概率，水平仍精确为 $0.05$。当 $0 \\le \\theta \\le 1 - \\sqrt{0.1}$ 时，接受域 $R_3^c \\cap [\\theta, \\theta+1]^2 = \\{(x,y) \\in [\\theta, 1]^2 : x + y \\le C\\}$ 恰好是从边长为 $1 - \\theta$ 的正方形中切去面积恒为 $0.05$ 的右上角直角三角形，面积为 $(1 - \\theta)^2 - 0.05$，从而\n$$\\beta_3(\\theta) = 1 - \\big[(1 - \\theta)^2 - 0.05\\big] = 0.05 + 2\\theta - \\theta^2.$$\n显然对 $0 < \\theta \\le 1 - \\sqrt{0.1}$，既有 $\\beta_3(\\theta) - \\beta_1(\\theta) = \\theta(1 - \\theta) > 0$，又由 $R_2 \\subsetneq R_3$ 且差集具正面积知 $\\beta_3(\\theta) > \\beta_2(\\theta)$。\n\n**干扰项逐项排错：**\n- **A 错误**：忽略了非正则位置均匀族的最小充分统计量是 $(\\min(X,Y), \\max(X,Y))$，盲目取和 $X + Y$ 丢失了支撑端点信息，导致在近零备择下甚至不如只看一个样本。\n- **C 错误**：$\\{\\max(X, Y) > 1\\}$ 在 $H_0$ 下的概率严格为 $0$，加入该事件后第一类错误率维持不变。\n- **D 错误**：错把面积 $(1 - \\theta)^2$ 展开成 $1 - \\theta^2$ 遗漏了线性项 $+2\\theta$。\n\n**在母题中的关键作用**：在 CU Boulder 2024 年 1 月博士初试第 6 题中，这一支撑外零风险拒绝机制是 (c)(d)(e) 三问（占全题 85% 分值）的核心构造。",
+      "answerMarkdown": "**正确答案：B**\n\n**核心引理推导：**\n1. **为什么 $\\Phi_2$ 在小 $\\theta$ 处输给单样本检验 $\\Phi_1$**：在 $0 \\le \\theta \\le \\frac{1 - \\sqrt{0.1}}{2}$ 上，$\\beta_1(\\theta) = 0.05 + \\theta$，而 $\\beta_2(\\theta) = \\frac{(\\sqrt{0.1} + 2\\theta)^2}{2} = 0.05 + 2\\sqrt{0.1}\\,\\theta + 2\\theta^2$。因为 $2\\sqrt{0.1} = \\sqrt{0.4} \\approx 0.6325 < 1$，在区间 $0 < \\theta < \\frac{1 - 2\\sqrt{0.1}}{2} \\approx 0.1838$ 上严格有 $\\beta_2(\\theta) < \\beta_1(\\theta)$（例如 $\\theta = 0.1$ 时 $\\beta_2(0.1) \\approx 0.133 < 0.15 = \\beta_1(0.1)$）。\n2. **无额外第一类错误的扩展拒绝域构造 $\\Phi_3$**：在 $H_0 : \\theta = 0$ 下 $(X, Y) \\in [0, 1]^2$ a.s.，故 $\\mathbb{P}_0(\\max(X, Y) > 1) = 0$，将 $\\{\\max(X, Y) > 1\\}$ 并入拒绝域不增加任何第一类错误概率，水平仍精确为 $0.05$。当 $0 \\le \\theta \\le 1 - \\sqrt{0.1}$ 时，接受域 $R_3^c \\cap [\\theta, \\theta+1]^2 = \\{(x,y) \\in [\\theta, 1]^2 : x + y \\le C\\}$ 恰好是从边长为 $1 - \\theta$ 的正方形中切去面积恒为 $0.05$ 的右上角直角三角形，面积为 $(1 - \\theta)^2 - 0.05$，从而\n$$\\beta_3(\\theta) = 1 - \\big[(1 - \\theta)^2 - 0.05\\big] = 0.05 + 2\\theta - \\theta^2.$$\n显然对 $0 < \\theta \\le 1 - \\sqrt{0.1}$，既有 $\\beta_3(\\theta) - \\beta_1(\\theta) = \\theta(1 - \\theta) > 0$，又由 $R_2 \\subsetneq R_3$ 且差集具正面积知 $\\beta_3(\\theta) > \\beta_2(\\theta)$。\n\n**干扰项逐项排错：**\n- **A 错误**：忽略了非正则位置均匀族的最小充分统计量是 $(\\min(X,Y), \\max(X,Y))$，盲目取和 $X + Y$ 丢失了支撑端点信息，导致在近零备择下甚至不如只看一个样本。\n- **C 错误**：$\\{\\max(X, Y) > 1\\}$ 在 $H_0$ 下的概率严格为 $0$，加入该事件后第一类错误率维持不变。\n- **D 错误**：错把面积 $(1 - \\theta)^2$ 展开成 $1 - \\theta^2$ 遗漏了线性项 $+2\\theta$。\n\n**在母题中的关键作用**：在 CU Boulder 2024 年 1 月博士初试第 6 题中，这一支撑外无额外第一类错误的拒绝机制是 (c)(d)(e) 三问（占全题 85% 分值）的核心构造。",
       "answerKeys": [
         "B"
       ],
@@ -18755,7 +18755,7 @@
           "totalPages": 774
         }
       ],
-      "diagramType": "ps-np-power"
+      "diagramType": "ps-glrt-wilks"
     },
     {
       "id": "ps-lemma-p40-q13",
@@ -18828,7 +18828,7 @@
           "totalPages": 67
         }
       ],
-      "diagramType": "ps-np-power"
+      "diagramType": "ps-glrt-wilks"
     },
     {
       "id": "ps-lemma-p40-q14",
@@ -18910,7 +18910,7 @@
           "totalPages": 461
         }
       ],
-      "diagramType": "ps-bayes-kalman"
+      "diagramType": "ps-mcmc-metropolis"
     },
     {
       "id": "ps-lemma-p40-q15",
@@ -19036,7 +19036,7 @@
           "totalPages": 495
         }
       ],
-      "diagramType": "ps-clt-conv"
+      "diagramType": "ps-ldp-cramer"
     },
     {
       "id": "ps-lemma-p41-q2",
@@ -19089,7 +19089,7 @@
           "totalPages": 774
         }
       ],
-      "diagramType": "ps-clt-conv"
+      "diagramType": "ps-copula-tail"
     },
     {
       "id": "ps-lemma-p41-q3",
@@ -19195,7 +19195,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-markov-bm"
+      "diagramType": "ps-martingale-ost"
     },
     {
       "id": "ps-lemma-p41-q5",
@@ -19248,7 +19248,7 @@
           "totalPages": 490
         }
       ],
-      "diagramType": "ps-markov-bm"
+      "diagramType": "ps-martingale-ost"
     },
     {
       "id": "ps-lemma-p41-q6",
@@ -19301,7 +19301,7 @@
           "totalPages": 265
         }
       ],
-      "diagramType": "ps-markov-bm"
+      "diagramType": "ps-martingale-ost"
     },
     {
       "id": "ps-lemma-p41-q7",
@@ -19354,7 +19354,7 @@
           "totalPages": 67
         }
       ],
-      "diagramType": "ps-cr-mle"
+      "diagramType": "ps-james-stein-shrink"
     },
     {
       "id": "ps-lemma-p41-q8",
