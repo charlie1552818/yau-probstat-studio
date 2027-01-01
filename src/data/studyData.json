@@ -533,7 +533,7 @@
           "page": "P.451",
           "searchPrefix": "Chapter 8: Optimal Inferences 437 Definition 8.1",
           "fullText": "From M. Evans & J. Rosenthal, *Probability and Statistics* (§8.1): By the Rao–Blackwell theorem, conditioning any unbiased estimator $\\delta$ on a sufficient statistic $T$ yields $\\delta^*(T)=\\mathbb{E}[\\delta\\mid T]$ with $\\operatorname{Var}_\\theta(\\delta^*)\\le\\operatorname{Var}_\\theta(\\delta)$. If $T$ is also complete ($\\mathbb{E}_\\theta[h(T)]=0\\;\\forall\\theta\\implies h(T)=0$ a.s.), then Lehmann–Scheffé guarantees $\\delta^*(T)$ is the unique UMVUE.",
-          "highlight": "If $T$ is also complete, then Lehmann–Scheffé guarantees $\\delta^*(T)$ is the unique UMVUE.",
+          "highlight": "If $T$ is also complete ($\\mathbb{E}_\\theta[h(T)]=0\\;\\forall\\theta\\implies h(T)=0$ a.s.), then Lehmann–Scheffé guarantees $\\delta^*(T)$ is the unique UMVUE.",
           "marginNote": "求 UMVUE 黄金三步：① 找充分完备统计量 $T$；② 找任一粗略无偏估计 $\\delta$；③ 算 $\\mathbb{E}[\\delta|T]$ 或直接解无偏方程！"
         }
       ],
